@@ -500,7 +500,7 @@ const config = {
     const blob = new Blob([xlsx('IT4ESM Atlas', rows, [40, 30, 80, 35, 45, 30, 35, 45, 40, 50, 14])], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `IT4ESM-Atlas-${new Date().toISOString().slice(0, 10)}-${current.length}-tools.xlsx`;
+    a.download = `IT4ESM-Atlas-${new Date().toISOString().slice(0, 10)}-${current.length}-products.xlsx`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
