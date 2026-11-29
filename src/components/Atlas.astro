@@ -56,6 +56,10 @@ const config = {
       <details id="atlas-mq-box" open>
         <summary>Gartner Magic Quadrant</summary>
         <nav id="atlas-mq"></nav>
+        <details id="atlas-mqm-box" class="atlas-mqm">
+          <summary>Magic Quadrants</summary>
+          <nav id="atlas-mqm"></nav>
+        </details>
       </details>
       <details id="atlas-streams-box" open>
         <summary>{TEXT.streamsLabel}</summary>
@@ -117,12 +121,20 @@ const config = {
   const SUB: Record<string, { name: string; group: string; section: string }> = {};
   for (const s of cfg.sections) for (const g of s.groups) for (const x of g.subs) SUB[x.id] = { name: x.name, group: g.name, section: s.id };
 
-  const state = { view: '', group: '', sub: '', q: '', sort: 'az', stream: '', domain: '', mq: '', page: 1 };
+  const state = { view: '', group: '', sub: '', q: '', sort: 'az', stream: '', domain: '', mq: '', mqm: '', page: 1 };
   // The Gartner filter: 'any' = in at least one Magic Quadrant, else a placement that the tool has in at least one.
   const PLACEMENTS = ['Leader', 'Challenger', 'Visionary', 'Niche Player'];
   // state.mq holds 'any' or one or more placements separated by commas (Leader,Challenger = either of them).
   const mqList = (mq: string) => (mq ? mq.split(',') : []);
-  const mqMatch = (t: Tool, mq: string) => { const l = mqList(mq); return !l.length || (l[0] === 'any' ? t.gartner.length > 0 : t.gartner.some((g) => l.includes(g.placement ?? ''))); };
+  // state.mqm holds one or more Magic Quadrants (markets) separated by |. With both set, a tool needs a chosen
+  // placement in one of the chosen Magic Quadrants.
+  const mqmList = (m: string) => (m ? m.split('|') : []);
+  const mqMatch = (t: Tool, mq: string, mqm = state.mqm) => {
+    const l = mqList(mq), m = mqmList(mqm);
+    if (!l.length && !m.length) return true;
+    return t.gartner.some((g) => (!m.length || m.includes(g.market)) && (!l.length || l[0] === 'any' || l.includes(g.placement ?? '')));
+  };
+  let MARKETS: string[] = [];
   let tools: Tool[] = [];
 
   // The signed-in editor (the GitHub token of the CMS at /admin) gets a bin on every card, which archives the tool:
@@ -170,7 +182,7 @@ const config = {
     const p = new URLSearchParams(location.search);
     Object.assign(state, {
       view: p.get('view') ?? '', group: p.get('group') ?? '', sub: p.get('sub') ?? '', q: p.get('q') ?? '',
-      sort: p.get('sort') ?? 'az', stream: p.get('stream') ?? '', domain: p.get('domain') ?? '', mq: p.get('mq') ?? '', page: Math.max(1, +(p.get('page') ?? 1) || 1),
+      sort: p.get('sort') ?? 'az', stream: p.get('stream') ?? '', domain: p.get('domain') ?? '', mq: p.get('mq') ?? '', mqm: p.get('mqm') ?? '', page: Math.max(1, +(p.get('page') ?? 1) || 1),
     });
     if (p.get('mq') === '1') { state.view = 'gartner'; state.mq = ''; } // links from before the Gartner tab
     if (state.mq !== 'any') state.mq = PLACEMENTS.filter((pl) => mqList(state.mq).includes(pl)).join(',');
@@ -186,6 +198,7 @@ const config = {
     if (state.stream) p.set('stream', state.stream);
     if (state.domain) p.set('domain', state.domain);
     if (state.mq) p.set('mq', state.mq);
+    if (state.mqm) p.set('mqm', state.mqm);
     if (state.page > 1) p.set('page', String(state.page));
     const qs = p.toString();
     history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
@@ -225,6 +238,7 @@ const config = {
     if (state.q) chips.push(['q', `“${state.q}”`]);
     if (state.mq === 'any') chips.push(['mq', `Gartner: ${T.mqAll}`]);
     else for (const pl of mqList(state.mq)) chips.push([`mq:${pl}`, `Gartner: ${pl}`]);
+    for (const m of mqmList(state.mqm)) chips.push([`mqm:${m}`, `MQ: ${m}`]);
     if (state.stream) chips.push(['stream', `IT4IT: ${state.stream}`]);
     if (state.domain) chips.push(['domain', `CSDM: ${DOMAIN[state.domain] ?? state.domain}`]);
     if (state.sub) chips.push(['sub', SUB[state.sub]?.name ?? state.sub]);
@@ -236,6 +250,10 @@ const config = {
     // Sidebar, Gartner Magic Quadrant: the header shows all tools in a Magic Quadrant, the rows one placement.
     const inMq = baseFilter('mq');
     const mqCount = (mq: string) => inMq.filter((t) => mqMatch(t, mq)).length;
+    if (!MARKETS.length) MARKETS = [...new Set(tools.flatMap((t) => t.gartner.map((g) => g.market)))].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+    const chosenM = mqmList(state.mqm);
+    $('atlas-mqm').innerHTML = MARKETS.map((m) => `<a href="#" data-mqm="${esc(m)}" class="${chosenM.includes(m) ? 'on' : ''}">${esc(m)} <small>${nf.format(inMq.filter((t) => mqMatch(t, state.mq, m)).length)}</small></a>`).join('');
+    $('atlas-mqm-box').querySelector('summary').innerHTML = `Magic Quadrants${chosenM.length ? ` <small>(${chosenM.length})</small>` : ''}`;
     $('atlas-mq').innerHTML = `<a href="#" data-mq="any" title="${esc(T.mqFilter)}" class="${state.mq === 'any' ? 'on' : ''}">${esc(T.mqAll)} <small>${nf.format(mqCount('any'))}</small></a>`
       + PLACEMENTS.map((pl) => `<a href="#" data-mq="${esc(pl)}" class="${mqList(state.mq).includes(pl) ? 'on' : ''}"><span><em class="pl pl-${pl.replace(' ', '-').toLowerCase()}">${esc(pl)}</em></span> <small>${nf.format(mqCount(pl))}</small></a>`).join('');
 
@@ -403,13 +421,22 @@ const config = {
     if (!el) return;
     e.preventDefault();
     const k = el.dataset.clear!;
-    if (k === 'all') update({ view: '', group: '', sub: '', q: '', stream: '', domain: '', mq: '' });
+    if (k === 'all') update({ view: '', group: '', sub: '', q: '', stream: '', domain: '', mq: '', mqm: '' });
+    else if (k.startsWith('mqm:')) update({ mqm: mqmList(state.mqm).filter((x) => x !== k.slice(4)).join('|') });
     else if (k.startsWith('mq:')) update({ mq: mqList(state.mq).filter((x) => x !== k.slice(3)).join(',') });
     else if (k === 'sub') update({ sub: '' });
     else if (k === 'group') update({ group: '', sub: '' });
     else update({ [k]: '' } as Partial<typeof state>);
   });
   // Gartner rows: several placements can be chosen together; clicking a chosen row again takes it out.
+  // Magic Quadrant rows: several can be chosen together; clicking a chosen one again takes it out.
+  $('atlas-mqm').addEventListener('click', (e: Event) => {
+    const a = (e.target as HTMLElement).closest<HTMLElement>('a[data-mqm]');
+    if (!a) return;
+    e.preventDefault();
+    const m = a.dataset.mqm!, chosen = mqmList(state.mqm);
+    update({ mqm: (chosen.includes(m) ? chosen.filter((x) => x !== m) : [...chosen, m]).join('|') });
+  });
   $('atlas-mq').addEventListener('click', (e: Event) => {
     const a = (e.target as HTMLElement).closest<HTMLElement>('a[data-mq]');
     if (!a) return;
@@ -457,7 +484,7 @@ const config = {
     }
     if ((e.target as HTMLElement).id !== 'atlas-reset') return;
     e.preventDefault();
-    update({ view: '', group: '', sub: '', q: '', stream: '', domain: '', mq: '' });
+    update({ view: '', group: '', sub: '', q: '', stream: '', domain: '', mq: '', mqm: '' });
   });
   $('atlas-pages').addEventListener('click', (e: Event) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-page]');
@@ -483,6 +510,7 @@ const config = {
   // On a phone the capability list starts folded, so the tools come first.
   if (matchMedia('(max-width: 900px)').matches) root.querySelectorAll('.atlas-side details').forEach((d) => d.removeAttribute('open'));
   readUrl();
+  if (state.mqm) $('atlas-mqm-box').open = true;
   fetch('/atlas/tools.json')
     .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
     .then((data: Tool[]) => { const gone = new Set(archived()); tools = data.filter((t) => !gone.has(t.id)); render(); })
@@ -517,6 +545,11 @@ const config = {
   .atlas-side nav a:hover { background: var(--bg-soft); }
   .atlas-side nav a.on { background: var(--accent); color: #fff; }
   .atlas-side nav a.on small { color: #fff; }
+  .atlas-mqm { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 8px; }
+  .atlas-side .atlas-mqm summary { font: 600 14px var(--head-font); margin-bottom: 6px; }
+  .atlas-side .atlas-mqm summary small { color: var(--muted); font-weight: 400; }
+  .atlas-mqm nav { max-height: 420px; overflow-y: auto; }
+  .atlas-mqm nav a { font-size: 13px; padding: 5px 8px; }
   .atlas-active { border: 1px solid var(--accent); border-radius: 6px; padding: 10px 12px; margin-bottom: 22px; }
   .atlas-active[hidden] { display: none; }
   .atlas-active .head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; margin-bottom: 8px; }
