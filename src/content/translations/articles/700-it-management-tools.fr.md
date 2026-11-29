@@ -1,10 +1,10 @@
 ---
 title: "La liste ultime des outils de gestion IT (plus de 700), décembre 2024"
 excerpt: "Vous trouverez ci-dessous un aperçu de 727 outils de gestion IT soigneusement regroupés en huit catégories principales. Cette compilation met en lumière l'étendue et la profondeur du paysage de la gestion IT, de la planification stratégique et de la gouvernance jusqu'aux opérations quotidiennes et à la supervision de la sécurité IT Enterprise"
-source: "1d14f32ec5fa307c"
+source: "cb1bb10e075ce363"
 ---
 
-### MISE À JOUR : nous avons publié un nouvel [IT4IT Atlas](https://javc.nl/it4it-atlas/) sur notre site.
+### MISE À JOUR : nous avons publié un nouvel [IT4ESM Atlas](https://javc.nl/it4esm-atlas/) sur notre site.
 
 Vous trouverez ci-dessous un aperçu de 727 outils de gestion IT soigneusement regroupés en huit catégories principales. Cette compilation met en lumière l'étendue et la profondeur du paysage de la gestion IT, de la planification stratégique et de la gouvernance jusqu'aux opérations quotidiennes et à la supervision de la sécurité  
 

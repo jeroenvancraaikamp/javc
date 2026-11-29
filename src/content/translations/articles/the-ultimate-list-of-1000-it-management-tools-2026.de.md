@@ -1,10 +1,10 @@
 ---
 title: "Die ultimative Liste mit über 1.000 IT-Management-Tools, 2026"
 excerpt: "Dies ist eine Übersicht über 1136 IT-Management-Tools, gruppiert in 26 Kategorien aus 7 Domänen – Strategy & Planning, Software Engineering & Delivery, IT Service & Asset Management, IT Operations, Security, People, AI –, ausgerichtet an der"
-source: "73f60d8c9223d9fe"
+source: "ed9b2486414c7dbb"
 ---
 
-### UPDATE: Wir haben einen neuen [IT4IT Atlas](https://javc.nl/it4it-atlas/) auf unserer Website veröffentlicht.
+### UPDATE: Wir haben einen neuen [IT4ESM Atlas](https://javc.nl/it4esm-atlas/) auf unserer Website veröffentlicht.
 
 Dies ist eine Übersicht über 1136 IT-Management-Tools, gruppiert in 26 Kategorien aus 7 Domänen – Strategy & Planning, Software Engineering & Delivery, IT Service & Asset Management, IT Operations, Security, People, AI –, ausgerichtet an der IT4IT-Referenzarchitektur von The Open Group und erweitert um alle Anbieter, die in den relevanten aktuellen Gartner Magic Quadrants genannt werden, sowie um Open-Source-Plattformen, die im Enterprise-Maßstab eingesetzt werden.
 

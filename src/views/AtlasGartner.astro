@@ -1,5 +1,5 @@
 ---
-// Gartner Magic Quadrants of the IT4IT Atlas (/it4it-atlas/gartner/ and its translations): per Magic Quadrant the
+// Gartner Magic Quadrants of the IT4ESM Atlas (/it4esm-atlas/gartner/ and its translations): per Magic Quadrant the
 // Atlas tools in it (product + producer), one block per MQ; on the left a list of all MQs linking to their block (#anchor). Data comes from scripts/build-atlas.mjs (atlas-meta.json).
 // Each tool shows its placement (Leader, Challenger, Visionary, Niche Player) from public announcements, looked up by
 // scripts/atlas-mq-placement.mjs. The MQ graphics are Gartner's copyright, so they are not shown; each block links to the report.
@@ -19,13 +19,13 @@ const quadrants = ((META as { quadrants?: Quadrant[] }).quadrants ?? []).map((q)
   tools: [...q.tools].sort((a, b) => rank(a.placement) - rank(b.placement) || a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })),
 }));
 const toolCount = new Set(quadrants.flatMap((q) => q.tools.map((t) => t.id))).size;
-const atlas = url(lang, '/it4it-atlas/');
+const atlas = url(lang, '/it4esm-atlas/');
 const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
-<Base title={`${TEXT.mqPage} · IT4IT Atlas`} pageTitle={TEXT.mqPage} crumbs={[{ label: 'IT4IT Atlas', href: atlas }, { label: TEXT.mqPage }]}>
+<Base title={`${TEXT.mqPage} · IT4ESM Atlas`} pageTitle={TEXT.mqPage} crumbs={[{ label: 'IT4ESM Atlas', href: atlas }, { label: TEXT.mqPage }]}>
   <div class="wrap page-body atlas-page">
     <section class="atlas-mq">
-      <h1 class="atlas-guide-title">IT4IT Atlas · {TEXT.mqPage}</h1>
+      <h1 class="atlas-guide-title">IT4ESM Atlas · {TEXT.mqPage}</h1>
       <p>{TEXT.mqIntro(nf.format(toolCount), nf.format(quadrants.length))}</p>
       <div class="atlas-mq-body">
         <div class="atlas-mq-side">

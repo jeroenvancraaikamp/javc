@@ -1,10 +1,10 @@
 ---
 title: "1400+ out-of-the-box IT4ESM-tools"
 excerpt: "Onlangs publiceerde ik een artikel met de Ultimate List of 1000+ IT4IT Tools 2026. Sindsdien heb ik de categorieën en subcategorieën bijgewerkt en de tools aan de lijst toegevoegd die worden gebruikt voor datacenterbeheer en voor"
-source: "c455041bc3c825a8"
+source: "9e10e27ecaf5949f"
 ---
 
-### UPDATE: We hebben een nieuwe [IT4IT Atlas](https://javc.nl/it4it-atlas/) op onze site gepubliceerd.
+### UPDATE: We hebben een nieuwe [IT4ESM Atlas](https://javc.nl/it4esm-atlas/) op onze site gepubliceerd.
 
 Onlangs publiceerde ik een artikel met de [**Ultimate List of 1000+ IT4IT Tools 2026**](/nl/the-ultimate-list-of-1000-it-management-tools-2026/)**.** Sindsdien heb ik de categorieën en subcategorieën bijgewerkt en de tools aan de lijst toegevoegd die worden gebruikt voor datacenterbeheer en voor de shared/corporate functies zoals HR, risk, finance, enz. **De lijst omvat nu bekende tools van/voor IT en van/voor de gedeelde bedrijfsfuncties (bijv. HR, risk, finance, enz.); de lijst bevat momenteel 1.438 COMMODITY IT4ESM-tools/-platforms.**
 

@@ -1,10 +1,10 @@
 ---
 title: "La liste ultime de plus de 1 000 outils de gestion IT, 2026"
 excerpt: "Voici un panorama de 1136 outils de gestion IT, regroupés en 26 catégories réparties sur 7 domaines (Stratégie et planification, Ingénierie et livraison logicielles, Gestion des services et des actifs IT, Opérations IT, Sécurité, Personnes, IA) et alignés sur l'architecture de référence de The Open Group"
-source: "73f60d8c9223d9fe"
+source: "ed9b2486414c7dbb"
 ---
 
-### MISE À JOUR : nous avons publié un nouvel [IT4IT Atlas](https://javc.nl/it4it-atlas/) sur notre site.
+### MISE À JOUR : nous avons publié un nouvel [IT4ESM Atlas](https://javc.nl/it4esm-atlas/) sur notre site.
 
 Voici un panorama de 1136 outils de gestion IT, regroupés en 26 catégories réparties sur 7 domaines (Stratégie et planification, Ingénierie et livraison logicielles, Gestion des services et des actifs IT, Opérations IT, Sécurité, Personnes, IA), alignés sur l'architecture de référence IT4IT de The Open Group et étendus à l'ensemble des éditeurs cités dans les Magic Quadrants Gartner actuels pertinents, ainsi qu'aux plateformes open source utilisées à l'échelle de l'entreprise.
 

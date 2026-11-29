@@ -276,6 +276,8 @@ function redirectFor(url) {
   if (/^\/(wp-admin|wp-login\.php)/.test(p)) return '/cms/';
   // The Chinese version of the site (/cn/...) was removed on 2026-11-28: send old links to the English page.
   if (p === '/cn' || p.startsWith('/cn/')) return `${p.slice(3) || '/'}${url.search}`;
+  // The IT4IT Atlas was renamed to IT4ESM Atlas on 2026-11-29: /it4it-atlas/... (in every language) moved to /it4esm-atlas/....
+  if (/^\/((nl|fr|de)\/)?it4it-atlas(\/|$)/.test(p)) return `${p.replace('it4it-atlas', 'it4esm-atlas')}${url.search}`;
   if (/^\/(feed|comments\/feed)\/?$/.test(p)) return '/articles/';
   let m;
   if ((m = p.match(/^\/category\/([^/]+)\/(?:page\/(\d+)\/)?$/))) {
@@ -309,7 +311,7 @@ export default {
     if (res.status === 404 || res.status === 405) ctx.waitUntil(logProbe(env, request, res.status).catch((err) => console.error('probe', err)));
     return res;
   },
-  // Cron trigger (wrangler.jsonc): e-mail the daily IT4IT Atlas report to its subscribers.
+  // Cron trigger (wrangler.jsonc): e-mail the daily IT4ESM Atlas report to its subscribers.
   async scheduled(event, env, ctx) {
     ctx.waitUntil(sendUpdates(env).catch((err) => console.error('atlas updates', err)));
     // Once an hour: delete logged hack attempts older than 30 days.

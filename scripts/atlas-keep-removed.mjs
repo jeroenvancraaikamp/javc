@@ -1,4 +1,4 @@
-// Run by the GitHub Action "Update IT4IT Atlas" just before it commits: tools that were removed from the Atlas on the
+// Run by the GitHub Action "Update IT4ESM Atlas" just before it commits: tools that were removed from the Atlas on the
 // site (the bin on a card, status "removed") while the daily update ran stay removed. Takes the version of
 // atlas/tools.json on main and copies its removed entries into the local atlas/tools.json.
 //   git show origin/main:atlas/tools.json > main.json && node scripts/atlas-keep-removed.mjs main.json

@@ -1,9 +1,9 @@
-// Builds the data for the IT4IT Atlas page (/it4it-atlas/) from atlas/tools.json, the catalogue itself
+// Builds the data for the IT4ESM Atlas page (/it4esm-atlas/) from atlas/tools.json, the catalogue itself
 // (one tool per line, all fields as in the original Atlas app):
 //   public/atlas/tools.json   the tools as the page loads them in the browser (logos: public/atlas-logos/, chosen with atlas/logos.json)
 //   src/data/atlas-meta.json  edition, number of tools, tools per subcategory and the latest weekly update, used when building the pages
 // Runs before every build (npm run build). atlas/tools.json is kept up to date every week by
-// scripts/maintain-atlas.mjs (GitHub Action "Update IT4IT Atlas"); it can also be replaced by an Excel export of the
+// scripts/maintain-atlas.mjs (GitHub Action "Update IT4ESM Atlas"); it can also be replaced by an Excel export of the
 // original Atlas app (same columns; the column "Complete attributes (JSON)" holds everything that is used):
 //   node scripts/build-atlas.mjs --import export.xlsx
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -68,7 +68,7 @@ if (at > 0) {
   if (!col) throw new Error(`${file}: no column "Complete attributes (JSON)"`);
   const list = rows.filter((r) => r[col]).map((r) => JSON.parse(r[col]));
   writeCatalogue(list);
-  console.log(`IT4IT Atlas: imported ${list.length} tools from ${file} into atlas/tools.json`);
+  console.log(`IT4ESM Atlas: imported ${list.length} tools from ${file} into atlas/tools.json`);
 }
 
 // --- tools -------------------------------------------------------------------------------------------
@@ -128,7 +128,7 @@ mkdirSync('public/atlas', { recursive: true });
 writeFileSync('public/atlas/tools.json', JSON.stringify(tools));
 // The latest report, which the Worker e-mails to the subscribers (worker/atlas-subscribers.js).
 writeFileSync('public/atlas/report.json', JSON.stringify(activity[0] ?? null));
-// Per Gartner Magic Quadrant (market + year) the Atlas tools in it, for /it4it-atlas/gartner/.
+// Per Gartner Magic Quadrant (market + year) the Atlas tools in it, for /it4esm-atlas/gartner/.
 const mqs = new Map();
 for (const t of tools) for (const g of t.gartner) {
   const key = `${g.market}|${g.year}`;
@@ -151,4 +151,4 @@ writeFileSync('src/data/atlas-meta.json', JSON.stringify({
   counts,
   activity,
 }, null, 2) + '\n');
-console.log(`IT4IT Atlas: ${tools.length} tools from atlas/tools.json`);
+console.log(`IT4ESM Atlas: ${tools.length} tools from atlas/tools.json`);

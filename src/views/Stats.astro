@@ -47,7 +47,7 @@ const title = M[part];
           const blob = new Blob([xlsx(sheet, rows, [28, 34, 14, 18, 16, 16, 16, 10, 20, 40])], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
           const a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
-          a.download = `IT4IT-Atlas-subscribers-${new Date().toISOString().slice(0, 10)}.xlsx`;
+          a.download = `IT4ESM-Atlas-subscribers-${new Date().toISOString().slice(0, 10)}.xlsx`;
           a.click();
           setTimeout(() => URL.revokeObjectURL(a.href), 1000);
         });

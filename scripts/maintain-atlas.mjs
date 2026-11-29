@@ -1,10 +1,10 @@
-// Daily maintenance of the IT4IT Atlas (atlas/tools.json), run by the GitHub Action "Update IT4IT Atlas"
+// Daily maintenance of the IT4ESM Atlas (atlas/tools.json), run by the GitHub Action "Update IT4ESM Atlas"
 // every night; the result goes live straight away. With Claude and web search it:
 //   - re-checks the tools whose last check is oldest (ATLAS_CHECK, default 40): description, producer, links, source,
 //     classification; a product that has clearly been discontinued is hidden (status "discontinued", kept in the data);
 //     products the editor removed on the site (status "removed") are never re-checked nor added again;
 //   - looks for notable products missing from the subcategories that were searched longest ago (ATLAS_NEW_SUBS, default 3);
-//   - records what changed in atlas/activity.json (shown on /it4it-atlas/changes/); the Worker e-mails that report at
+//   - records what changed in atlas/activity.json (shown on /it4esm-atlas/changes/); the Worker e-mails that report at
 //     07:30 Amsterdam time to Jeroen and the subscribers (worker/atlas-subscribers.js).
 // Same source policy as the original Atlas: producer content first, then credible third-party sources; exact products,
 // no invented descriptions; the evidence URL, research date and a source note are kept for every tool.
@@ -47,7 +47,7 @@ if (!process.env.ANTHROPIC_API_KEY) {
 // --- Claude with web search ------------------------------------------------------------------------------
 const client = new Anthropic();
 const taxonomyText = SUBS.map((x) => `${x.id}: ${x.sectionName} › ${x.group} › ${x.name} (${x.desc})`).join('\n');
-const SYSTEM = `You maintain the IT4IT Atlas on javc.nl, a directory of IT management tools, business applications, workplace platforms and technology platforms for IT architects and consultants.
+const SYSTEM = `You maintain the IT4ESM Atlas on javc.nl, a directory of IT management tools, business applications, workplace platforms and technology platforms for IT architects and consultants.
 
 Source policy:
 - Research the actual product with web search and web fetch. Use the producer's own website and official documentation first; use credible specialist publications or clearly identifiable software directories only when producer information is unavailable or insufficient.

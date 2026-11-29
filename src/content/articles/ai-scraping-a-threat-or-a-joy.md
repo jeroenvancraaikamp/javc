@@ -3,7 +3,7 @@ title: AI Scraping, a threat or a joy?
 date: 2026-11-28
 categories:
   - AI4IT
-excerpt: 'As part of the AI journey, I activated Chinese Mandarin as a supported language on my website. All pages and articles automatically got translated without me speaking a single word of Chinese.  After a while, I noticed a significant increase in web traffic (thousands of hits per day), and 30-40% of that traffic came from Singapore and China. Traffic from the USA also increased drastically. Once I noticed these new "visitors" were predominantly AI agents scraping my articles and the IT4IT Atlas content, I asked myself: is this good or bad? The answer is not digital...'
+excerpt: 'As part of the AI journey, I activated Chinese Mandarin as a supported language on my website. All pages and articles automatically got translated without me speaking a single word of Chinese.  After a while, I noticed a significant increase in web traffic (thousands of hits per day), and 30-40% of that traffic came from Singapore and China. Traffic from the USA also increased drastically. Once I noticed these new "visitors" were predominantly AI agents scraping my articles and the IT4ESM Atlas content, I asked myself: is this good or bad? The answer is not digital...'
 image: /Unmasking AI crawlers behind a traffic spike.png
 readingTime: null
 popular: false
@@ -18,7 +18,7 @@ Two months after converting my WordPress/PHP websites into AI-native sites that 
 
 When I analyzed the web traffic, I saw that these visitors were either reading very quickly or something else was happening. When I saw what my new "friends" from China were asking my chatbots, I concluded they weren't humans; they were web crawlers, reading page after page, article after article, not skipping a single article/it4i4 product on my website and trying to break into the secured content that I have.
 
-In all fairness, the content of the IT4IT Atlas and Champagne360.nl is also gathered from the internet using AI agents. However, I have instructed our agents to stick to the rules and laws that apply. E.g., if a website's robots.txt tells our agents they aren't welcome on certain pages, my agents don't read, translate, or summarize content from those pages.
+In all fairness, the content of the IT4ESM Atlas and Champagne360.nl is also gathered from the internet using AI agents. However, I have instructed our agents to stick to the rules and laws that apply. E.g., if a website's robots.txt tells our agents they aren't welcome on certain pages, my agents don't read, translate, or summarize content from those pages.
 
 If my agents aren't welcome on your pages, those pages and the products on them will not be included in the repositories I share with the rest of the world. I.e., you could have a great product, but sites like mine won't know about it because, for AI Agents, you don't exist.
 

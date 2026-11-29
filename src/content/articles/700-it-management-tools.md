@@ -13,7 +13,7 @@ lang: en
 linkedin: ''
 ---
 
-### UPDATE: We have published a new [IT4IT Atlas](https://javc.nl/it4it-atlas/) on our site.
+### UPDATE: We have published a new [IT4ESM Atlas](https://javc.nl/it4esm-atlas/) on our site.
 
 Below is an overview of 727 IT management tools meticulously grouped into eight primary categories. This compilation highlights the breadth and depth of the IT management landscape, from strategic planning and governance to day-to-day operations and security oversight  
 

@@ -1,5 +1,5 @@
-// Gartner Magic Quadrant placement of the IT4IT Atlas tools (Leader, Challenger, Visionary, Niche Player), shown on
-// /it4it-atlas/gartner/. Run by the GitHub Action "Update IT4IT Atlas" after maintain-atlas.mjs. Per Magic Quadrant with
+// Gartner Magic Quadrant placement of the IT4ESM Atlas tools (Leader, Challenger, Visionary, Niche Player), shown on
+// /it4esm-atlas/gartner/. Run by the GitHub Action "Update IT4ESM Atlas" after maintain-atlas.mjs. Per Magic Quadrant with
 // tools whose placement is missing (or was not found more than 30 days ago), Claude looks the placement up with web search
 // in public sources: Gartner's own pages and the vendors' own announcements ("named a Leader in the 2026 ..."). Every
 // placement keeps the URL that states it. The MQ graphics themselves are Gartner's copyright and are never copied.
@@ -39,7 +39,7 @@ if (!process.env.ANTHROPIC_API_KEY) {
 }
 
 const client = new Anthropic();
-const SYSTEM = `You look up where vendors are placed in a Gartner Magic Quadrant, for the IT4IT Atlas on javc.nl.
+const SYSTEM = `You look up where vendors are placed in a Gartner Magic Quadrant, for the IT4ESM Atlas on javc.nl.
 Rules:
 - Use web search and web fetch. Only accept a placement that a source states explicitly for this Magic Quadrant and year: Gartner's own pages, or the vendor's own announcement or press release ("X named a Leader in the 2026 Gartner Magic Quadrant for ..."). Credible press coverage that quotes the placement may be used when the vendor has no announcement.
 - Placements are one of: "Leader", "Challenger", "Visionary", "Niche Player". If no source states the placement, answer "unknown". Never guess from market share or from other years or other Magic Quadrants.

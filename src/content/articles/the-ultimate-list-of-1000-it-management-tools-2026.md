@@ -13,7 +13,7 @@ lang: en
 linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7507942730900103168/
 ---
 
-### UPDATE: We have published a new [IT4IT Atlas](https://javc.nl/it4it-atlas/) on our site.
+### UPDATE: We have published a new [IT4ESM Atlas](https://javc.nl/it4esm-atlas/) on our site.
 
 This is an overview of 1136 IT management tools, grouped into 26 categories across 7 domains — Strategy & Planning, Software Engineering & Delivery, IT Service & Asset Management, IT Operations, Security, People, AI — aligned to The Open Group's IT4IT reference architecture and extended to cover every vendor named in the relevant current Gartner Magic Quadrants, plus open-source platforms used at enterprise scale.
 
