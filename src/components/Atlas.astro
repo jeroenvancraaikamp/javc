@@ -27,7 +27,7 @@ const config = {
   sections: TAXONOMY.sections.map((s) => ({ id: s.id, name: s.name, groups: s.groups.map((g) => ({ name: g.name, subs: g.subs.map((x) => ({ id: x.id, name: x.name })) })) })),
   streams: STREAMS,
   domains: TAXONOMY.csdmDomains.map((d) => ({ id: d.id, name: d.name, desc: d.desc })),
-  text: { profile: TEXT.profile, capabilities: TEXT.capabilities, labels: TEXT.labels, gartnerHead: TEXT.gartnerHead, report: TEXT.report, sourceHead: TEXT.sourceHead, checkedOn: TEXT.checkedOn, fromProducer: TEXT.fromProducer, fromThird: TEXT.fromThird, website: TEXT.website, close: TEXT.close, streamsLabel: TEXT.streamsLabel, allStreams: TEXT.allStreams, csdmLabel: TEXT.csdmLabel, allDomains: TEXT.allDomains, all: TEXT.all, allCaps: TEXT.allCaps, results: TEXT.results('{n}'), none: TEXT.none, reset: TEXT.reset, producer: TEXT.producer, source: TEXT.source, error: TEXT.error, prev: TEXT.prev, next: TEXT.next, page: TEXT.page, mq: TEXT.mq, mqTitle: TEXT.mqTitle, mqAll: TEXT.mqAll, mqFilter: TEXT.mqFilter, updatedOn: TEXT.updatedOn },
+  text: { profile: TEXT.profile, capabilities: TEXT.capabilities, labels: TEXT.labels, gartnerHead: TEXT.gartnerHead, report: TEXT.report, sourceHead: TEXT.sourceHead, checkedOn: TEXT.checkedOn, fromProducer: TEXT.fromProducer, fromThird: TEXT.fromThird, website: TEXT.website, close: TEXT.close, streamsLabel: TEXT.streamsLabel, allStreams: TEXT.allStreams, csdmLabel: TEXT.csdmLabel, allDomains: TEXT.allDomains, all: TEXT.all, allCaps: TEXT.allCaps, results: TEXT.results('{n}'), none: TEXT.none, reset: TEXT.reset, producer: TEXT.producer, source: TEXT.source, error: TEXT.error, prev: TEXT.prev, next: TEXT.next, page: TEXT.page, mq: TEXT.mq, mqTitle: TEXT.mqTitle, mqAll: TEXT.mqAll, mqFilter: TEXT.mqFilter, active: TEXT.active, remove: TEXT.remove, mqTab: TEXT.mqTab, updatedOn: TEXT.updatedOn },
   gartnerPage: url(lang, '/it4it-atlas/gartner/'),
   archive: ARCHIVE_TEXT[lang],
 };
@@ -52,6 +52,7 @@ const config = {
 
   <div class="atlas-body">
     <div class="atlas-side">
+      <div id="atlas-active" class="atlas-active" hidden></div>
       <details id="atlas-mq-box" open>
         <summary>Gartner Magic Quadrant</summary>
         <nav id="atlas-mq"></nav>
@@ -215,6 +216,19 @@ const config = {
     root.querySelectorAll<HTMLElement>('.atlas-tabs [data-view]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.view === state.view)));
     $('atlas-q').value = state.q;
     $('atlas-sort').value = state.sort;
+
+    // Sidebar, active filters: one chip per filter with a × to remove it, and "Clear filters" for all of them.
+    const chips: [string, string][] = [];
+    if (state.view) chips.push(['view', state.view === 'gartner' ? T.mqTab : cfg.sections.find((x: any) => x.id === state.view)?.name ?? state.view]);
+    if (state.q) chips.push(['q', `“${state.q}”`]);
+    if (state.mq) chips.push(['mq', `Gartner: ${state.mq === 'any' ? T.mqAll : state.mq}`]);
+    if (state.stream) chips.push(['stream', `IT4IT: ${state.stream}`]);
+    if (state.domain) chips.push(['domain', `CSDM: ${DOMAIN[state.domain] ?? state.domain}`]);
+    if (state.sub) chips.push(['sub', SUB[state.sub]?.name ?? state.sub]);
+    else if (state.group) chips.push(['group', state.group]);
+    $('atlas-active').hidden = !chips.length;
+    $('atlas-active').innerHTML = chips.length ? `<div class="head"><b>${esc(T.active)}</b>${chips.length > 1 ? `<a href="#" data-clear="all">${esc(T.reset)}</a>` : ''}</div>`
+      + `<div class="chips">${chips.map(([k, label]) => `<button type="button" data-clear="${k}" title="${esc(T.remove)}" aria-label="${esc(T.remove + ': ' + label)}">${esc(label)} <span aria-hidden="true">×</span></button>`).join('')}</div>` : '';
 
     // Sidebar, Gartner Magic Quadrant: the header shows all tools in a Magic Quadrant, the rows one placement.
     const inMq = baseFilter('mq');
@@ -381,6 +395,16 @@ const config = {
     e.preventDefault();
     update({ domain: a.dataset.domain! });
   });
+  $('atlas-active').addEventListener('click', (e: Event) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-clear]');
+    if (!el) return;
+    e.preventDefault();
+    const k = el.dataset.clear!;
+    if (k === 'all') update({ view: '', group: '', sub: '', q: '', stream: '', domain: '', mq: '' });
+    else if (k === 'sub') update({ sub: '' });
+    else if (k === 'group') update({ group: '', sub: '' });
+    else update({ [k]: '' } as Partial<typeof state>);
+  });
   // A Gartner row filters; clicking the chosen row again switches the Gartner filter off.
   $('atlas-mq').addEventListener('click', (e: Event) => {
     const a = (e.target as HTMLElement).closest<HTMLElement>('a[data-mq]');
@@ -484,6 +508,15 @@ const config = {
   .atlas-side nav a:hover { background: var(--bg-soft); }
   .atlas-side nav a.on { background: var(--accent); color: #fff; }
   .atlas-side nav a.on small { color: #fff; }
+  .atlas-active { border: 1px solid var(--accent); border-radius: 6px; padding: 10px 12px; margin-bottom: 22px; }
+  .atlas-active[hidden] { display: none; }
+  .atlas-active .head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; margin-bottom: 8px; }
+  .atlas-active .head b { font: 600 15px var(--head-font); color: var(--heading); }
+  .atlas-active .head a { font-size: 13px; font-weight: 600; }
+  .atlas-active .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .atlas-active button { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 3px 6px 3px 10px; border: 1px solid var(--accent); border-radius: 999px; background: #fff; color: var(--accent); font: inherit; font-size: 13px; line-height: 1.3; text-align: left; cursor: pointer; }
+  .atlas-active button span { font-size: 16px; line-height: 1; }
+  .atlas-active button:hover { background: var(--accent); color: #fff; }
   .atlas-side nav a.on .pl { background: #fff; color: var(--accent); border-color: #fff; }
   .atlas-side nav a.parent { font-weight: 400; }
   .atlas-side nav .grp { border-top: 1px solid var(--line); padding-top: 2px; margin-top: 2px; }
