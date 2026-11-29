@@ -138,7 +138,14 @@ for (const t of tools) for (const g of t.gartner) {
   if (!q.url && g.url) q.url = g.url.replace('://gcomdr.pdo.aws.gartner.com/', '://www.gartner.com/');
   if (!q.tools.some((x) => x.id === t.id)) q.tools.push({ id: t.id, name: t.name, vendor: t.vendor, placement: g.placement && g.placement !== 'unknown' ? g.placement : '' });
 }
-const quadrants = [...mqs.values()].sort((a, b) => a.market.localeCompare(b.market, 'en', { sensitivity: 'base' }) || b.year - a.year);
+// Grouped by TBM technology tower (atlas/mq-markets.json); listed markets without Atlas tools yet are shown empty.
+const MQ_MARKETS = JSON.parse(readFileSync('atlas/mq-markets.json', 'utf8'));
+const towerOf = new Map(MQ_MARKETS.towers.flatMap((t, i) => t.markets.map((m, j) => [m, { tower: t.id, order: i * 100 + j }])));
+for (const m of towerOf.keys()) if (![...mqs.values()].some((q) => q.market === m)) mqs.set(`${m}|${MQ_MARKETS.year}`, { market: m, year: MQ_MARKETS.year, url: '', tools: [] });
+const quadrants = [...mqs.values()]
+  .map((q) => ({ ...q, tower: towerOf.get(q.market)?.tower ?? 'other' }))
+  .sort((a, b) => (towerOf.get(a.market)?.order ?? 1e6) - (towerOf.get(b.market)?.order ?? 1e6) || a.market.localeCompare(b.market, 'en', { sensitivity: 'base' }) || b.year - a.year);
+const towers = [...MQ_MARKETS.towers.map(({ id, name }) => ({ id, name })), { id: 'other', name: 'Other' }].filter((t) => quadrants.some((q) => q.tower === t.id));
 
 writeFileSync('src/data/atlas-meta.json', JSON.stringify({
   tools: tools.length,
@@ -146,6 +153,7 @@ writeFileSync('src/data/atlas-meta.json', JSON.stringify({
   checked: tools.map((t) => t.checked).filter(Boolean).sort().pop(),
   gartner: tools.filter((t) => t.gartner.length).length,
   quadrants,
+  towers,
   views,
   domains,
   counts,

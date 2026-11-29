@@ -1,0 +1,15 @@
+{
+  "_comment": "Gartner Magic Quadrants on /it4esm-atlas/gartner/, grouped by TBM technology tower (in this order). A market listed here but without Atlas tools is filled by scripts/atlas-mq-vendors.mjs (nightly GitHub Action): it looks up the vendors in that edition and links or adds their products.",
+  "towers": [
+    { "id": "it-management", "name": "IT Management", "markets": ["IT Service Management Platforms", "AI Applications in IT Service Management", "Observability Platforms", "Service Orchestration and Automation Platforms", "Enterprise Architecture Tools", "SaaS Management Platforms"] },
+    { "id": "application", "name": "Application", "markets": ["AI-Augmented Low-Code Application Platforms", "API Management", "Integration Platform as a Service", "DevSecOps Platforms", "Developer Productivity Insight Platforms", "AI Application Development Platforms", "Cloud-Native Application Platforms", "AI Platforms for Data Science and Machine Learning", "Conversational AI Platforms", "Robotic Process Automation"] },
+    { "id": "data", "name": "Data", "markets": ["Analytics and Business Intelligence Platforms", "Augmented Data Quality Solutions", "Data and Analytics Governance Platforms", "Data Integration Tools", "Master Data Management Solutions", "Cloud Operational Database Management Systems"] },
+    { "id": "compute", "name": "Compute & Cloud", "markets": ["Strategic Cloud Platform Services", "Container Management", "Distributed Hybrid Infrastructure"] },
+    { "id": "storage", "name": "Storage", "markets": ["Enterprise Storage Platforms", "Backup and Data Protection Platforms"] },
+    { "id": "network", "name": "Network", "markets": ["Enterprise Wired and Wireless LAN", "Managed Network Services"] },
+    { "id": "security", "name": "Security & Compliance", "markets": ["Endpoint Protection", "Network Detection and Response", "SASE Platforms", "Security Service Edge", "Security Information and Event Management", "Privileged Access Management", "Hybrid Mesh Firewall", "Email Security", "Cyberthreat Intelligence Technologies", "Software Supply Chain Security", "Third-Party Risk Management Tools for Assurance Leaders"] },
+    { "id": "end-user", "name": "End User", "markets": ["Digital Employee Experience Management Tools", "Endpoint Management Tools", "Desktop as a Service", "Unified Communications as a Service", "Collaborative Work Management", "Document Management"] },
+    { "id": "business", "name": "Business Applications", "markets": ["CRM Sales Platforms", "Sales Performance Management", "Financial Close and Consolidation Solutions", "HCM Suites for 1,000+ Employee Enterprises", "Source-to-Pay Suites"] }
+  ],
+  "year": 2026
+}

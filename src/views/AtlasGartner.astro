@@ -8,7 +8,7 @@ import Base from '../layouts/Base.astro';
 import { locale, url, langOf } from '../i18n';
 import { ATLAS_TEXT } from '../data/atlas-text';
 
-type Quadrant = { market: string; year: number; url: string; tools: { id: string; name: string; vendor: string; placement?: string }[] };
+type Quadrant = { market: string; year: number; url: string; tower?: string; tools: { id: string; name: string; vendor: string; placement?: string }[] };
 const ORDER = ['Leader', 'Challenger', 'Visionary', 'Niche Player', ''];
 const rank = (p?: string) => { const i = ORDER.indexOf(p ?? ''); return i < 0 ? ORDER.length : i; };
 const lang = langOf(Astro.url.pathname);
@@ -18,6 +18,9 @@ const quadrants = ((META as { quadrants?: Quadrant[] }).quadrants ?? []).map((q)
   ...q,
   tools: [...q.tools].sort((a, b) => rank(a.placement) - rank(b.placement) || a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })),
 }));
+const towers = ((META as { towers?: { id: string; name: string }[] }).towers ?? [{ id: 'other', name: '' }])
+  .map((t) => ({ ...t, quadrants: quadrants.filter((q) => (q.tower ?? 'other') === t.id) }))
+  .filter((t) => t.quadrants.length);
 const toolCount = new Set(quadrants.flatMap((q) => q.tools.map((t) => t.id))).size;
 const atlas = url(lang, '/it4esm-atlas/');
 const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -26,22 +29,31 @@ const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('N
   <div class="wrap page-body atlas-page">
     <section class="atlas-mq">
       <h1 class="atlas-guide-title">IT4ESM Atlas · {TEXT.mqPage}</h1>
-      <p>{TEXT.mqIntro(nf.format(toolCount), nf.format(quadrants.length))}</p>
+      <p>{TEXT.mqIntro(nf.format(toolCount), nf.format(quadrants.length))} {TEXT.mqGrouped}</p>
       <div class="atlas-mq-body">
         <div class="atlas-mq-side">
           <details open>
             <summary>Gartner Magic Quadrants <small>{nf.format(quadrants.length)}</small></summary>
             <nav>
-              {quadrants.map((q) => (
-                <a href={`#${slug(q)}`}><span>{q.market}</span> <small>{nf.format(q.tools.length)}</small></a>
+              {towers.map((t) => (
+                <Fragment>
+                  <a class="tower" href={`#tower-${t.id}`}><span>{t.name}</span> <small>{nf.format(t.quadrants.length)}</small></a>
+                  {t.quadrants.map((q) => (
+                    <a href={`#${slug(q)}`}><span>{q.market}</span> <small>{nf.format(q.tools.length)}</small></a>
+                  ))}
+                </Fragment>
               ))}
             </nav>
           </details>
         </div>
         <div class="atlas-mq-list">
-          {quadrants.map((q) => (
+          {towers.map((tw) => (
+            <section class="atlas-mq-tower" id={`tower-${tw.id}`}>
+            <h2 class="atlas-mq-tower-title">{tw.name} <small>{nf.format(tw.quadrants.length)} Magic Quadrants</small></h2>
+          {tw.quadrants.map((q) => (
             <article class="atlas-mq-block" id={slug(q)}>
-              <h2><a href={`#${slug(q)}`}>{q.market}</a> <small>{q.year}</small></h2>
+              <h3><a href={`#${slug(q)}`}>{q.market}</a> <small>{q.year}</small></h3>
+              {!q.tools.length && <p class="atlas-mq-pending">{TEXT.mqPending}</p>}
               <ul>
                 {q.tools.map((t) => (
                   <li>
@@ -56,6 +68,8 @@ const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('N
                 {q.url && <a href={q.url} target="_blank" rel="noopener">{TEXT.mqReport} ↗</a>}
               </p>
             </article>
+          ))}
+            </section>
           ))}
         </div>
       </div>
@@ -84,7 +98,7 @@ const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('N
   .atlas-mq-side nav a:hover { background: var(--bg-soft); }
   .atlas-mq-list { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
   .atlas-mq-block { scroll-margin-top: 150px; }
-  .atlas-mq-block h2 a { color: inherit; }
+  .atlas-mq-block h3 a { color: inherit; }
   @media (max-width: 900px) {
     .atlas-mq-body { grid-template-columns: 1fr; gap: 16px; }
     .atlas-mq-side { position: static; max-height: none; overflow: visible; }
@@ -93,8 +107,8 @@ const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('N
     .atlas-mq-side details[open] summary { margin-bottom: 8px; }
   }
   .atlas-mq-block { border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; }
-  .atlas-mq-block h2 { margin: 0 0 10px; font-size: 18px; line-height: 1.3; }
-  .atlas-mq-block h2 small { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 4px; }
+  .atlas-mq-block h3 { margin: 0 0 10px; font-size: 18px; line-height: 1.3; }
+  .atlas-mq-block h3 small { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 4px; }
   .atlas-mq-block ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.45; columns: 3; column-gap: 18px; flex: 1; }
   @media (max-width: 1200px) { .atlas-mq-block ul { columns: 2; } }
   @media (max-width: 600px) { .atlas-mq-block ul { columns: 1; } }
@@ -105,6 +119,12 @@ const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('N
   .atlas-mq-block .pl-leader { color: #fff; background: var(--accent); border-color: var(--accent); }
   .atlas-mq-block .pl-challenger, .atlas-mq-block .pl-visionary { color: var(--accent); border-color: var(--accent); }
   .atlas-mq-block .pl-niche-player { color: #5b6b63; border-color: #b9c4be; }
+  .atlas-mq-tower { display: flex; flex-direction: column; gap: 22px; scroll-margin-top: 150px; }
+  .atlas-mq-tower-title { margin: 10px 0 -8px; font-size: 22px; }
+  .atlas-mq-tower-title small { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 6px; }
+  .atlas-mq-side nav a.tower { font-weight: 600; color: var(--heading); margin-top: 8px; }
+  .atlas-mq-side nav a:not(.tower) { padding-left: 18px; }
+  .atlas-mq-pending { margin: 0; font-size: 14px; color: var(--muted); font-style: italic; }
   .atlas-mq-foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
   .atlas-mq-foot a { font-weight: 600; }
   .atlas-note { margin-top: 30px; font-size: 13px; color: var(--muted); line-height: 1.6; }
