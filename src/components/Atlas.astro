@@ -30,25 +30,11 @@ const config = {
   text: { profile: TEXT.profile, capabilities: TEXT.capabilities, labels: TEXT.labels, gartnerHead: TEXT.gartnerHead, report: TEXT.report, sourceHead: TEXT.sourceHead, checkedOn: TEXT.checkedOn, fromProducer: TEXT.fromProducer, fromThird: TEXT.fromThird, website: TEXT.website, close: TEXT.close, streamsLabel: TEXT.streamsLabel, allStreams: TEXT.allStreams, csdmLabel: TEXT.csdmLabel, allDomains: TEXT.allDomains, all: TEXT.all, allCaps: TEXT.allCaps, results: TEXT.results('{n}'), none: TEXT.none, reset: TEXT.reset, producer: TEXT.producer, source: TEXT.source, error: TEXT.error, prev: TEXT.prev, next: TEXT.next, page: TEXT.page, mq: TEXT.mq, mqTitle: TEXT.mqTitle, mqAll: TEXT.mqAll, mqFilter: TEXT.mqFilter, active: TEXT.active, remove: TEXT.remove, mqTab: TEXT.mqTab, updatedOn: TEXT.updatedOn },
   gartnerPage: url(lang, '/it4it-atlas/gartner/'),
   archive: ARCHIVE_TEXT[lang],
+  platforms: TEXT.platforms,
 };
 ---
 <div class="atlas" id="atlas">
   <div class="prose atlas-updated"><p set:html={TEXT.updated(updated).replace('{changes}', url(lang, '/it4it-atlas/changes/'))} /></div>
-  <div class="atlas-stats">
-    <div><b>{nf.format(META.tools)}</b><span>{TEXT.tools}</span></div>
-    <div><b>{TAXONOMY.sections.length}</b><span>{TEXT.sections}</span></div>
-    <div><b>{subTotal}</b><span>{TEXT.subcategories}</span></div>
-    <div><b>{nf.format(META.gartner)}</b><span>{TEXT.gartner}</span></div>
-  </div>
-
-  <div class="atlas-tabbar">
-  <div class="atlas-tabs" role="tablist">
-    <button type="button" role="tab" data-view="" aria-selected="true">{TEXT.all} <small>{nf.format(META.tools)}</small></button>
-    {TAXONOMY.sections.map((s) => <button type="button" role="tab" data-view={s.id} aria-selected="false">{s.name} <small>{nf.format(views[s.id] ?? 0)}</small></button>)}
-    <button type="button" role="tab" data-view="gartner" aria-selected="false">{TEXT.mqTab} <small>{nf.format(META.gartner)}</small></button>
-  </div>
-  <span id="atlas-count" class="atlas-count" role="status"></span>
-  </div>
 
   <div class="atlas-body">
     <div class="atlas-side">
@@ -81,6 +67,13 @@ const config = {
       <AtlasSubscribe />
     </div>
     <div class="atlas-main">
+      <div class="atlas-tabbar">
+        <div class="atlas-tabs" role="tablist">
+          <button type="button" role="tab" data-view="" aria-selected="true">{TEXT.platforms.all} <small>{nf.format(META.tools)}</small></button>
+          {(['it4it', 'technology', 'business'] as const).map((id) => <button type="button" role="tab" data-view={id} aria-selected="false">{TEXT.platforms[id]} <small>{nf.format(views[id] ?? 0)}</small></button>)}
+        </div>
+        <span id="atlas-count" class="atlas-count" role="status"></span>
+      </div>
       <div class="atlas-controls">
         <input type="search" id="atlas-q" placeholder={TEXT.search} aria-label={TEXT.search} />
         <select id="atlas-sort" aria-label="Sort">
@@ -184,7 +177,8 @@ const config = {
       view: p.get('view') ?? '', group: p.get('group') ?? '', sub: p.get('sub') ?? '', q: p.get('q') ?? '',
       sort: p.get('sort') ?? 'az', stream: p.get('stream') ?? '', domain: p.get('domain') ?? '', mq: p.get('mq') ?? '', mqm: p.get('mqm') ?? '', page: Math.max(1, +(p.get('page') ?? 1) || 1),
     });
-    if (p.get('mq') === '1') { state.view = 'gartner'; state.mq = ''; } // links from before the Gartner tab
+    // Links from before the Gartner table (?mq=1 and the former Gartner tab) show all tools in a Magic Quadrant.
+    if (p.get('mq') === '1' || state.view === 'gartner') { state.view = ''; state.mq = 'any'; }
     if (state.mq !== 'any') state.mq = PLACEMENTS.filter((pl) => mqList(state.mq).includes(pl)).join(',');
     if (state.view === 'workplace') state.view = 'business'; // workplace platforms are part of business applications now
   }
@@ -234,7 +228,7 @@ const config = {
 
     // Sidebar, active filters: one chip per filter with a × to remove it, and "Clear filters" for all of them.
     const chips: [string, string][] = [];
-    if (state.view) chips.push(['view', state.view === 'gartner' ? T.mqTab : cfg.sections.find((x: any) => x.id === state.view)?.name ?? state.view]);
+    if (state.view) chips.push(['view', cfg.platforms[state.view] ?? state.view]);
     if (state.q) chips.push(['q', `“${state.q}”`]);
     if (state.mq === 'any') chips.push(['mq', `Gartner: ${T.mqAll}`]);
     else for (const pl of mqList(state.mq)) chips.push([`mq:${pl}`, `Gartner: ${pl}`]);
@@ -519,17 +513,17 @@ const config = {
 
 <style is:global>
   .atlas-page { max-width: 1400px; }
-  .atlas-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 10px 0 8px; }
-  .atlas-stats div { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; background: var(--bg-soft); }
-  .atlas-stats b { display: block; font: 700 26px/1.2 var(--head-font); color: var(--heading); }
-  .atlas-stats span { color: var(--muted); font-size: 13px; line-height: 1.4; display: block; }
   .atlas-updated p { margin-top: 0; }
-  .atlas-tabbar { display: flex; align-items: center; gap: 12px; border-bottom: 2px solid var(--line); margin-bottom: 20px; scroll-margin-top: 90px; }
+  .atlas-side, .atlas-main { min-width: 0; }
+  .atlas-side nav a { min-width: 0; overflow-wrap: anywhere; }
+  .atlas-tabbar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; scroll-margin-top: 150px; }
   .atlas-tabs { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 0; }
   .atlas-count { flex: none; font: 600 14px var(--head-font); color: var(--heading); white-space: nowrap; }
-  .atlas-tabs button { background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: 10px 14px; font: 600 15px var(--head-font); color: var(--text); cursor: pointer; }
+  .atlas-tabs button { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 4px; padding: 8px 14px; font: 600 14px var(--head-font); color: var(--text); cursor: pointer; }
+  .atlas-tabs button:hover { border-color: var(--accent); }
   .atlas-tabs button small { color: var(--muted); font-weight: 400; margin-left: 4px; }
-  .atlas-tabs button[aria-selected="true"] { border-bottom-color: var(--accent); color: var(--accent); }
+  .atlas-tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .atlas-tabs button[aria-selected="true"] small { color: #fff; }
   .atlas-body { display: grid; grid-template-columns: 270px 1fr; gap: 30px; align-items: start; }
   .atlas-side details + details { margin-top: 22px; }
   .atlas-side summary { font: 600 15px var(--head-font); color: var(--heading); cursor: pointer; margin-bottom: 10px; }
@@ -634,8 +628,7 @@ const config = {
     .atlas-side summary { margin: 0; }
     .atlas-side details[open] summary { margin-bottom: 8px; }
     .atlas-list { grid-template-columns: 1fr; }
-    .atlas-stats { grid-template-columns: repeat(2, 1fr); }
-  }
+    }
   @media (max-width: 600px) {
     .atlas-tabs { flex-wrap: nowrap; overflow-x: auto; }
     .atlas-tabs button { white-space: nowrap; padding: 10px; }
