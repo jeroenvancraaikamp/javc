@@ -52,6 +52,10 @@ const config = {
 
   <div class="atlas-body">
     <div class="atlas-side">
+      <details id="atlas-mq-box" open>
+        <summary><a href="#" data-mq="any" id="atlas-mq-head" title={TEXT.mqFilter}>Gartner Magic Quadrant <small></small></a></summary>
+        <nav id="atlas-mq"></nav>
+      </details>
       <details id="atlas-streams-box" open>
         <summary>{TEXT.streamsLabel}</summary>
         <nav id="atlas-streams"></nav>
@@ -112,7 +116,10 @@ const config = {
   const SUB: Record<string, { name: string; group: string; section: string }> = {};
   for (const s of cfg.sections) for (const g of s.groups) for (const x of g.subs) SUB[x.id] = { name: x.name, group: g.name, section: s.id };
 
-  const state = { view: '', group: '', sub: '', q: '', sort: 'az', stream: '', domain: '', page: 1 };
+  const state = { view: '', group: '', sub: '', q: '', sort: 'az', stream: '', domain: '', mq: '', page: 1 };
+  // The Gartner filter: 'any' = in at least one Magic Quadrant, else a placement that the tool has in at least one.
+  const PLACEMENTS = ['Leader', 'Challenger', 'Visionary', 'Niche Player'];
+  const mqMatch = (t: Tool, mq: string) => !mq || (mq === 'any' ? t.gartner.length > 0 : t.gartner.some((g) => g.placement === mq));
   let tools: Tool[] = [];
 
   // The signed-in editor (the GitHub token of the CMS at /admin) gets a bin on every card, which archives the tool:
@@ -160,9 +167,10 @@ const config = {
     const p = new URLSearchParams(location.search);
     Object.assign(state, {
       view: p.get('view') ?? '', group: p.get('group') ?? '', sub: p.get('sub') ?? '', q: p.get('q') ?? '',
-      sort: p.get('sort') ?? 'az', stream: p.get('stream') ?? '', domain: p.get('domain') ?? '', page: Math.max(1, +(p.get('page') ?? 1) || 1),
+      sort: p.get('sort') ?? 'az', stream: p.get('stream') ?? '', domain: p.get('domain') ?? '', mq: p.get('mq') ?? '', page: Math.max(1, +(p.get('page') ?? 1) || 1),
     });
-    if (p.get('mq') === '1') state.view = 'gartner'; // links from before the Gartner tab
+    if (p.get('mq') === '1') { state.view = 'gartner'; state.mq = ''; } // links from before the Gartner tab
+    if (state.mq !== 'any' && !PLACEMENTS.includes(state.mq)) state.mq = '';
     if (state.view === 'workplace') state.view = 'business'; // workplace platforms are part of business applications now
   }
   function writeUrl() {
@@ -174,6 +182,7 @@ const config = {
     if (state.sort !== 'az') p.set('sort', state.sort);
     if (state.stream) p.set('stream', state.stream);
     if (state.domain) p.set('domain', state.domain);
+    if (state.mq) p.set('mq', state.mq);
     if (state.page > 1) p.set('page', String(state.page));
     const qs = p.toString();
     history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
@@ -186,13 +195,14 @@ const config = {
 
   // Everything except the capability filter, so the sidebar can show how many tools each capability has
   // (and without the value stream or CSDM domain filter for the counts of those sections).
-  function baseFilter(skip: '' | 'stream' | 'domain' = '') {
+  function baseFilter(skip: '' | 'stream' | 'domain' | 'mq' = '') {
     const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
     return tools.filter((t) => {
       if (section() && !t.views.includes(section())) return false;
       if (state.view === 'gartner' && !t.gartner.length) return false;
       if (skip !== 'stream' && state.stream && !t.streams.includes(state.stream)) return false;
       if (skip !== 'domain' && state.domain && !t.domains.includes(state.domain)) return false;
+      if (skip !== 'mq' && !mqMatch(t, state.mq)) return false;
       if (words.length) {
         const hay = `${t.name} ${t.vendor} ${t.description} ${t.tags.join(' ')} ${t.subs.map((s) => SUB[s]?.name).join(' ')}`.toLowerCase();
         if (!words.every((w) => hay.includes(w))) return false;
@@ -205,6 +215,14 @@ const config = {
     root.querySelectorAll<HTMLElement>('.atlas-tabs [data-view]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.view === state.view)));
     $('atlas-q').value = state.q;
     $('atlas-sort').value = state.sort;
+
+    // Sidebar, Gartner Magic Quadrant: the header shows all tools in a Magic Quadrant, the rows one placement.
+    const inMq = baseFilter('mq');
+    const mqCount = (mq: string) => inMq.filter((t) => mqMatch(t, mq)).length;
+    $('atlas-mq-head').classList.toggle('on', state.mq === 'any');
+    $('atlas-mq-head').querySelector('small').textContent = nf.format(mqCount('any'));
+    $('atlas-mq').innerHTML = `<a href="#" data-mq="" class="${!state.mq ? 'on' : ''}">${esc(T.all)} <small>${nf.format(inMq.length)}</small></a>`
+      + PLACEMENTS.map((pl) => `<a href="#" data-mq="${esc(pl)}" class="${state.mq === pl ? 'on' : ''}"><span><em class="pl pl-${pl.replace(' ', '-').toLowerCase()}">${esc(pl)}</em></span> <small>${nf.format(mqCount(pl))}</small></a>`).join('');
 
     // Sidebar, value streams: same layout as the capabilities, hidden where no tool has a value stream.
     const all = baseFilter('stream');
@@ -365,6 +383,13 @@ const config = {
     e.preventDefault();
     update({ domain: a.dataset.domain! });
   });
+  // The header of the Gartner table is a filter too; clicking it does not fold the table.
+  $('atlas-mq-box').addEventListener('click', (e: Event) => {
+    const a = (e.target as HTMLElement).closest<HTMLElement>('a[data-mq]');
+    if (!a) return;
+    e.preventDefault();
+    update({ mq: a.dataset.mq! });
+  });
   $('atlas-streams').addEventListener('click', (e: Event) => {
     const a = (e.target as HTMLElement).closest<HTMLElement>('a[data-stream]');
     if (!a) return;
@@ -401,7 +426,7 @@ const config = {
     }
     if ((e.target as HTMLElement).id !== 'atlas-reset') return;
     e.preventDefault();
-    update({ view: '', group: '', sub: '', q: '', stream: '', domain: '' });
+    update({ view: '', group: '', sub: '', q: '', stream: '', domain: '', mq: '' });
   });
   $('atlas-pages').addEventListener('click', (e: Event) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-page]');
@@ -461,6 +486,12 @@ const config = {
   .atlas-side nav a:hover { background: var(--bg-soft); }
   .atlas-side nav a.on { background: var(--accent); color: #fff; }
   .atlas-side nav a.on small { color: #fff; }
+  .atlas-side summary a { display: inline-flex; gap: 8px; align-items: baseline; padding: 2px 6px; margin-left: -6px; border-radius: 4px; color: inherit; }
+  .atlas-side summary a small { color: var(--muted); font-weight: 400; font-size: 13px; }
+  .atlas-side summary a:hover { background: var(--bg-soft); }
+  .atlas-side summary a.on { background: var(--accent); color: #fff; }
+  .atlas-side summary a.on small { color: #fff; }
+  .atlas-side nav a.on .pl { background: #fff; color: var(--accent); border-color: #fff; }
   .atlas-side nav a.parent { font-weight: 400; }
   .atlas-side nav .grp { border-top: 1px solid var(--line); padding-top: 2px; margin-top: 2px; }
   .atlas-side nav h4 + .grp { border-top: 0; }
