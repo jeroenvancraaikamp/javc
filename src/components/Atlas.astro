@@ -28,6 +28,7 @@ const config = {
   streams: STREAMS,
   domains: TAXONOMY.csdmDomains.map((d) => ({ id: d.id, name: d.name, desc: d.desc })),
   text: { profile: TEXT.profile, capabilities: TEXT.capabilities, labels: TEXT.labels, gartnerHead: TEXT.gartnerHead, report: TEXT.report, sourceHead: TEXT.sourceHead, checkedOn: TEXT.checkedOn, fromProducer: TEXT.fromProducer, fromThird: TEXT.fromThird, website: TEXT.website, close: TEXT.close, streamsLabel: TEXT.streamsLabel, allStreams: TEXT.allStreams, csdmLabel: TEXT.csdmLabel, allDomains: TEXT.allDomains, all: TEXT.all, allCaps: TEXT.allCaps, results: TEXT.results('{n}'), none: TEXT.none, reset: TEXT.reset, producer: TEXT.producer, source: TEXT.source, error: TEXT.error, prev: TEXT.prev, next: TEXT.next, page: TEXT.page, mq: TEXT.mq, mqTitle: TEXT.mqTitle, updatedOn: TEXT.updatedOn },
+  gartnerPage: url(lang, '/it4it-atlas/gartner/'),
   archive: ARCHIVE_TEXT[lang],
 };
 ---
@@ -96,7 +97,7 @@ const config = {
 <script>
   import { xlsx } from '../scripts/xlsx';
 
-  type Tool = { id: string; name: string; vendor: string; url: string; source: string; checked: string; description: string; descSource?: string; note?: string; logo?: string; subs: string[]; tags: string[]; views: string[]; streams: string[]; domains: string[]; gartner: { market: string; vendor: string; year: number; url: string }[] };
+  type Tool = { id: string; name: string; vendor: string; url: string; source: string; checked: string; description: string; descSource?: string; note?: string; logo?: string; subs: string[]; tags: string[]; views: string[]; streams: string[]; domains: string[]; gartner: { market: string; vendor: string; year: number; url: string; placement?: string }[] };
   const root = document.getElementById('atlas')!;
   const cfg = JSON.parse(document.getElementById('atlas-config')!.textContent!);
   const T = cfg.text;
@@ -271,10 +272,14 @@ const config = {
   // A date in short form, e.g. "28 Oct 2026".
   const short = (d: string) => { const x = new Date(d); return isNaN(+x) ? d : x.toLocaleDateString(cfg.lang, { day: 'numeric', month: 'short', year: 'numeric' }); };
   function host(u: string) { try { return new URL(u).hostname; } catch { return ''; } }
+  // The Gartner Magic Quadrants of a tool: a link to its block on the Gartner page and the placement as a badge.
+  const mqSlug = (g: { market: string; year: number }) => `${g.market}-${g.year}`.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const mqHref = (g: { market: string; year: number }) => `${cfg.gartnerPage}#${mqSlug(g)}`;
+  const placementBadge = (g: { placement?: string }) => g.placement && g.placement !== 'unknown' ? ` <em class="pl pl-${esc(g.placement.replace(' ', '-').toLowerCase())}">${esc(g.placement)}</em>` : '';
   function card(t: Tool) {
     const subs = subsInView(t);
     const first = SUB[subs[0]];
-    const mq = t.gartner.length ? `<span class="mq" title="${esc(T.mqTitle + ' ' + t.gartner.map((g) => g.market).join('; '))}">${esc(T.mq)}</span>` : '';
+    const mq = t.gartner.length ? `<div class="mqs"><div class="cap">Gartner Magic Quadrant</div><ul>${t.gartner.map((g) => `<li><a href="${esc(mqHref(g))}" title="${esc(T.mqTitle + ' ' + g.market + ' (' + g.year + ')')}">${esc(g.market)}</a>${placementBadge(g)}</li>`).join('')}</ul></div>` : '';
     const tags = subs.slice(0, 2).map((s) => `<span class="tag">${esc(SUB[s]?.name ?? s)}</span>`).join('') + (subs.length > 2 ? `<span class="tag more">+${subs.length - 2}</span>` : '');
     const bin = ghToken() ? `<button type="button" class="atlas-archive" data-archive="${esc(t.id)}" title="${esc(cfg.archive.title)}" aria-label="${esc(cfg.archive.title)}">${BIN}</button>` : '';
     return `<article class="atlas-card">${bin}
@@ -285,7 +290,8 @@ const config = {
         <div class="vendor">${esc(t.vendor)}</div>
         <p>${esc(t.description)}</p>
         <div class="csdm">${t.domains.map((d) => `<span title="CSDM 5">${esc(DOMAIN[d] ?? d)}</span>`).join('')}</div>
-        <div class="tags">${tags}${mq}</div>
+        <div class="tags">${tags}</div>
+        ${mq}
         <div class="links">${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener nofollow">${esc(T.producer)} ↗</a>` : ''}${t.source && t.source !== t.url ? `<a href="${esc(t.source)}" target="_blank" rel="noopener nofollow">${esc(T.source)} ↗</a>` : ''}${t.checked ? `<span class="date" title="${esc(T.updatedOn + ' ' + short(t.checked))}">↻ ${esc(short(t.checked))}</span>` : ''}</div>
       </div>
     </article>`;
@@ -315,7 +321,7 @@ const config = {
     if (t.tags.length) html += `<h3>${esc(T.labels)}</h3><div class="tags">${t.tags.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}</div>`;
     if (t.domains.length) html += `<h3>${esc(T.csdmLabel)}</h3><div class="tags">${t.domains.map((x) => `<span class="tag">${esc(DOMAIN[x] ?? x)}</span>`).join('')}</div>`;
     if (t.streams.length) html += `<h3>${esc(T.streamsLabel)}</h3><div class="tags">${t.streams.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}</div>`;
-    if (t.gartner.length) html += `<h3>${esc(T.gartnerHead)}</h3><ul>${t.gartner.map((g) => `<li>${esc(g.market)} <small>(${esc(g.vendor)})</small>${g.url ? ' · ' + link(g.url, T.report) : ''}</li>`).join('')}</ul>`;
+    if (t.gartner.length) html += `<h3>${esc(T.gartnerHead)}</h3><ul>${t.gartner.map((g) => `<li><a href="${esc(mqHref(g))}">${esc(g.market)}</a> <small>(${esc(g.vendor)}, ${g.year})</small>${placementBadge(g)}${g.url ? ' · ' + link(g.url, T.report) : ''}</li>`).join('')}</ul>`;
     html += `<h3>${esc(T.sourceHead)}</h3><p class="small">${t.source ? link(t.source, host(t.source)) : ''}${t.checked ? ` · ${esc(T.checkedOn)} ${esc(date(t.checked))}` : ''}<br>${esc(t.descSource === 'producer' ? T.fromProducer : t.descSource ? T.fromThird : '')}</p>`;
     if (t.note) html += `<p class="small muted">${esc(t.note)}</p>`;
     if (t.url) html += `<p>${link(t.url, T.website)}</p>`;
@@ -505,7 +511,15 @@ const config = {
   .atlas-card .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
   .atlas-card .csdm + .tags { margin-top: 0; }
   .atlas-card .tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--line); }
-  .atlas-card .mq { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #fdf3e1; border: 1px solid #f0d49b; color: #8a5a00; cursor: help; }
+  .atlas-card .mqs { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .atlas-card .mqs ul { list-style: none; margin: 4px 0 0; padding: 0; font-size: 13px; line-height: 1.4; }
+  .atlas-card .mqs li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 2px 0; }
+  .atlas-card .mqs li a { color: var(--text); }
+  .atlas-card .mqs li a:hover { color: var(--accent); }
+  .atlas .pl { flex: none; display: inline-block; font-style: normal; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 3px; border: 1px solid; white-space: nowrap; }
+  .atlas .pl-leader { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .atlas .pl-challenger, .atlas .pl-visionary { color: var(--accent); border-color: var(--accent); }
+  .atlas .pl-niche-player { color: #5b6b63; border-color: #b9c4be; }
   .atlas-card .links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 10px; font-size: 13px; font-weight: 600; }
   .atlas-card .links .date { margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 400; white-space: nowrap; }
   .atlas-pages { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 24px 0 0; }
