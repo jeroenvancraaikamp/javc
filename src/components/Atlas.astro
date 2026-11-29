@@ -21,6 +21,11 @@ const views = META.views as Record<string, number>;
 const subTotal = TAXONOMY.sections.reduce((n, s) => n + s.groups.reduce((m, g) => m + g.subs.length, 0), 0);
 // The last daily update (scripts/maintain-atlas.mjs), else the latest check of a description.
 const updated = new Date((META.activity as { date: string }[])[0]?.date ?? META.checked).toLocaleDateString(locale[lang], { day: 'numeric', month: 'long', year: 'numeric' });
+// The page intro (the page text from Entry.astro) and the daily-update line form one paragraph; it is hidden while
+// the visitor scrolls down or filters (see the script).
+const updatedHtml = TEXT.updated(updated).replace('{changes}', url(lang, '/it4esm-atlas/changes/'));
+const slotHtml = Astro.slots.has('default') ? (await Astro.slots.render('default')).trim() : '';
+const introHtml = /<\/p>$/.test(slotHtml) ? slotHtml.replace(/<\/p>$/, ` ${updatedHtml}</p>`) : `${slotHtml}<p>${updatedHtml}</p>`;
 // What the script in the browser needs: the categories and the texts that it fills in.
 const config = {
   lang: locale[lang],
@@ -34,7 +39,7 @@ const config = {
 };
 ---
 <div class="atlas" id="atlas">
-  <div class="prose atlas-updated"><p set:html={TEXT.updated(updated).replace('{changes}', url(lang, '/it4esm-atlas/changes/'))} /></div>
+  <div class="atlas-intro" id="atlas-intro"><div class="prose" set:html={introHtml} /></div>
 
   <div class="atlas-body">
     <div class="atlas-side">
@@ -225,6 +230,21 @@ const config = {
     });
   }
 
+  // The intro at the top folds away while the visitor filters, and once it has scrolled out of view; it comes back at
+  // the top of the page without filters. When it folds on scrolling, the page scrolls back by its height so the list
+  // does not jump.
+  const intro = $('atlas-intro');
+  let filtering = false;
+  function toggleIntro() {
+    const hide = filtering || window.scrollY > intro.offsetTop + intro.offsetHeight;
+    if (hide === intro.hidden) return;
+    if (!hide && window.scrollY > 0) return;
+    const h = intro.offsetHeight;
+    intro.hidden = hide;
+    if (hide && !filtering) window.scrollBy(0, -h);
+  }
+  window.addEventListener('scroll', () => { if (!filtering) toggleIntro(); }, { passive: true });
+
   function render() {
     root.querySelectorAll<HTMLElement>('.atlas-tabs [data-view]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.view === state.view)));
     $('atlas-q').value = state.q;
@@ -242,6 +262,8 @@ const config = {
     if (state.sub) chips.push(['sub', SUB[state.sub]?.name ?? state.sub]);
     else if (state.group) chips.push(['group', state.group]);
     $('atlas-active').hidden = !chips.length;
+    filtering = chips.length > 0;
+    toggleIntro();
     $('atlas-active').innerHTML = chips.length ? `<div class="head"><b>${esc(T.active)}</b>${chips.length > 1 ? `<a href="#" data-clear="all">${esc(T.reset)}</a>` : ''}</div>`
       + `<div class="chips">${chips.map(([k, label]) => `<button type="button" data-clear="${k}" title="${esc(T.remove)}" aria-label="${esc(T.remove + ': ' + label)}">${esc(label)} <span aria-hidden="true">×</span></button>`).join('')}</div>` : '';
 
@@ -517,7 +539,10 @@ const config = {
 
 <style is:global>
   .atlas-page { max-width: 1400px; }
-  .atlas-updated p { margin-top: 0; }
+  .atlas-page.page-body { padding-top: 24px; }
+  .atlas-intro[hidden] { display: none; }
+  .atlas-intro .prose p { margin: 0 0 18px; }
+  .atlas-intro .translated-note { margin: 0 0 8px; }
   .atlas-side, .atlas-main { min-width: 0; }
   .atlas-side nav a { min-width: 0; overflow-wrap: anywhere; }
   .atlas-tabbar { display: flex; align-items: center; gap: 6px; margin-bottom: 0; scroll-margin-top: 150px; }
