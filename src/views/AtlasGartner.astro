@@ -51,10 +51,16 @@ const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('N
           </details>
         </div>
         <div class="atlas-mq-list">
-          <div class="atlas-mq-pls" role="group" aria-label="Gartner Magic Quadrant">
-            {PLACEMENTS.map((p) => (
-              <button type="button" data-pl={p} aria-pressed="false"><em class={plClass(p)}>{p}</em> <small>{nf.format(plCount(p))}</small></button>
-            ))}
+          <div class="atlas-mq-bar">
+            <div class="atlas-mq-pls" role="group" aria-label="Gartner Magic Quadrant">
+              {PLACEMENTS.map((p) => (
+                <button type="button" data-pl={p} aria-pressed="false"><em class={plClass(p)}>{p}</em> <small>{nf.format(plCount(p))}</small></button>
+              ))}
+            </div>
+            <label class="atlas-mq-search">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+              <input type="search" id="mq-q" placeholder={TEXT.mqSearch} aria-label={TEXT.mqSearch} />
+            </label>
           </div>
           <p id="mq-none" class="atlas-mq-pending" hidden>{TEXT.none}</p>
           {towers.map((tw) => (
@@ -103,17 +109,24 @@ const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('N
   const box = document.getElementById('mq-active')!;
   const fromUrl = (new URLSearchParams(location.search).get('pl') ?? '').split(',');
   let chosen = PLACEMENTS.filter((p) => fromUrl.includes(p));
+  // Search on product or vendor name (the text of each list item), combined with the placement filter.
+  const input = document.getElementById('mq-q') as HTMLInputElement;
+  let q = (new URLSearchParams(location.search).get('q') ?? '').trim();
+  input.value = q;
+  const norm = (v: string) => v.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
   const setCount = (el: Element | null, n: number) => { if (el) el.textContent = nf.format(n); };
 
   function apply() {
-    const on = chosen.length > 0;
+    const on = chosen.length > 0 || q !== '';
+    const words = norm(q).split(/\s+/).filter(Boolean);
     document.querySelectorAll<HTMLButtonElement>('.atlas-mq-pls button').forEach((b) => b.setAttribute('aria-pressed', String(chosen.includes(b.dataset.pl!))));
     let shown = 0;
     document.querySelectorAll<HTMLElement>('.atlas-mq-tower').forEach((tw) => {
       let blocks = 0;
       tw.querySelectorAll<HTMLElement>('.atlas-mq-block').forEach((bl) => {
         let n = 0;
-        bl.querySelectorAll<HTMLElement>('li').forEach((li) => { const ok = !on || chosen.includes(li.dataset.pl!); li.hidden = !ok; if (ok) n++; });
+        bl.querySelectorAll<HTMLElement>('li').forEach((li) => { const text = norm(li.textContent ?? '');
+          const ok = (!chosen.length || chosen.includes(li.dataset.pl!)) && words.every((w) => text.includes(w)); li.hidden = !ok; if (ok) n++; });
         const visible = !on || n > 0;
         bl.hidden = !visible;
         bl.querySelector('.atlas-mq-pending')?.toggleAttribute('hidden', on);
@@ -130,10 +143,11 @@ const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('N
     });
     document.getElementById('mq-none')!.hidden = shown > 0;
     box.hidden = !on;
-    box.innerHTML = on ? `<div class="head"><b>${esc(box.dataset.active!)}</b>${chosen.length > 1 ? `<a href="#" data-clear="all">${esc(box.dataset.reset!)}</a>` : ''}</div>`
-      + `<div class="chips">${chosen.map((p) => `<button type="button" data-clear="${esc(p)}" title="${esc(box.dataset.remove!)}">${esc(p)} <span aria-hidden="true">×</span></button>`).join('')}</div>` : '';
+    box.innerHTML = on ? `<div class="head"><b>${esc(box.dataset.active!)}</b>${chosen.length + (q ? 1 : 0) > 1 ? `<a href="#" data-clear="all">${esc(box.dataset.reset!)}</a>` : ''}</div>`
+      + `<div class="chips">${q ? `<button type="button" data-clear="__q" title="${esc(box.dataset.remove!)}">“${esc(q)}” <span aria-hidden="true">×</span></button>` : ''}${chosen.map((p) => `<button type="button" data-clear="${esc(p)}" title="${esc(box.dataset.remove!)}">${esc(p)} <span aria-hidden="true">×</span></button>`).join('')}</div>` : '';
     const u = new URL(location.href);
-    if (on) u.searchParams.set('pl', chosen.join(',')); else u.searchParams.delete('pl');
+    if (chosen.length) u.searchParams.set('pl', chosen.join(',')); else u.searchParams.delete('pl');
+    if (q) u.searchParams.set('q', q); else u.searchParams.delete('q');
     history.replaceState(null, '', u);
   }
 
@@ -150,10 +164,14 @@ const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('N
     const el = (e.target as HTMLElement).closest<HTMLElement>('[data-clear]');
     if (!el) return;
     e.preventDefault();
-    chosen = el.dataset.clear === 'all' ? [] : chosen.filter((p) => p !== el.dataset.clear);
+    const c = el.dataset.clear;
+    if (c === 'all' || c === '__q') { q = ''; input.value = ''; }
+    if (c !== '__q') chosen = c === 'all' ? [] : chosen.filter((p) => p !== c);
     apply();
   });
-  if (chosen.length) apply();
+  let timer = 0;
+  input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(() => { q = input.value.trim(); apply(); }, 200); });
+  if (chosen.length || q) apply();
 </script>
 
 <style is:global>
@@ -199,7 +217,12 @@ const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('N
   .atlas-mq-pending { margin: 0; font-size: 14px; color: var(--muted); font-style: italic; }
   .atlas-mq-foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
   .atlas-mq-foot a { font-weight: 600; }
-  .atlas-mq-pls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: -6px; }
+  .atlas-mq-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: -6px; }
+  .atlas-mq-pls { display: flex; flex-wrap: wrap; gap: 6px; }
+  .atlas-mq-search { position: relative; flex: 1 1 260px; min-width: 0; display: block; }
+  .atlas-mq-search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--accent); pointer-events: none; }
+  .atlas-mq-search input { width: 100%; box-sizing: border-box; height: 41px; padding: 0 10px 0 34px; border: 1px solid var(--accent); border-radius: 6px; font: inherit; font-size: 14px; color: var(--text); background: #fff; }
+  .atlas-mq-search input::placeholder { color: #6f7f77; }
   .atlas-mq-pls button { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 4px; padding: 7px 12px; font: 600 14px var(--head-font); color: var(--text); cursor: pointer; }
   .atlas-mq-pls button:hover { border-color: var(--accent); }
   .atlas-mq-pls button small { color: var(--muted); font-weight: 400; }
