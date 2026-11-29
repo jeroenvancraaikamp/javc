@@ -1,6 +1,307 @@
 [
   {
     "date": "2026-11-29",
+    "checked": 120,
+    "confirmed": 63,
+    "unverified": 0,
+    "updated": [
+      {
+        "id": "16c00ae6a3bae92f",
+        "name": "Syncari",
+        "change": "Syncari now positions itself as agentic master data management (MDM) that keeps data in sync across business applications."
+      },
+      {
+        "id": "0b5e35d9a61b5a50",
+        "name": "Telefónica Tech Managed Network Services",
+        "change": "The homepage could not be opened, so the source now points to Telefónica Tech's managed SD-LAN/SD-WAN (flexWAN) page. The vendor name is now the operating company."
+      },
+      {
+        "id": "0de59e220040818b",
+        "name": "KELA Cyber Intelligence Platform",
+        "change": "KELA's platform now also covers continuous threat exposure management, digital risk protection and third-party risk, so the description and categories were broadened."
+      },
+      {
+        "id": "0038dc4132081773",
+        "name": "Cloudflare Workers",
+        "change": "Product is current; the workers.cloudflare.com page now redirects to the canonical Cloudflare Workers product page, so sourceUrl was updated and the description tightened."
+      },
+      {
+        "id": "0342b059e008d583",
+        "name": "ZeroFox",
+        "change": "ZeroFox is still offered, now branded the HNTR platform. Scope has widened to attack surface, executive/physical security intelligence and disruption, so the description and categories were updated."
+      },
+      {
+        "id": "049f2b655cfddfe1",
+        "name": "Boomi Data Hub",
+        "was": "Boomi DataHub",
+        "change": "Product is now called Boomi Data Hub and has its own product page, so the name and sourceUrl were updated."
+      },
+      {
+        "id": "1c1f8392d6cbc9fa",
+        "name": "8x8 Platform for CX",
+        "change": "8x8's own release describes the Platform for CX as an AI-integrated platform for customer engagement and team collaboration, so I added the customer service category."
+      },
+      {
+        "id": "1c29383b6b248bbb",
+        "name": "Apporto",
+        "change": "Apporto is a browser-based virtual desktop service, so I moved it to compute and virtual desktop platforms."
+      },
+      {
+        "id": "21f2f8cda86ca09b",
+        "name": "Dialpad",
+        "change": "Dialpad now positions itself as an AI customer experience platform with AI agents, contact center, sales and Connect collaboration; description and categories widened."
+      },
+      {
+        "id": "26540d2ecc9949ca",
+        "name": "Amazon WorkSpaces",
+        "change": "Amazon WorkSpaces is active; the AWS page now covers DaaS, application streaming and a secure browser, and the endpoint category is a weak fit, so I switched it to compute/cloud platforms."
+      },
+      {
+        "id": "2773140f3552491a",
+        "name": "Prospecta MDO",
+        "change": "Prospecta's site now describes MDO as an AI-driven master data management platform, so I reworded the description."
+      },
+      {
+        "id": "2a4dae2ad1526ff3",
+        "name": "Systal Managed Network Services",
+        "change": "Narrowed the description to what a source supports: a managed network service for multi-vendor environments."
+      },
+      {
+        "id": "2fed37d6bba4cd1d",
+        "name": "oneclick",
+        "change": "oneclick is a cloud platform for DaaS, VDI and application delivery, so it belongs under compute/cloud platforms rather than endpoint management."
+      },
+      {
+        "id": "322482a29c3a3856",
+        "name": "Anunta Desktop as a Service",
+        "change": "Anunta's site now canonically uses anunta.com, and it describes DaaS, VDI and endpoint management services."
+      },
+      {
+        "id": "3d7188f68c1e2f06",
+        "name": "Arnica",
+        "change": "Arnica now describes itself as an agentic application security platform (AI SAST, SCA, IaC, secrets, agent governance); description refreshed."
+      },
+      {
+        "id": "3e94dd7e307d39bb",
+        "name": "Sugar Sell",
+        "change": "Source page switched to the Sugar Sell product page on sugarai.com, and the description was reworded to match it; vendor naming (SugarAI, formerly SugarCRM) is unchanged."
+      },
+      {
+        "id": "3958e6be00d99c49",
+        "name": "XTIUM Managed Network Services",
+        "change": "Product is still offered; the entry now points to the dedicated Managed Network Services page, and its description and sourceNote are reworded to match the producer's current wording."
+      },
+      {
+        "id": "3bbba46d1e265e66",
+        "name": "NetWitness NDR (NetWitness Network)",
+        "change": "NetWitness NDR is still offered as a module of the platform; the entry now points to the NDR module page and adds the detection-and-response subcategory."
+      },
+      {
+        "id": "3bc976983ae62243",
+        "name": "Group-IB Threat Intelligence",
+        "change": "Group-IB Threat Intelligence is still offered; the entry now points to its product page, and the description is narrowed to what the producer states."
+      },
+      {
+        "id": "3c926a756dad33cc",
+        "name": "Mercado Eletrônico",
+        "change": "Mercado Eletrônico (ME) is still active; its main site is now institucional.me.com.br and the description now reflects the S2P, marketplace and AI offering."
+      },
+      {
+        "id": "3d12c313ff520c07",
+        "name": "NSFOCUS Threat Intelligence",
+        "change": "The NSFOCUS Threat Intelligence subscription service is still offered; the entry now points to its dedicated page and a more cautious description."
+      },
+      {
+        "id": "429ccac3607236b5",
+        "name": "SingleStore",
+        "change": "SingleStore's homepage now describes a database for applications and AI agents that runs transactions, analytics, vector and full-text search on one copy of data; description widened."
+      },
+      {
+        "id": "4736dd5e56cbf585",
+        "name": "Alibaba Cloud Serverless App Engine (SAE)",
+        "change": "Found the product's own documentation page for SAE; it describes a fully managed Kubernetes-based application hosting platform, so sourceUrl was improved."
+      },
+      {
+        "id": "49b0025516c322ec",
+        "name": "IBM Verify Privileged Identity",
+        "was": "IBM Verify Privilege Vault",
+        "change": "IBM's page now titled IBM Verify Privileged Identity (the product formerly named Verify Privilege Vault), covering privileged accounts, application control and endpoint privilege security."
+      },
+      {
+        "id": "4be228244e1e8bb2",
+        "name": "Viamedici EPIM",
+        "change": "Viamedici EPIM is a multi-domain platform covering MDM, PIM, DAM and CPQ. I added the product page as source and a PIM subcategory."
+      },
+      {
+        "id": "4ca5b4f8a0754d76",
+        "name": "Omnissa Horizon",
+        "change": "Switched the source to the Omnissa Horizon 8 product page. Horizon also fits the compute/virtual desktop platform category better than endpoint management."
+      },
+      {
+        "id": "5050941e536983ed",
+        "name": "One Identity Safeguard",
+        "change": "Safeguard is confirmed as One Identity's PAM platform (password vaulting, session management, behavioral analytics); added a product-specific source page."
+      },
+      {
+        "id": "5764ef97647d2ec6",
+        "name": "XTIUM Desktop as a Service",
+        "change": "Switched the source to the dedicated XTIUM DaaS page; the offering is available on XTIUM's private cloud (Citrix, VMware/Omnissa) or Microsoft Azure, and the better-fitting subcategory is compute/cloud platforms."
+      },
+      {
+        "id": "588e8897e0e42ec1",
+        "name": "Vtiger CRM",
+        "change": "Vtiger CRM also covers marketing, customer support and inventory, so a customer service subcategory was added and the source page was made more specific."
+      },
+      {
+        "id": "6199a17a5b80a036",
+        "name": "SOCRadar",
+        "change": "Added the exact XTI solution page as the source and added exposure management as a second subcategory, because the platform includes external attack surface management."
+      },
+      {
+        "id": "58f1bfe22e589f9f",
+        "name": "Oracle Fusion Cloud Sales",
+        "was": "Oracle Fusion Cloud CX Sales",
+        "change": "Oracle now titles the product 'Oracle Fusion Cloud Sales' (the page says Oracle Fusion Sales) and has widened it to cover quoting, order management, billing and renewals, so I renamed it and rewrote the description."
+      },
+      {
+        "id": "5af0e59a8d4c029f",
+        "name": "CaptivateIQ",
+        "change": "CaptivateIQ is still offered but now covers sales planning (quota, capacity, territory) as well as commissions, so I widened the description."
+      },
+      {
+        "id": "5d5a0e60137532e7",
+        "name": "Acceldata",
+        "change": "Acceldata now positions itself as an autonomous data and AI platform with data and AI observability and agentic data management, so I refreshed the description."
+      },
+      {
+        "id": "6433ba01bfe91999",
+        "name": "Flexxible",
+        "change": "Flexxible now also offers FlexxSolve (autonomous service desk) and FlexxDesktop (DaaS) beyond its FlexxClient DEX platform; the description and sourceNote were refreshed."
+      },
+      {
+        "id": "648a4bdb0ee07509",
+        "name": "Lumen Managed Network Services",
+        "change": "Found a Lumen page for Managed Network Services, so I replaced the generic home page with it and reworded the description to match."
+      },
+      {
+        "id": "66a5deda5edb35bd",
+        "name": "Nile Access Service",
+        "change": "Nile's site now describes it as Secure Network-as-a-Service for campus and branch (wired and wireless, zero trust, autonomous AI operations); I refined the description and added a security category."
+      },
+      {
+        "id": "6be1e30be85f7d3e",
+        "name": "Aperture Data Studio",
+        "change": "Experian now presents Aperture Data Studio as a data intelligence platform that adds matching, monitoring and governance to quality functions; description updated, and the source is Experian's regional page because the original URL could not be opened."
+      },
+      {
+        "id": "753c959606d47225",
+        "name": "Wipro Managed Network Services",
+        "change": "Replaced the generic Wipro homepage with the Wipro managed network services page; description now reflects the services listed there."
+      },
+      {
+        "id": "7706de96189ddfd6",
+        "name": "Syndigo",
+        "change": "The description now covers PIM, MDM and syndication to retailers. The source is a Microsoft Marketplace listing, because the producer page was not opened."
+      },
+      {
+        "id": "74b228fcdba00ad4",
+        "name": "Red Hat OpenShift AI",
+        "change": "Red Hat now describes OpenShift AI as a hybrid cloud platform for MLOps, GenAIOps and AgentOps, covering models and agents. The description is broadened to match."
+      },
+      {
+        "id": "7531535d872543d8",
+        "name": "FortiNDR",
+        "change": "The Fortinet page describes FortiNDR and FortiNDR Cloud as AI-based, agentless network detection and response. The 'self-learning' and OT claims were not confirmed on that page, so they were removed."
+      },
+      {
+        "id": "75332ee7f96da51e",
+        "name": "Everstage",
+        "change": "Everstage now presents itself as an AI-first revenue platform that unifies sales commissions, quoting and revenue planning, not only commissions."
+      },
+      {
+        "id": "7b7831192ce02479",
+        "name": "GoodData.AI",
+        "change": "The producer's site has moved to gooddata.ai and now positions the product as analytics, AI assistants and agents on one governed data serving plane."
+      },
+      {
+        "id": "7b7a42aff4178fae",
+        "name": "SAP Sales Performance Management",
+        "change": "SAP now hosts its Sales Performance Management page under the HCM products path, and the old CRM URL could not be opened."
+      },
+      {
+        "id": "7e0156f7e9c1f885",
+        "name": "NTT DATA Managed Network Services",
+        "change": "Replaced the generic homepage source with NTT DATA's Managed Network Services brochure and tightened the description to what that page states."
+      },
+      {
+        "id": "7e3fe3ca89c0f74e",
+        "name": "IEIT SYSTEMS Storage",
+        "change": "Pointed the source to IEIT SYSTEMS' storage product page and corrected the description to match it."
+      },
+      {
+        "id": "84b930d03725b81f",
+        "name": "HCLTech Managed Network Services",
+        "change": "Replaced the homepage source with HCLTech's network services page, which describes the managed network offering."
+      },
+      {
+        "id": "86678126946e7afb",
+        "name": "Tellius",
+        "change": "Tellius's homepage now stresses AI agents and 'AI Teammates' that do recurring analysis work, on top of conversational analytics and driver analysis, so the description and categories were widened."
+      },
+      {
+        "id": "8669a9e91cdd59a3",
+        "name": "Netomi",
+        "change": "The cited platform-overview page no longer describes the product (the producer site now only says new engagements are by referral), so the source was switched to the AWS Marketplace listing."
+      },
+      {
+        "id": "86aa86e6c7c98b66",
+        "name": "Flashpoint Ignite",
+        "change": "Flashpoint's site still offers Ignite with cyber, vulnerability and physical security intelligence; vulnerability intelligence was added as a second category."
+      },
+      {
+        "id": "8a2db62d4a288b96",
+        "name": "Accenture Managed Network Services",
+        "change": "Producer page is only the generic homepage; the Gartner Peer Insights listing confirms the product, so I replaced the source and note."
+      },
+      {
+        "id": "95ba21b79f164ac0",
+        "name": "ZTE Cloud Desktop",
+        "change": "Replaced the generic homepage with ZTE's own cloud desktop announcement and adjusted the description to match it."
+      },
+      {
+        "id": "99d6836f1619cb20",
+        "name": "Hughes Managed Network Services",
+        "change": "Narrowed the source to the Hughes Managed Network Services pages; the description now follows what Hughes lists (managed SD-WAN, Wi-Fi, security)."
+      },
+      {
+        "id": "9b4ff0a61a196e21",
+        "name": "CYFIRMA DeCYFIR",
+        "change": "DeCYFIR is an external threat landscape management platform (threat intelligence, attack surface, digital risk). It is not an endpoint or network protection tool, so I added the exposure category."
+      },
+      {
+        "id": "9e650d08a1218980",
+        "name": "Solidatus",
+        "change": "Solidatus now describes itself as a business lineage and metadata management platform for regulated enterprises; the description is updated."
+      },
+      {
+        "id": "9f56f88cc22a7c56",
+        "name": "Sify Managed Network Services",
+        "change": "Pointed the source to the Sify managed SD-WAN page and aligned the description with the Sify offering (SD-WAN with OEM partners, Wi-Fi, security)."
+      },
+      {
+        "id": "a034a6beb097a4e0",
+        "name": "ClickUp",
+        "change": "ClickUp is a general work management platform, and IT portfolio management is only a partial fit. The description now reflects ClickUp's current positioning as a Work AI platform."
+      }
+    ],
+    "added": [],
+    "discontinued": [],
+    "errors": 0,
+    "searched": [],
+    "summary": "Checked 120 tools: 63 confirmed, 57 updated, 0 discontinued, 0 could not be verified. Searched  for missing products: 0 added."
+  },
+  {
+    "date": "2026-11-29",
     "checked": 40,
     "confirmed": 17,
     "unverified": 0,
