@@ -120,7 +120,9 @@ const config = {
   const state = { view: '', group: '', sub: '', q: '', sort: 'az', stream: '', domain: '', mq: '', page: 1 };
   // The Gartner filter: 'any' = in at least one Magic Quadrant, else a placement that the tool has in at least one.
   const PLACEMENTS = ['Leader', 'Challenger', 'Visionary', 'Niche Player'];
-  const mqMatch = (t: Tool, mq: string) => !mq || (mq === 'any' ? t.gartner.length > 0 : t.gartner.some((g) => g.placement === mq));
+  // state.mq holds 'any' or one or more placements separated by commas (Leader,Challenger = either of them).
+  const mqList = (mq: string) => (mq ? mq.split(',') : []);
+  const mqMatch = (t: Tool, mq: string) => { const l = mqList(mq); return !l.length || (l[0] === 'any' ? t.gartner.length > 0 : t.gartner.some((g) => l.includes(g.placement ?? ''))); };
   let tools: Tool[] = [];
 
   // The signed-in editor (the GitHub token of the CMS at /admin) gets a bin on every card, which archives the tool:
@@ -171,7 +173,7 @@ const config = {
       sort: p.get('sort') ?? 'az', stream: p.get('stream') ?? '', domain: p.get('domain') ?? '', mq: p.get('mq') ?? '', page: Math.max(1, +(p.get('page') ?? 1) || 1),
     });
     if (p.get('mq') === '1') { state.view = 'gartner'; state.mq = ''; } // links from before the Gartner tab
-    if (state.mq !== 'any' && !PLACEMENTS.includes(state.mq)) state.mq = '';
+    if (state.mq !== 'any') state.mq = PLACEMENTS.filter((pl) => mqList(state.mq).includes(pl)).join(',');
     if (state.view === 'workplace') state.view = 'business'; // workplace platforms are part of business applications now
   }
   function writeUrl() {
@@ -221,7 +223,8 @@ const config = {
     const chips: [string, string][] = [];
     if (state.view) chips.push(['view', state.view === 'gartner' ? T.mqTab : cfg.sections.find((x: any) => x.id === state.view)?.name ?? state.view]);
     if (state.q) chips.push(['q', `“${state.q}”`]);
-    if (state.mq) chips.push(['mq', `Gartner: ${state.mq === 'any' ? T.mqAll : state.mq}`]);
+    if (state.mq === 'any') chips.push(['mq', `Gartner: ${T.mqAll}`]);
+    else for (const pl of mqList(state.mq)) chips.push([`mq:${pl}`, `Gartner: ${pl}`]);
     if (state.stream) chips.push(['stream', `IT4IT: ${state.stream}`]);
     if (state.domain) chips.push(['domain', `CSDM: ${DOMAIN[state.domain] ?? state.domain}`]);
     if (state.sub) chips.push(['sub', SUB[state.sub]?.name ?? state.sub]);
@@ -234,7 +237,7 @@ const config = {
     const inMq = baseFilter('mq');
     const mqCount = (mq: string) => inMq.filter((t) => mqMatch(t, mq)).length;
     $('atlas-mq').innerHTML = `<a href="#" data-mq="any" title="${esc(T.mqFilter)}" class="${state.mq === 'any' ? 'on' : ''}">${esc(T.mqAll)} <small>${nf.format(mqCount('any'))}</small></a>`
-      + PLACEMENTS.map((pl) => `<a href="#" data-mq="${esc(pl)}" class="${state.mq === pl ? 'on' : ''}"><span><em class="pl pl-${pl.replace(' ', '-').toLowerCase()}">${esc(pl)}</em></span> <small>${nf.format(mqCount(pl))}</small></a>`).join('');
+      + PLACEMENTS.map((pl) => `<a href="#" data-mq="${esc(pl)}" class="${mqList(state.mq).includes(pl) ? 'on' : ''}"><span><em class="pl pl-${pl.replace(' ', '-').toLowerCase()}">${esc(pl)}</em></span> <small>${nf.format(mqCount(pl))}</small></a>`).join('');
 
     // Sidebar, value streams: same layout as the capabilities, hidden where no tool has a value stream.
     const all = baseFilter('stream');
@@ -401,16 +404,22 @@ const config = {
     e.preventDefault();
     const k = el.dataset.clear!;
     if (k === 'all') update({ view: '', group: '', sub: '', q: '', stream: '', domain: '', mq: '' });
+    else if (k.startsWith('mq:')) update({ mq: mqList(state.mq).filter((x) => x !== k.slice(3)).join(',') });
     else if (k === 'sub') update({ sub: '' });
     else if (k === 'group') update({ group: '', sub: '' });
     else update({ [k]: '' } as Partial<typeof state>);
   });
-  // A Gartner row filters; clicking the chosen row again switches the Gartner filter off.
+  // Gartner rows: several placements can be chosen together; clicking a chosen row again takes it out.
   $('atlas-mq').addEventListener('click', (e: Event) => {
     const a = (e.target as HTMLElement).closest<HTMLElement>('a[data-mq]');
     if (!a) return;
     e.preventDefault();
-    update({ mq: state.mq === a.dataset.mq ? '' : a.dataset.mq! });
+    const pick = a.dataset.mq!;
+    if (pick === 'any') return update({ mq: state.mq === 'any' ? '' : 'any' });
+    // A placement is added to or taken out of the chosen placements, which keep the table order.
+    const chosen = new Set(mqList(state.mq).filter((x) => x !== 'any'));
+    if (chosen.has(pick)) chosen.delete(pick); else chosen.add(pick);
+    update({ mq: PLACEMENTS.filter((pl) => chosen.has(pl)).join(',') });
   });
   $('atlas-streams').addEventListener('click', (e: Event) => {
     const a = (e.target as HTMLElement).closest<HTMLElement>('a[data-stream]');
