@@ -27,7 +27,7 @@ const config = {
   sections: TAXONOMY.sections.map((s) => ({ id: s.id, name: s.name, groups: s.groups.map((g) => ({ name: g.name, subs: g.subs.map((x) => ({ id: x.id, name: x.name })) })) })),
   streams: STREAMS,
   domains: TAXONOMY.csdmDomains.map((d) => ({ id: d.id, name: d.name, desc: d.desc })),
-  text: { profile: TEXT.profile, capabilities: TEXT.capabilities, labels: TEXT.labels, gartnerHead: TEXT.gartnerHead, report: TEXT.report, sourceHead: TEXT.sourceHead, checkedOn: TEXT.checkedOn, fromProducer: TEXT.fromProducer, fromThird: TEXT.fromThird, website: TEXT.website, close: TEXT.close, streamsLabel: TEXT.streamsLabel, allStreams: TEXT.allStreams, csdmLabel: TEXT.csdmLabel, allDomains: TEXT.allDomains, all: TEXT.all, allCaps: TEXT.allCaps, results: TEXT.results('{n}'), none: TEXT.none, reset: TEXT.reset, producer: TEXT.producer, source: TEXT.source, error: TEXT.error, prev: TEXT.prev, next: TEXT.next, page: TEXT.page, mq: TEXT.mq, mqTitle: TEXT.mqTitle, updatedOn: TEXT.updatedOn },
+  text: { profile: TEXT.profile, capabilities: TEXT.capabilities, labels: TEXT.labels, gartnerHead: TEXT.gartnerHead, report: TEXT.report, sourceHead: TEXT.sourceHead, checkedOn: TEXT.checkedOn, fromProducer: TEXT.fromProducer, fromThird: TEXT.fromThird, website: TEXT.website, close: TEXT.close, streamsLabel: TEXT.streamsLabel, allStreams: TEXT.allStreams, csdmLabel: TEXT.csdmLabel, allDomains: TEXT.allDomains, all: TEXT.all, allCaps: TEXT.allCaps, results: TEXT.results('{n}'), none: TEXT.none, reset: TEXT.reset, producer: TEXT.producer, source: TEXT.source, error: TEXT.error, prev: TEXT.prev, next: TEXT.next, page: TEXT.page, mq: TEXT.mq, mqTitle: TEXT.mqTitle, mqAll: TEXT.mqAll, mqFilter: TEXT.mqFilter, updatedOn: TEXT.updatedOn },
   gartnerPage: url(lang, '/it4it-atlas/gartner/'),
   archive: ARCHIVE_TEXT[lang],
 };
@@ -53,7 +53,7 @@ const config = {
   <div class="atlas-body">
     <div class="atlas-side">
       <details id="atlas-mq-box" open>
-        <summary><a href="#" data-mq="any" id="atlas-mq-head" title={TEXT.mqFilter}>Gartner Magic Quadrant <small></small></a></summary>
+        <summary>Gartner Magic Quadrant</summary>
         <nav id="atlas-mq"></nav>
       </details>
       <details id="atlas-streams-box" open>
@@ -219,9 +219,7 @@ const config = {
     // Sidebar, Gartner Magic Quadrant: the header shows all tools in a Magic Quadrant, the rows one placement.
     const inMq = baseFilter('mq');
     const mqCount = (mq: string) => inMq.filter((t) => mqMatch(t, mq)).length;
-    $('atlas-mq-head').classList.toggle('on', state.mq === 'any');
-    $('atlas-mq-head').querySelector('small').textContent = nf.format(mqCount('any'));
-    $('atlas-mq').innerHTML = `<a href="#" data-mq="" class="${!state.mq ? 'on' : ''}">${esc(T.all)} <small>${nf.format(inMq.length)}</small></a>`
+    $('atlas-mq').innerHTML = `<a href="#" data-mq="any" title="${esc(T.mqFilter)}" class="${state.mq === 'any' ? 'on' : ''}">${esc(T.mqAll)} <small>${nf.format(mqCount('any'))}</small></a>`
       + PLACEMENTS.map((pl) => `<a href="#" data-mq="${esc(pl)}" class="${state.mq === pl ? 'on' : ''}"><span><em class="pl pl-${pl.replace(' ', '-').toLowerCase()}">${esc(pl)}</em></span> <small>${nf.format(mqCount(pl))}</small></a>`).join('');
 
     // Sidebar, value streams: same layout as the capabilities, hidden where no tool has a value stream.
@@ -383,12 +381,12 @@ const config = {
     e.preventDefault();
     update({ domain: a.dataset.domain! });
   });
-  // The header of the Gartner table is a filter too; clicking it does not fold the table.
-  $('atlas-mq-box').addEventListener('click', (e: Event) => {
+  // A Gartner row filters; clicking the chosen row again switches the Gartner filter off.
+  $('atlas-mq').addEventListener('click', (e: Event) => {
     const a = (e.target as HTMLElement).closest<HTMLElement>('a[data-mq]');
     if (!a) return;
     e.preventDefault();
-    update({ mq: a.dataset.mq! });
+    update({ mq: state.mq === a.dataset.mq ? '' : a.dataset.mq! });
   });
   $('atlas-streams').addEventListener('click', (e: Event) => {
     const a = (e.target as HTMLElement).closest<HTMLElement>('a[data-stream]');
@@ -486,11 +484,6 @@ const config = {
   .atlas-side nav a:hover { background: var(--bg-soft); }
   .atlas-side nav a.on { background: var(--accent); color: #fff; }
   .atlas-side nav a.on small { color: #fff; }
-  .atlas-side summary a { display: inline-flex; gap: 8px; align-items: baseline; padding: 2px 6px; margin-left: -6px; border-radius: 4px; color: inherit; }
-  .atlas-side summary a small { color: var(--muted); font-weight: 400; font-size: 13px; }
-  .atlas-side summary a:hover { background: var(--bg-soft); }
-  .atlas-side summary a.on { background: var(--accent); color: #fff; }
-  .atlas-side summary a.on small { color: #fff; }
   .atlas-side nav a.on .pl { background: #fff; color: var(--accent); border-color: #fff; }
   .atlas-side nav a.parent { font-weight: 400; }
   .atlas-side nav .grp { border-top: 1px solid var(--line); padding-top: 2px; margin-top: 2px; }
