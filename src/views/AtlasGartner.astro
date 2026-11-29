@@ -23,6 +23,9 @@ const towers = ((META as { towers?: { id: string; name: string }[] }).towers ?? 
   .filter((t) => t.quadrants.length);
 const toolCount = new Set(quadrants.flatMap((q) => q.tools.map((t) => t.id))).size;
 const atlas = url(lang, '/it4esm-atlas/');
+const PLACEMENTS = ['Leader', 'Challenger', 'Visionary', 'Niche Player'];
+const plClass = (p: string) => `pl pl-${p.replace(' ', '-').toLowerCase()}`;
+const plCount = (p: string) => quadrants.reduce((n, q) => n + q.tools.filter((t) => t.placement === p).length, 0);
 const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
 <Base title={`${TEXT.mqPage} · IT4ESM Atlas`} pageTitle={TEXT.mqPage} crumbs={[{ label: 'IT4ESM Atlas', href: atlas }, { label: TEXT.mqPage }]}>
@@ -32,14 +35,15 @@ const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('N
       <p>{TEXT.mqIntro(nf.format(toolCount), nf.format(quadrants.length))} {TEXT.mqGrouped}</p>
       <div class="atlas-mq-body">
         <div class="atlas-mq-side">
+          <div id="mq-active" class="atlas-active" hidden data-active={TEXT.active} data-remove={TEXT.remove} data-reset={TEXT.reset}></div>
           <details open>
             <summary>Gartner Magic Quadrants <small>{nf.format(quadrants.length)}</small></summary>
             <nav>
               {towers.map((t) => (
                 <Fragment>
-                  <a class="tower" href={`#tower-${t.id}`}><span>{t.name}</span> <small>{nf.format(t.quadrants.length)}</small></a>
+                  <a class="tower" href={`#tower-${t.id}`} data-t={t.id}><span>{t.name}</span> <small>{nf.format(t.quadrants.length)}</small></a>
                   {t.quadrants.map((q) => (
-                    <a href={`#${slug(q)}`}><span>{q.market}</span> <small>{nf.format(q.tools.length)}</small></a>
+                    <a href={`#${slug(q)}`} data-q={slug(q)} data-tower={t.id}><span>{q.market}</span> <small data-total={q.tools.length}>{nf.format(q.tools.length)}</small></a>
                   ))}
                 </Fragment>
               ))}
@@ -47,24 +51,30 @@ const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('N
           </details>
         </div>
         <div class="atlas-mq-list">
+          <div class="atlas-mq-pls" role="group" aria-label="Gartner Magic Quadrant">
+            {PLACEMENTS.map((p) => (
+              <button type="button" data-pl={p} aria-pressed="false"><em class={plClass(p)}>{p}</em> <small>{nf.format(plCount(p))}</small></button>
+            ))}
+          </div>
+          <p id="mq-none" class="atlas-mq-pending" hidden>{TEXT.none}</p>
           {towers.map((tw) => (
             <section class="atlas-mq-tower" id={`tower-${tw.id}`}>
-            <h2 class="atlas-mq-tower-title">{tw.name} <small>{nf.format(tw.quadrants.length)} Magic Quadrants</small></h2>
+            <h2 class="atlas-mq-tower-title">{tw.name} <small><span data-n data-total={tw.quadrants.length}>{nf.format(tw.quadrants.length)}</span> Magic Quadrants</small></h2>
           {tw.quadrants.map((q) => (
             <article class="atlas-mq-block" id={slug(q)}>
               <h3><a href={`#${slug(q)}`}>{q.market}</a> <small>{q.year}</small></h3>
               {!q.tools.length && <p class="atlas-mq-pending">{TEXT.mqPending}</p>}
               <ul>
                 {q.tools.map((t) => (
-                  <li>
+                  <li data-pl={t.placement ?? ''}>
                     <a href={`${atlas}?q=${encodeURIComponent(t.name)}`}>{t.name}</a>
                     <span>{t.vendor}</span>
-                    {t.placement ? <em class={`pl pl-${t.placement.replace(' ', '-').toLowerCase()}`}>{t.placement}</em> : ''}
+                    {t.placement ? <em class={plClass(t.placement)}>{t.placement}</em> : ''}
                   </li>
                 ))}
               </ul>
               <p class="atlas-mq-foot">
-                <span>{nf.format(q.tools.length)} {TEXT.tools}</span>
+                <span><span data-n data-total={q.tools.length}>{nf.format(q.tools.length)}</span> {TEXT.tools}</span>
                 {q.url && <a href={q.url} target="_blank" rel="noopener">{TEXT.mqReport} ↗</a>}
               </p>
             </article>
@@ -82,6 +92,68 @@ const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('N
 <script>
   // On small screens the list of Magic Quadrants starts folded, like the sidebar of the Atlas.
   if (matchMedia('(max-width: 900px)').matches) document.querySelectorAll('.atlas-mq-side details').forEach((d) => d.removeAttribute('open'));
+
+  // Placement filter: the buttons above the list choose one or more placements (any combination); only tools with a
+  // chosen placement stay, and Magic Quadrants and towers without such tools are hidden. The chosen placements show as
+  // removable chips at the top left, like on the Atlas page, and are kept in the URL (?pl=Leader,Challenger).
+  const PLACEMENTS = ['Leader', 'Challenger', 'Visionary', 'Niche Player'];
+  const lang = document.documentElement.lang || 'en';
+  const nf = new Intl.NumberFormat(lang);
+  const esc = (v: string) => v.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const box = document.getElementById('mq-active')!;
+  const fromUrl = (new URLSearchParams(location.search).get('pl') ?? '').split(',');
+  let chosen = PLACEMENTS.filter((p) => fromUrl.includes(p));
+  const setCount = (el: Element | null, n: number) => { if (el) el.textContent = nf.format(n); };
+
+  function apply() {
+    const on = chosen.length > 0;
+    document.querySelectorAll<HTMLButtonElement>('.atlas-mq-pls button').forEach((b) => b.setAttribute('aria-pressed', String(chosen.includes(b.dataset.pl!))));
+    let shown = 0;
+    document.querySelectorAll<HTMLElement>('.atlas-mq-tower').forEach((tw) => {
+      let blocks = 0;
+      tw.querySelectorAll<HTMLElement>('.atlas-mq-block').forEach((bl) => {
+        let n = 0;
+        bl.querySelectorAll<HTMLElement>('li').forEach((li) => { const ok = !on || chosen.includes(li.dataset.pl!); li.hidden = !ok; if (ok) n++; });
+        const visible = !on || n > 0;
+        bl.hidden = !visible;
+        bl.querySelector('.atlas-mq-pending')?.toggleAttribute('hidden', on);
+        setCount(bl.querySelector('.atlas-mq-foot [data-n]'), n);
+        const side = document.querySelector<HTMLElement>(`.atlas-mq-side a[data-q="${bl.id}"]`);
+        if (side) { side.hidden = !visible; setCount(side.querySelector('small'), n); }
+        if (visible) blocks++;
+      });
+      tw.hidden = blocks === 0;
+      setCount(tw.querySelector('.atlas-mq-tower-title [data-n]'), blocks);
+      const side = document.querySelector<HTMLElement>(`.atlas-mq-side a[data-t="${tw.id.replace('tower-', '')}"]`);
+      if (side) { side.hidden = blocks === 0; setCount(side.querySelector('small'), blocks); }
+      shown += blocks;
+    });
+    document.getElementById('mq-none')!.hidden = shown > 0;
+    box.hidden = !on;
+    box.innerHTML = on ? `<div class="head"><b>${esc(box.dataset.active!)}</b>${chosen.length > 1 ? `<a href="#" data-clear="all">${esc(box.dataset.reset!)}</a>` : ''}</div>`
+      + `<div class="chips">${chosen.map((p) => `<button type="button" data-clear="${esc(p)}" title="${esc(box.dataset.remove!)}">${esc(p)} <span aria-hidden="true">×</span></button>`).join('')}</div>` : '';
+    const u = new URL(location.href);
+    if (on) u.searchParams.set('pl', chosen.join(',')); else u.searchParams.delete('pl');
+    history.replaceState(null, '', u);
+  }
+
+  document.querySelector('.atlas-mq-pls')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-pl]');
+    if (!b) return;
+    const p = b.dataset.pl!;
+    const set = new Set(chosen);
+    if (set.has(p)) set.delete(p); else set.add(p);
+    chosen = PLACEMENTS.filter((x) => set.has(x));
+    apply();
+  });
+  box.addEventListener('click', (e) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-clear]');
+    if (!el) return;
+    e.preventDefault();
+    chosen = el.dataset.clear === 'all' ? [] : chosen.filter((p) => p !== el.dataset.clear);
+    apply();
+  });
+  if (chosen.length) apply();
 </script>
 
 <style is:global>
@@ -127,6 +199,27 @@ const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('N
   .atlas-mq-pending { margin: 0; font-size: 14px; color: var(--muted); font-style: italic; }
   .atlas-mq-foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
   .atlas-mq-foot a { font-weight: 600; }
+  .atlas-mq-pls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: -6px; }
+  .atlas-mq-pls button { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 4px; padding: 7px 12px; font: 600 14px var(--head-font); color: var(--text); cursor: pointer; }
+  .atlas-mq-pls button:hover { border-color: var(--accent); }
+  .atlas-mq-pls button small { color: var(--muted); font-weight: 400; }
+  .atlas-mq-pls button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .atlas-mq-pls button[aria-pressed="true"] small { color: #fff; }
+  .atlas-mq-pls .pl { font-style: normal; font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 3px; border: 1px solid; }
+  .atlas-mq-pls .pl-leader { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .atlas-mq-pls .pl-challenger, .atlas-mq-pls .pl-visionary { color: var(--accent); border-color: var(--accent); background: #fff; }
+  .atlas-mq-pls .pl-niche-player { color: #5b6b63; border-color: #b9c4be; background: #fff; }
+  .atlas-mq-pls button[aria-pressed="true"] .pl-leader { border-color: #fff; }
+  .atlas-mq-list [hidden], .atlas-mq-side [hidden] { display: none !important; }
+  .atlas-active { border: 1px solid var(--accent); border-radius: 6px; padding: 10px 12px; margin-bottom: 18px; }
+  .atlas-active[hidden] { display: none; }
+  .atlas-active .head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; margin-bottom: 8px; }
+  .atlas-active .head b { font: 600 15px var(--head-font); color: var(--heading); }
+  .atlas-active .head a { font-size: 13px; font-weight: 600; }
+  .atlas-active .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .atlas-active button { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px 3px 10px; border: 1px solid var(--accent); border-radius: 999px; background: #fff; color: var(--accent); font: inherit; font-size: 13px; line-height: 1.3; cursor: pointer; }
+  .atlas-active button span { font-size: 16px; line-height: 1; }
+  .atlas-active button:hover { background: var(--accent); color: #fff; }
   .atlas-note { margin-top: 30px; font-size: 13px; color: var(--muted); line-height: 1.6; }
   .atlas-back { font-weight: 600; }
 </style>
