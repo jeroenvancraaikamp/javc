@@ -34,9 +34,10 @@ const note = !item.translated ? null : d.legal
   <Base title={d.title} edit={edit} pageTitle={d.title} crumbs={[{ label: d.title }]}>
     {d.layout === 'atlas' ? (
       <div class="wrap page-body atlas-page">
-        {note && <p class="translated-note">{note.text + " "}<a href={original}>{note.link}</a>.</p>}
-        <div class="prose"><Content /></div>
-        <Atlas lang={lang} />
+        <Atlas lang={lang}>
+          {note && <p class="translated-note">{note.text + " "}<a href={original}>{note.link}</a>.</p>}
+          <Content />
+        </Atlas>
       </div>
     ) : d.layout === 'columns' ? (
       <div class="wrap page-body page-columns">
