@@ -39,6 +39,13 @@ const config = {
   <div class="atlas-body">
     <div class="atlas-side">
       <div id="atlas-active" class="atlas-active" hidden></div>
+      <select id="atlas-sort" class="atlas-sort" aria-label="Sort">
+        <option value="az">{TEXT.sortAZ}</option>
+        <option value="za">{TEXT.sortZA}</option>
+        <option value="vendor">{TEXT.sortVendor}</option>
+        <option value="new">{TEXT.sortNew}</option>
+        <option value="old">{TEXT.sortOld}</option>
+      </select>
       <details id="atlas-mq-box" open>
         <summary>Gartner Magic Quadrant</summary>
         <nav id="atlas-mq"></nav>
@@ -219,6 +226,7 @@ const config = {
   function render() {
     root.querySelectorAll<HTMLElement>('.atlas-tabs [data-view]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.view === state.view)));
     $('atlas-q').value = state.q;
+    $('atlas-sort').value = state.sort;
 
     // Sidebar, active filters: one chip per filter with a × to remove it, and "Clear filters" for all of them.
     const chips: [string, string][] = [];
@@ -395,6 +403,7 @@ const config = {
     update({ group: a.dataset.group!, sub: a.dataset.sub! });
   });
   let timer = 0;
+  $('atlas-sort').addEventListener('change', (e: Event) => update({ sort: (e.target as HTMLSelectElement).value }));
   $('atlas-q').addEventListener('input', (e: Event) => { clearTimeout(timer); timer = window.setTimeout(() => update({ q: (e.target as HTMLInputElement).value.trim() }), 200); });
   $('atlas-domains').addEventListener('click', (e: Event) => {
     const a = (e.target as HTMLElement).closest<HTMLElement>('a[data-domain]');
@@ -535,6 +544,7 @@ const config = {
   .atlas-side .atlas-mqm summary small { color: var(--muted); font-weight: 400; }
   .atlas-mqm nav { max-height: 420px; overflow-y: auto; }
   .atlas-mqm nav a { font-size: 13px; padding: 5px 8px; }
+  .atlas-sort { display: block; width: 100%; margin-bottom: 22px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: 14px; color: var(--text); background: #fff; }
   .atlas-active { border: 1px solid var(--accent); border-radius: 6px; padding: 10px 12px; margin-bottom: 22px; }
   .atlas-active[hidden] { display: none; }
   .atlas-active .head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; margin-bottom: 8px; }
