@@ -87,6 +87,7 @@ const config = {
           {(['it4it', 'technology', 'business'] as const).map((id) => <button type="button" role="tab" data-view={id} aria-selected="false">{TEXT.platforms[id]} <small>{nf.format(views[id] ?? 0)}</small></button>)}
         </div>
         <a class="atlas-mqlink" href={url(lang, '/it4it-atlas/gartner/')}>Magic Quadrant</a>
+        <span id="atlas-count" class="atlas-count" role="status"></span>
       </div>
       <div id="atlas-list" class="atlas-list" aria-live="polite"><p class="muted">{TEXT.loading}</p></div>
       <nav id="atlas-pages" class="atlas-pages" aria-label={TEXT.page}></nav>
@@ -309,6 +310,7 @@ const config = {
     const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
     if (state.page > pages) state.page = pages;
     $('atlas-export').disabled = !list.length;
+    $('atlas-count').textContent = T.results.replace('{n}', nf.format(list.length));
     const shown = list.slice((state.page - 1) * PER_PAGE, state.page * PER_PAGE);
     $('atlas-list').innerHTML = shown.length ? shown.map(card).join('') : `<p>${esc(T.none)} <a href="#" id="atlas-reset">${esc(T.reset)}</a></p>`;
     $('atlas-pages').innerHTML = pages > 1 ? pager(pages) : '';
@@ -568,6 +570,7 @@ const config = {
   .atlas-controls .atlas-search input:focus { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
   .atlas-controls .atlas-export { flex: none; height: 41px; padding: 0 14px; font-size: 14px; }
   .atlas-mqlink { flex: none; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 4px; padding: 8px 14px; font: 600 14px var(--head-font); color: var(--text); white-space: nowrap; }
+  .atlas-count { flex: none; margin-left: auto; padding-left: 8px; font: 600 14px var(--head-font); color: var(--heading); white-space: nowrap; text-align: right; }
   .atlas-mqlink:hover { border-color: var(--accent); color: var(--accent); }
   .atlas-export { background: var(--btn-dark); color: #fff; border: 0; border-radius: 4px; padding: 10px 14px; white-space: nowrap; font: 600 13px var(--head-font); cursor: pointer; }
   .atlas-export:hover { background: var(--accent); }
