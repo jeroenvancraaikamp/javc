@@ -1,8 +1,8 @@
 {
   "searched": {
     "business-customer-service-tools": "2026-11-28",
-    "business-manufacturing-delivery-tools": "2026-11-12",
-    "business-product-management-tools": "2026-11-13",
+    "business-manufacturing-delivery-tools": "2026-11-29",
+    "business-product-management-tools": "2026-11-29",
     "business-sales-marketing-tools": "2026-11-13",
     "it-engineering-development": "2026-11-13",
     "it-engineering-integration": "2026-11-14",
@@ -52,6 +52,6 @@
     "shared-corporate-property-facility-tools": "2026-11-28",
     "shared-corporate-risk-audit-compliance-tools": "2026-11-28",
     "shared-corporate-vendor-procurement-tools": "2026-11-28",
-    "shared-corporate-workforce-tools": "2026-11-12"
+    "shared-corporate-workforce-tools": "2026-11-29"
   }
 }

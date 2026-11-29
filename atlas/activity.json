@@ -1,5 +1,202 @@
 [
   {
+    "date": "2026-11-29",
+    "checked": 40,
+    "confirmed": 17,
+    "unverified": 0,
+    "updated": [
+      {
+        "id": "074bd646dbdeb22e",
+        "name": "Jizô AI",
+        "change": "Replaced the third-party directory source with a public-procurement listing (UGAP) that describes Jizô AI as an NDR platform for IT and OT networks. The producer's own site was not checked."
+      },
+      {
+        "id": "0755572e4b2369fe",
+        "name": "Calero",
+        "change": "Calero's focus is telecom expense management plus SaaS and cloud spend, so I added IT financial management as a category and pointed to a specific product page."
+      },
+      {
+        "id": "07e0626e98268c3a",
+        "name": "ALE OmniSwitch and OmniAccess Stellar",
+        "change": "Switched the source to the official OmniVista datasheet, which confirms OmniSwitch and OmniAccess Stellar are managed with OmniVista."
+      },
+      {
+        "id": "093d2f92c1a83ba5",
+        "name": "Varicent",
+        "change": "Narrowed the source to Varicent's own SPM page and aligned the description with it."
+      },
+      {
+        "id": "129ef941a3dd50ca",
+        "name": "Fullcast",
+        "change": "Fullcast now brands itself an AI revenue platform and its canonical site is fullcast.ai."
+      },
+      {
+        "id": "14e0bbf0babb392d",
+        "name": "Cycode",
+        "change": "Cycode now describes itself as an Agentic Development Security Platform with code-to-runtime context."
+      },
+      {
+        "id": "1672cc40e1b98d6a",
+        "name": "Samsung Knox Suite",
+        "change": "Knox Suite is documented as a bundle of Knox services for enrolling, managing, securing and updating enterprise devices, so the description was widened."
+      },
+      {
+        "id": "02192d24c251c2a9",
+        "name": "CluedIn",
+        "change": "CluedIn is now positioned as a graph-native, agentic master data management and data quality platform, so the description was refreshed."
+      },
+      {
+        "id": "0494259405dcc40c",
+        "name": "Esker Source-to-Pay",
+        "change": "Esker's site lists Source-to-Pay as a suite with sourcing, supplier and contract management, procurement, accounts payable and payment, so finance was added as a subcategory."
+      },
+      {
+        "id": "1ac12f974099c312",
+        "name": "Actian Data Intelligence Platform",
+        "change": "Confirmed as the former Zeenea platform, now owned by Actian (HCLSoftware). The description now covers metadata, lineage and the data marketplace, and the source is the product documentation."
+      },
+      {
+        "id": "1c017609ca6e10d1",
+        "name": "LinearB",
+        "change": "LinearB is still offered; the description now mentions its AI impact measurement and AI code governance."
+      },
+      {
+        "id": "1ffaf5e382f05ba6",
+        "name": "Join Digital",
+        "change": "Join Digital is a Niche Player in the 2025 and 2026 Gartner Magic Quadrants; the description now covers its Graphite platform instead of only the Gartner mention."
+      },
+      {
+        "id": "200379191c5145d3",
+        "name": "HighRadius Record to Report",
+        "change": "Pointed to the dedicated Record to Report product page. Added consolidation and reporting to the description."
+      },
+      {
+        "id": "23a6a1ca5a72ebe8",
+        "name": "Raynet One",
+        "change": "Raynet's site centres on 'True IT Asset Visibility' with end-to-end IT project and operations management, so I added the IT assets subcategory."
+      },
+      {
+        "id": "259bb5e6f4fb32d0",
+        "name": "ANOW! Automate",
+        "change": "The Beta Systems product page has moved to /products/anow-automate, and the old URL redirects to it."
+      },
+      {
+        "id": "28d4caca56d6cf65",
+        "name": "Chainguard",
+        "change": "Chainguard now describes trusted open-source artifacts for containers, language libraries and VM images, so the description now includes VM images."
+      },
+      {
+        "id": "17b08d8f921844aa",
+        "name": "ServiceNow RPA Hub (formerly Automation Engine)",
+        "was": "ServiceNow Automation Engine (RPA Hub)",
+        "change": "ServiceNow's page now says Automation Engine is now Workflow Data Fabric. RPA Hub is still a listed component, so the entry is renamed and the note updated."
+      },
+      {
+        "id": "18a619eb88f6a19b",
+        "name": "ServiceNow Workflow Data Fabric (incl. data.world)",
+        "change": "The producer page confirms Workflow Data Fabric, which now also includes the former Automation Engine components. The data.world mention could not be confirmed, so the description was reworded."
+      },
+      {
+        "id": "19aca4a286bbfc84",
+        "name": "Faros",
+        "change": "Faros's homepage now positions it as a token engineering platform for AI coding spend and ROI, so the description and source were updated."
+      },
+      {
+        "id": "1ac0d18f3bc04eae",
+        "name": "Anjana Data",
+        "change": "The producer site now describes a Data & AI Governance platform with metadata-centred management, so the description was broadened."
+      },
+      {
+        "id": "3340bed4a7b7f70a",
+        "name": "Uplevel",
+        "change": "Uplevel now describes itself as an engineering intelligence platform combined with expert analysis and capability building, so I reworded the description."
+      },
+      {
+        "id": "390b1260f3c0af87",
+        "name": "Oracle Fusion Cloud Incentive Compensation",
+        "change": "Oracle's product page could not be fetched, so the source is now Oracle's Sales Performance Management page, which lists sales incentive compensation. The entry itself still looks correct."
+      },
+      {
+        "id": "3adb0b882a377d89",
+        "name": "N-able N-central",
+        "change": "N-able now markets N-central as unified endpoint management with RMM, including patch and vulnerability management, so the description and subcategories were refreshed."
+      }
+    ],
+    "added": [
+      {
+        "id": "4dd251b858135231",
+        "name": "Workable",
+        "vendor": "Workable",
+        "sub": "Workforce",
+        "change": "Widely used recruiting and HR platform that is missing from the Workforce list."
+      },
+      {
+        "id": "fc0da4a5f958d6e7",
+        "name": "Teamtailor",
+        "vendor": "Teamtailor",
+        "sub": "Workforce",
+        "change": "Well-known European recruiting platform that is missing from the Workforce list."
+      },
+      {
+        "id": "9f889a2d0baacaeb",
+        "name": "Visier",
+        "vendor": "Visier",
+        "sub": "Workforce",
+        "change": "Recognised people analytics and workforce planning product that is missing from the Workforce list."
+      },
+      {
+        "id": "081756622fc3d31b",
+        "name": "Odoo Manufacturing",
+        "vendor": "Odoo",
+        "sub": "Manufacturing & Delivery",
+        "change": "Widely used open-core ERP manufacturing app that was missing from the catalogue."
+      },
+      {
+        "id": "b715ac5bf113b466",
+        "name": "QAD Adaptive ERP",
+        "vendor": "QAD",
+        "sub": "Manufacturing & Delivery",
+        "change": "Recognised manufacturing ERP not yet listed."
+      },
+      {
+        "id": "c47141686f14bb58",
+        "name": "Descartes Logistics Technology Platform",
+        "vendor": "Descartes Systems Group",
+        "sub": "Manufacturing & Delivery",
+        "change": "Leading logistics and delivery software vendor missing from the catalogue."
+      },
+      {
+        "id": "26aaada7bbe5f0e3",
+        "name": "Aras Innovator",
+        "vendor": "Aras",
+        "sub": "Product Management",
+        "change": "Widely recognised PLM platform missing from the Product Management subcategory."
+      },
+      {
+        "id": "6f3167af340fb2e8",
+        "name": "airfocus",
+        "vendor": "airfocus",
+        "sub": "Product Management",
+        "change": "Well-known product roadmap and prioritization tool that is missing from the catalogue."
+      },
+      {
+        "id": "93aeda6c15999324",
+        "name": "Centric PLM",
+        "vendor": "Centric Software",
+        "sub": "Product Management",
+        "change": "Leading PLM for fashion and consumer products that is missing from the catalogue."
+      }
+    ],
+    "discontinued": [],
+    "errors": 0,
+    "searched": [
+      "Manufacturing & Delivery",
+      "Workforce",
+      "Product Management"
+    ],
+    "summary": "Checked 40 tools: 17 confirmed, 23 updated, 0 discontinued, 0 could not be verified. Searched Manufacturing & Delivery, Workforce, Product Management for missing products: 9 added."
+  },
+  {
     "date": "2026-11-28",
     "checked": 40,
     "confirmed": 26,
