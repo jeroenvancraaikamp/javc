@@ -1,7 +1,7 @@
 ---
 title: "KI-Scraping – Bedrohung oder Segen?"
-excerpt: "Im Rahmen meiner KI-Reise habe ich auf meiner Website Chinesisch (Mandarin) als unterstützte Sprache aktiviert. Alle Seiten und Artikel wurden automatisch übersetzt, ohne dass ich ein einziges Wort Chinesisch spreche. Nach einer Weile bemerkte ich einen deutlichen Anstieg des Webtraffics (Tausende Zugriffe pro Tag), und 30–40 % dieses Traffics kamen aus Singapur und China. Auch der Traffic aus den USA nahm drastisch zu. Als mir auffiel, dass diese neuen „Besucher“ überwiegend KI-Agenten waren, die meine Artikel und die Inhalte des IT4IT Atlas scrapten, fragte ich mich: Ist das gut oder schlecht? Die Antwort ist nicht digital …"
-source: "59ea3645e7aceb1a"
+excerpt: "Im Rahmen meiner KI-Reise habe ich auf meiner Website Chinesisch (Mandarin) als unterstützte Sprache aktiviert. Alle Seiten und Artikel wurden automatisch übersetzt, ohne dass ich ein einziges Wort Chinesisch spreche. Nach einer Weile bemerkte ich einen deutlichen Anstieg des Webtraffics (Tausende Zugriffe pro Tag), und 30–40 % dieses Traffics kamen aus Singapur und China. Auch der Traffic aus den USA nahm drastisch zu. Als mir auffiel, dass diese neuen „Besucher“ überwiegend KI-Agenten waren, die meine Artikel und die Inhalte des IT4ESM Atlas scrapten, fragte ich mich: Ist das gut oder schlecht? Die Antwort ist nicht digital …"
+source: "f8b52b75145a25d8"
 ---
 
 Wenn Sie meinen Blog verfolgen, wissen Sie, dass ich mich dieses Jahr auf eine KI-Reise begeben habe und dabei Erfahrungen und Wissen darüber sammle, was bei KI zu tun ist und was man besser lässt. Mir ist aufgefallen, dass ich nicht der Einzige bin, der mit KI experimentiert. Die Bedenken, von denen wir in den Nachrichten über KI hören, sollten ernst genommen werden, wie ich selbst erfahren habe.
@@ -10,7 +10,7 @@ Zwei Monate nachdem ich meine WordPress-/PHP-Websites in KI-native Websites umge
 
 Bei der Analyse des Webtraffics sah ich, dass diese Besucher entweder sehr schnell lasen oder dass etwas anderes vor sich ging. Als ich sah, was meine neuen „Freunde“ aus China meinen Chatbots fragten, kam ich zu dem Schluss, dass es keine Menschen waren, sondern Webcrawler, die Seite für Seite und Artikel für Artikel lasen, keinen einzigen Artikel und kein einziges IT4IT-Produkt auf meiner Website ausließen und versuchten, in die geschützten Inhalte einzudringen.
 
-Fairerweise muss gesagt werden, dass auch die Inhalte des IT4IT Atlas und von Champagne360.nl mithilfe von KI-Agenten aus dem Internet zusammengetragen werden. Ich habe unsere Agenten jedoch angewiesen, sich an die geltenden Regeln und Gesetze zu halten. Wenn beispielsweise die robots.txt einer Website unseren Agenten mitteilt, dass sie auf bestimmten Seiten nicht willkommen sind, lesen, übersetzen oder fassen meine Agenten Inhalte dieser Seiten nicht zusammen.
+Fairerweise muss gesagt werden, dass auch die Inhalte des IT4ESM Atlas und von Champagne360.nl mithilfe von KI-Agenten aus dem Internet zusammengetragen werden. Ich habe unsere Agenten jedoch angewiesen, sich an die geltenden Regeln und Gesetze zu halten. Wenn beispielsweise die robots.txt einer Website unseren Agenten mitteilt, dass sie auf bestimmten Seiten nicht willkommen sind, lesen, übersetzen oder fassen meine Agenten Inhalte dieser Seiten nicht zusammen.
 
 Wenn meine Agenten auf Ihren Seiten nicht willkommen sind, werden diese Seiten und die darauf enthaltenen Produkte nicht in die Repositories aufgenommen, die ich mit dem Rest der Welt teile. Das heißt: Sie könnten ein großartiges Produkt haben, aber Websites wie meine werden nichts davon wissen, weil Sie für KI-Agenten nicht existieren.
 

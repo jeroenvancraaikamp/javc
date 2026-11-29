@@ -1,6 +1,6 @@
 ---
 title: "Privacy Policy"
-source: "9bb9e05156e67990"
+source: "050d557a7466281b"
 ---
 
 # Privacy Policy *JAVC Management & Consultancy*
@@ -24,9 +24,9 @@ When you sign up for one of our services, we ask you to provide personal data. T
 
 When you send us e-mails or other messages, we may retain those messages. Messages you send via the contact form are retained together with your name, e-mail address, telephone number, and the IP address, country and city from which you sent the message, for a maximum of 400 days. Sometimes we ask you for personal data that is relevant to the situation in question. This makes it possible for us to process your questions and respond to your requests. The data is stored on the secure servers of *JAVC Management & Consultancy* or on those of a third party. We will not combine this data with other personal data that we hold.
 
-#### Daily update of the IT4IT Atlas
+#### Daily update of the IT4ESM Atlas
 
-When you sign up for the daily e-mail with updates from the IT4IT Atlas, we store your name, your e-mail address, the language of the page on which you signed up, the date of sign-up, and the IP address, country and city from which you signed up. We use your name and e-mail address solely to send you this e-mail; we use the IP address, country and city only to detect misuse of the sign-up form. You confirm your sign-up via a link in an e-mail; an unconfirmed sign-up is deleted after one week. The e-mails are sent via our e-mail service provider SMTP2GO. At the bottom of each e-mail you can unsubscribe; your data will then be deleted immediately.
+When you sign up for the daily e-mail with updates from the IT4ESM Atlas, we store your name, your e-mail address, the language of the page on which you signed up, the date of sign-up, and the IP address, country and city from which you signed up. We use your name and e-mail address solely to send you this e-mail; we use the IP address, country and city only to detect misuse of the sign-up form. You confirm your sign-up via a link in an e-mail; an unconfirmed sign-up is deleted after one week. The e-mails are sent via our e-mail service provider SMTP2GO. At the bottom of each e-mail you can unsubscribe; your data will then be deleted immediately.
 
 #### Visitor statistics, chatbot and security
 

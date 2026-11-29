@@ -1,6 +1,6 @@
 ---
 title: "Datenschutzerklärung"
-source: "9bb9e05156e67990"
+source: "050d557a7466281b"
 ---
 
 # Datenschutzerklärung *JAVC Management & Consultancy*
@@ -24,9 +24,9 @@ Wenn Sie sich für eine unserer Dienstleistungen anmelden, bitten wir Sie, perso
 
 Wenn Sie uns E-Mails oder andere Nachrichten senden, ist es möglich, dass wir diese Nachrichten aufbewahren. Nachrichten, die Sie über das Kontaktformular senden, bewahren wir höchstens 400 Tage lang auf, zusammen mit Ihrem Namen, Ihrer E-Mail-Adresse, Ihrer Telefonnummer sowie der IP-Adresse, dem Land und dem Ort, von dem aus Sie die Nachricht gesendet haben. Manchmal fragen wir Sie nach Ihren persönlichen Daten, die für die jeweilige Situation relevant sind. Dadurch können wir Ihre Fragen bearbeiten und Ihre Anfragen beantworten. Die Daten werden auf eigenen, gesicherten Servern von *JAVC Management & Consultancy* oder auf denen eines Dritten gespeichert. Wir führen diese Daten nicht mit anderen personenbezogenen Daten zusammen, über die wir verfügen.
 
-#### Tägliches Update des IT4IT Atlas
+#### Tägliches Update des IT4ESM Atlas
 
-Wenn Sie sich für die tägliche E-Mail mit den Updates des IT4IT Atlas anmelden, speichern wir Ihren Namen, Ihre E-Mail-Adresse, die Sprache der Seite, auf der Sie sich angemeldet haben, das Datum der Anmeldung sowie die IP-Adresse, das Land und den Ort, von dem aus Sie sich angemeldet haben. Ihren Namen und Ihre E-Mail-Adresse verwenden wir ausschließlich, um Ihnen diese E-Mail zu senden; die IP-Adresse, das Land und den Ort verwenden wir nur, um Missbrauch des Anmeldeformulars zu erkennen. Sie bestätigen Ihre Anmeldung über einen Link in einer E-Mail; eine nicht bestätigte Anmeldung wird nach einer Woche gelöscht. Die E-Mails werden über unseren E-Mail-Dienstleister SMTP2GO versendet. Am Ende jeder E-Mail können Sie sich abmelden; Ihre Daten werden dann umgehend gelöscht.
+Wenn Sie sich für die tägliche E-Mail mit den Updates des IT4ESM Atlas anmelden, speichern wir Ihren Namen, Ihre E-Mail-Adresse, die Sprache der Seite, auf der Sie sich angemeldet haben, das Datum der Anmeldung sowie die IP-Adresse, das Land und den Ort, von dem aus Sie sich angemeldet haben. Ihren Namen und Ihre E-Mail-Adresse verwenden wir ausschließlich, um Ihnen diese E-Mail zu senden; die IP-Adresse, das Land und den Ort verwenden wir nur, um Missbrauch des Anmeldeformulars zu erkennen. Sie bestätigen Ihre Anmeldung über einen Link in einer E-Mail; eine nicht bestätigte Anmeldung wird nach einer Woche gelöscht. Die E-Mails werden über unseren E-Mail-Dienstleister SMTP2GO versendet. Am Ende jeder E-Mail können Sie sich abmelden; Ihre Daten werden dann umgehend gelöscht.
 
 #### Besucherstatistiken, Chatbot und Sicherheit
 

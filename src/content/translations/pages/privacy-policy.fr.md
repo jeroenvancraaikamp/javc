@@ -1,6 +1,6 @@
 ---
 title: "Politique de confidentialité"
-source: "9bb9e05156e67990"
+source: "050d557a7466281b"
 ---
 
 # Politique de confidentialité *JAVC Management & Consultancy*
@@ -24,9 +24,9 @@ Lorsque vous vous inscrivez à l'un de nos services, nous vous demandons de four
 
 Lorsque vous nous envoyez un e-mail ou d'autres messages, il est possible que nous conservions ces messages. Les messages que vous envoyez via le formulaire de contact sont conservés, avec votre nom, votre adresse e-mail, votre numéro de téléphone ainsi que l'adresse IP, le pays et la localité depuis lesquels vous avez envoyé le message, pendant 400 jours au maximum. Nous vous demandons parfois des données personnelles pertinentes pour la situation concernée. Cela nous permet de traiter vos questions et de répondre à vos demandes. Les données sont stockées sur les serveurs sécurisés de *JAVC Management & Consultancy* ou sur ceux d'un tiers. Nous ne combinerons pas ces données avec d'autres données personnelles dont nous disposons.
 
-#### Mise à jour quotidienne de l'IT4IT Atlas
+#### Mise à jour quotidienne de l'IT4ESM Atlas
 
-Lorsque vous vous inscrivez à l'e-mail quotidien contenant les mises à jour de l'IT4IT Atlas, nous conservons votre nom, votre adresse e-mail, la langue de la page sur laquelle vous vous êtes inscrit, la date d'inscription ainsi que l'adresse IP, le pays et la localité depuis lesquels vous vous êtes inscrit. Nous utilisons votre nom et votre adresse e-mail exclusivement pour vous envoyer cet e-mail ; l'adresse IP, le pays et la localité ne servent qu'à détecter les abus du formulaire d'inscription. Vous confirmez votre inscription via un lien contenu dans un e-mail ; une inscription non confirmée est supprimée au bout d'une semaine. Les e-mails sont envoyés via notre prestataire de services d'e-mail SMTP2GO. Au bas de chaque e-mail, vous pouvez vous désinscrire ; vos données sont alors immédiatement supprimées.
+Lorsque vous vous inscrivez à l'e-mail quotidien contenant les mises à jour de l'IT4ESM Atlas, nous conservons votre nom, votre adresse e-mail, la langue de la page sur laquelle vous vous êtes inscrit, la date d'inscription ainsi que l'adresse IP, le pays et la localité depuis lesquels vous vous êtes inscrit. Nous utilisons votre nom et votre adresse e-mail exclusivement pour vous envoyer cet e-mail ; l'adresse IP, le pays et la localité ne servent qu'à détecter les abus du formulaire d'inscription. Vous confirmez votre inscription via un lien contenu dans un e-mail ; une inscription non confirmée est supprimée au bout d'une semaine. Les e-mails sont envoyés via notre prestataire de services d'e-mail SMTP2GO. Au bas de chaque e-mail, vous pouvez vous désinscrire ; vos données sont alors immédiatement supprimées.
 
 #### Statistiques de visite, chatbot et sécurité
 

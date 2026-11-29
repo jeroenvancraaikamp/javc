@@ -1,5 +1,5 @@
 ---
-// Daily updates of the IT4IT Atlas (/it4it-atlas/changes/ and its translations): what scripts/maintain-atlas.mjs
+// Daily updates of the IT4ESM Atlas (/it4esm-atlas/changes/ and its translations): what scripts/maintain-atlas.mjs
 // checked, changed and added each day, newest first (atlas/activity.json, via src/data/atlas-meta.json).
 import META from '../data/atlas-meta.json';
 import Base from '../layouts/Base.astro';
@@ -13,11 +13,11 @@ type Item = { id: string; name: string; vendor?: string; was?: string; sub?: str
 type Run = { date: string; checked: number; updated: Item[]; added: Item[]; discontinued: Item[]; searched?: string[] };
 const runs = (META as any).activity as Run[] ?? [];
 const day = (d: string) => new Date(d).toLocaleDateString(locale[lang], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-const atlas = (name: string) => url(lang, `/it4it-atlas/?q=${encodeURIComponent(name)}`);
+const atlas = (name: string) => url(lang, `/it4esm-atlas/?q=${encodeURIComponent(name)}`);
 ---
-<Base title={`${TEXT.changes} · IT4IT Atlas`} pageTitle={TEXT.changes} crumbs={[{ label: 'IT4IT Atlas', href: url(lang, '/it4it-atlas/') }, { label: TEXT.changes }]}>
+<Base title={`${TEXT.changes} · IT4ESM Atlas`} pageTitle={TEXT.changes} crumbs={[{ label: 'IT4ESM Atlas', href: url(lang, '/it4esm-atlas/') }, { label: TEXT.changes }]}>
   <div class="wrap page-body atlas-changes">
-    <h1>IT4IT Atlas · {TEXT.changes}</h1>
+    <h1>IT4ESM Atlas · {TEXT.changes}</h1>
     <p>{TEXT.changesIntro}</p>
     <AtlasSubscribe withStatus />
     {runs.length === 0 && <p class="muted">{TEXT.noChanges}</p>}
@@ -30,7 +30,7 @@ const atlas = (name: string) => url(lang, `/it4it-atlas/?q=${encodeURIComponent(
         {r.discontinued.length > 0 && <><h3>{TEXT.discontinuedHead}</h3><ul>{r.discontinued.map((x) => <li><b>{x.name}</b>{x.change && <span> · {x.change}</span>}</li>)}</ul></>}
       </section>
     ))}
-    <p><a class="atlas-back" href={url(lang, '/it4it-atlas/')}>← {TEXT.backToAtlas}</a></p>
+    <p><a class="atlas-back" href={url(lang, '/it4esm-atlas/')}>← {TEXT.backToAtlas}</a></p>
   </div>
 </Base>
 

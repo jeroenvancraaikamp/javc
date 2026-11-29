@@ -1,7 +1,7 @@
 ---
 title: "AI-scraping, een bedreiging of een zegen?"
-excerpt: "Als onderdeel van mijn AI-reis heb ik Chinees Mandarijn geactiveerd als ondersteunde taal op mijn website. Alle pagina's en artikelen werden automatisch vertaald, zonder dat ik zelf ook maar één woord Chinees spreek. Na een tijdje merkte ik een forse toename van het websiteverkeer (duizenden hits per dag), en 30-40% van dat verkeer kwam uit Singapore en China. Ook het verkeer uit de VS nam sterk toe. Toen ik merkte dat deze nieuwe \"bezoekers\" overwegend AI-agents waren die mijn artikelen en de IT4IT Atlas-content scrapten, vroeg ik me af: is dit goed of slecht? Het antwoord is niet digitaal..."
-source: "59ea3645e7aceb1a"
+excerpt: "Als onderdeel van mijn AI-reis heb ik Chinees Mandarijn geactiveerd als ondersteunde taal op mijn website. Alle pagina's en artikelen werden automatisch vertaald, zonder dat ik zelf ook maar één woord Chinees spreek. Na een tijdje merkte ik een forse toename van het websiteverkeer (duizenden hits per dag), en 30-40% van dat verkeer kwam uit Singapore en China. Ook het verkeer uit de VS nam sterk toe. Toen ik merkte dat deze nieuwe \"bezoekers\" overwegend AI-agents waren die mijn artikelen en de IT4ESM Atlas-content scrapten, vroeg ik me af: is dit goed of slecht? Het antwoord is niet digitaal..."
+source: "f8b52b75145a25d8"
 ---
 
 Als je mijn blog volgt, weet je dat ik dit jaar aan een AI-reis ben begonnen en ervaring en kennis opdoe over wat wel en niet kan met AI. Ik merk dat ik niet de enige ben die met AI experimenteert. De zorgen over AI die we in het nieuws horen, moeten serieus worden genomen, zoals ik zelf heb gemerkt.
@@ -10,7 +10,7 @@ Twee maanden nadat ik mijn WordPress/PHP-websites had omgebouwd tot AI-native si
 
 Toen ik het websiteverkeer analyseerde, zag ik dat deze bezoekers óf heel snel lazen óf dat er iets anders aan de hand was. Toen ik zag wat mijn nieuwe "vrienden" uit China aan mijn chatbots vroegen, concludeerde ik dat het geen mensen waren, maar webcrawlers die pagina na pagina en artikel na artikel lazen, geen enkel artikel of it4it-product op mijn website oversloegen en probeerden binnen te dringen in de beveiligde content die ik heb.
 
-Eerlijk is eerlijk: ook de content van de IT4IT Atlas en Champagne360.nl wordt met behulp van AI-agents van het internet verzameld. Ik heb onze agents echter opgedragen zich aan de geldende regels en wetten te houden. Als bijvoorbeeld in de robots.txt van een website staat dat onze agents op bepaalde pagina's niet welkom zijn, dan lezen, vertalen of samenvatten mijn agents de content van die pagina's niet.
+Eerlijk is eerlijk: ook de content van de IT4ESM Atlas en Champagne360.nl wordt met behulp van AI-agents van het internet verzameld. Ik heb onze agents echter opgedragen zich aan de geldende regels en wetten te houden. Als bijvoorbeeld in de robots.txt van een website staat dat onze agents op bepaalde pagina's niet welkom zijn, dan lezen, vertalen of samenvatten mijn agents de content van die pagina's niet.
 
 Als mijn agents niet welkom zijn op jouw pagina's, worden die pagina's en de producten erop niet opgenomen in de repositories die ik met de rest van de wereld deel. Je kunt dus een geweldig product hebben, maar sites zoals de mijne kennen het niet, want voor AI-agents besta je niet.
 

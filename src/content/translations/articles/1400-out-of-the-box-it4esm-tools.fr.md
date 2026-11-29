@@ -1,10 +1,10 @@
 ---
 title: "Plus de 1 400 outils IT4ESM prêts à l'emploi"
 excerpt: "J'ai récemment publié un article présentant la liste ultime de plus de 1 000 outils IT4IT 2026. Depuis, j'ai mis à jour les catégories et sous-catégories et ajouté à la liste les outils utilisés pour la gestion des data centers et pour"
-source: "c455041bc3c825a8"
+source: "9e10e27ecaf5949f"
 ---
 
-### MISE À JOUR : nous avons publié un nouvel [Atlas IT4IT](https://javc.nl/it4it-atlas/) sur notre site.
+### MISE À JOUR : nous avons publié un nouvel [Atlas IT4ESM](https://javc.nl/it4esm-atlas/) sur notre site.
 
 J'ai récemment publié un article présentant la [**liste ultime de plus de 1 000 outils IT4IT 2026**](/fr/the-ultimate-list-of-1000-it-management-tools-2026/)**.** Depuis, j'ai mis à jour les catégories et sous-catégories et ajouté à la liste les outils utilisés pour la gestion des data centers et pour les fonctions partagées/d'entreprise telles que les RH, les risques, la finance, etc. **La liste couvre désormais des outils bien connus de/pour l'IT et de/pour les fonctions partagées de l'entreprise (par ex. RH, risques, finance, etc.) ; elle contient actuellement 1 438 outils/plateformes IT4ESM STANDARD du marché.**
 

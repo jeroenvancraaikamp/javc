@@ -1,4 +1,4 @@
-// E-mails of the IT4IT Atlas in the layout of the Champagne360 notification mails, in the colours and with the logo
+// E-mails of the IT4ESM Atlas in the layout of the Champagne360 notification mails, in the colours and with the logo
 // of javc.nl: the daily report (Jeroen's copy from scripts/maintain-atlas.mjs, Dutch; the subscribers' copies from
 // worker/atlas-subscribers.js, Dutch or English with an unsubscribe link), the confirmation mail for a new subscriber,
 // and the messages of the contact form (worker/index.js).
@@ -11,31 +11,31 @@ const link = (href, label) => `<a href="${esc(href)}" style="color:${C.accent};f
 
 const T = {
   nl: {
-    locale: 'nl-NL', hello: (n) => `Beste ${n},`, label: 'IT4IT Atlas · dagelijkse update', title: 'Dagelijkse update van de IT4IT Atlas',
-    subject: (r) => `IT4IT Atlas: ${r.updated.length} bijgewerkt, ${r.added.length} toegevoegd (${r.date})`,
-    intro: (day) => `Hier is de dagelijkse update van de ${link(`${SITE}/nl/it4it-atlas/`, 'IT4IT Atlas')} van <b>${esc(day)}</b>.`,
+    locale: 'nl-NL', hello: (n) => `Beste ${n},`, label: 'IT4ESM Atlas · dagelijkse update', title: 'Dagelijkse update van de IT4ESM Atlas',
+    subject: (r) => `IT4ESM Atlas: ${r.updated.length} bijgewerkt, ${r.added.length} toegevoegd (${r.date})`,
+    intro: (day) => `Hier is de dagelijkse update van de ${link(`${SITE}/nl/it4esm-atlas/`, 'IT4ESM Atlas')} van <b>${esc(day)}</b>.`,
     box: (r) => `<b>${r.checked} tools gecontroleerd:</b> ${r.updated.length} bijgewerkt, ${r.added.length} toegevoegd, ${r.discontinued.length} niet meer leverbaar.`,
     overview: 'Overzicht', checked: 'Tools gecontroleerd', confirmed: 'Ongewijzigd bevestigd', updated: 'Bijgewerkt', added: 'Toegevoegd',
     discontinued: 'Niet meer leverbaar', discontinuedHead: 'Niet meer leverbaar, verborgen', unverified: 'Niet te verifiëren', searched: 'Gezocht in',
     was: 'was',
-    changelog: `Alle wijzigingen staan ook in de ${link(`${SITE}/nl/it4it-atlas/changes/`, 'changelog')} op de site.`, changelogUrl: `${SITE}/nl/it4it-atlas/changes/`,
-    live: 'Alle wijzigingen', regards: 'Met vriendelijke groet,', tagline: 'IT4IT Atlas: IT-managementtools per business capability',
-    footer: 'Deze mail is automatisch verstuurd door de dagelijkse update van de IT4IT Atlas op javc.nl.',
-    unsubscribe: (u) => `Je krijgt deze mail omdat je je hebt aangemeld voor de dagelijkse update van de IT4IT Atlas. ${link(u, 'Afmelden')}`,
+    changelog: `Alle wijzigingen staan ook in de ${link(`${SITE}/nl/it4esm-atlas/changes/`, 'changelog')} op de site.`, changelogUrl: `${SITE}/nl/it4esm-atlas/changes/`,
+    live: 'Alle wijzigingen', regards: 'Met vriendelijke groet,', tagline: 'IT4ESM Atlas: IT-managementtools per business capability',
+    footer: 'Deze mail is automatisch verstuurd door de dagelijkse update van de IT4ESM Atlas op javc.nl.',
+    unsubscribe: (u) => `Je krijgt deze mail omdat je je hebt aangemeld voor de dagelijkse update van de IT4ESM Atlas. ${link(u, 'Afmelden')}`,
     unsubscribeText: 'Afmelden',
   },
   en: {
-    locale: 'en-GB', hello: (n) => `Dear ${n},`, label: 'IT4IT Atlas · daily update', title: 'Daily update of the IT4IT Atlas',
-    subject: (r) => `IT4IT Atlas: ${r.updated.length} updated, ${r.added.length} added (${r.date})`,
-    intro: (day) => `Here is the daily update of the ${link(`${SITE}/it4it-atlas/`, 'IT4IT Atlas')} for <b>${esc(day)}</b>.`,
+    locale: 'en-GB', hello: (n) => `Dear ${n},`, label: 'IT4ESM Atlas · daily update', title: 'Daily update of the IT4ESM Atlas',
+    subject: (r) => `IT4ESM Atlas: ${r.updated.length} updated, ${r.added.length} added (${r.date})`,
+    intro: (day) => `Here is the daily update of the ${link(`${SITE}/it4esm-atlas/`, 'IT4ESM Atlas')} for <b>${esc(day)}</b>.`,
     box: (r) => `<b>${r.checked} tools checked:</b> ${r.updated.length} updated, ${r.added.length} added, ${r.discontinued.length} no longer offered.`,
     overview: 'Overview', checked: 'Tools checked', confirmed: 'Confirmed unchanged', updated: 'Updated', added: 'Added',
     discontinued: 'No longer offered', discontinuedHead: 'No longer offered, hidden', unverified: 'Could not be verified', searched: 'Searched in',
     was: 'was',
-    changelog: `All changes are also in the ${link(`${SITE}/it4it-atlas/changes/`, 'changelog')} on the site.`, changelogUrl: `${SITE}/it4it-atlas/changes/`,
-    live: 'All changes', regards: 'Kind regards,', tagline: 'IT4IT Atlas: IT management tools by business capability',
-    footer: 'This e-mail was sent automatically by the daily update of the IT4IT Atlas on javc.nl.',
-    unsubscribe: (u) => `You receive this e-mail because you subscribed to the daily update of the IT4IT Atlas. ${link(u, 'Unsubscribe')}`,
+    changelog: `All changes are also in the ${link(`${SITE}/it4esm-atlas/changes/`, 'changelog')} on the site.`, changelogUrl: `${SITE}/it4esm-atlas/changes/`,
+    live: 'All changes', regards: 'Kind regards,', tagline: 'IT4ESM Atlas: IT management tools by business capability',
+    footer: 'This e-mail was sent automatically by the daily update of the IT4ESM Atlas on javc.nl.',
+    unsubscribe: (u) => `You receive this e-mail because you subscribed to the daily update of the IT4ESM Atlas. ${link(u, 'Unsubscribe')}`,
     unsubscribeText: 'Unsubscribe',
   },
 };
@@ -109,17 +109,17 @@ export function atlasMail(report, { lang = 'nl', unsubscribe, name } = {}) {
 
 // The mail with the confirmation link for a new subscriber, in the language of the page they used.
 const CONFIRM = {
-  en: { hello: 'Dear', subject: 'Confirm your subscription to the IT4IT Atlas update', intro: 'Please confirm that you want to receive the daily update of the IT4IT Atlas by e-mail: what was checked, changed and added that day.', button: 'Confirm subscription', ignore: 'Did you not ask for this? Then ignore this e-mail; without confirmation you will not receive anything and your address is deleted within a week.', regards: 'Kind regards,' },
-  nl: { hello: 'Beste', subject: 'Bevestig je aanmelding voor de IT4IT Atlas-update', intro: 'Bevestig dat je de dagelijkse update van de IT4IT Atlas per e-mail wilt ontvangen: wat die dag is gecontroleerd, gewijzigd en toegevoegd.', button: 'Aanmelding bevestigen', ignore: 'Heb je hier niet om gevraagd? Negeer deze mail dan; zonder bevestiging ontvang je niets en wordt je adres binnen een week verwijderd.', regards: 'Met vriendelijke groet,' },
-  fr: { hello: 'Bonjour', subject: 'Confirmez votre abonnement à la mise à jour de l’IT4IT Atlas', intro: 'Confirmez que vous souhaitez recevoir par e-mail la mise à jour quotidienne de l’IT4IT Atlas : ce qui a été vérifié, modifié et ajouté ce jour-là (en anglais).', button: 'Confirmer l’abonnement', ignore: 'Vous n’avez rien demandé ? Ignorez cet e-mail ; sans confirmation vous ne recevrez rien et votre adresse sera supprimée sous une semaine.', regards: 'Cordialement,' },
-  de: { hello: 'Hallo', subject: 'Bestätigen Sie Ihr Abonnement des IT4IT-Atlas-Updates', intro: 'Bitte bestätigen Sie, dass Sie das tägliche Update des IT4IT Atlas per E-Mail erhalten möchten: was an dem Tag geprüft, geändert und hinzugefügt wurde (auf Englisch).', button: 'Abonnement bestätigen', ignore: 'Sie haben das nicht angefordert? Dann ignorieren Sie diese E-Mail; ohne Bestätigung erhalten Sie nichts, und Ihre Adresse wird innerhalb einer Woche gelöscht.', regards: 'Mit freundlichen Grüßen,' },
+  en: { hello: 'Dear', subject: 'Confirm your subscription to the IT4ESM Atlas update', intro: 'Please confirm that you want to receive the daily update of the IT4ESM Atlas by e-mail: what was checked, changed and added that day.', button: 'Confirm subscription', ignore: 'Did you not ask for this? Then ignore this e-mail; without confirmation you will not receive anything and your address is deleted within a week.', regards: 'Kind regards,' },
+  nl: { hello: 'Beste', subject: 'Bevestig je aanmelding voor de IT4ESM Atlas-update', intro: 'Bevestig dat je de dagelijkse update van de IT4ESM Atlas per e-mail wilt ontvangen: wat die dag is gecontroleerd, gewijzigd en toegevoegd.', button: 'Aanmelding bevestigen', ignore: 'Heb je hier niet om gevraagd? Negeer deze mail dan; zonder bevestiging ontvang je niets en wordt je adres binnen een week verwijderd.', regards: 'Met vriendelijke groet,' },
+  fr: { hello: 'Bonjour', subject: 'Confirmez votre abonnement à la mise à jour de l’IT4ESM Atlas', intro: 'Confirmez que vous souhaitez recevoir par e-mail la mise à jour quotidienne de l’IT4ESM Atlas : ce qui a été vérifié, modifié et ajouté ce jour-là (en anglais).', button: 'Confirmer l’abonnement', ignore: 'Vous n’avez rien demandé ? Ignorez cet e-mail ; sans confirmation vous ne recevrez rien et votre adresse sera supprimée sous une semaine.', regards: 'Cordialement,' },
+  de: { hello: 'Hallo', subject: 'Bestätigen Sie Ihr Abonnement des IT4ESM-Atlas-Updates', intro: 'Bitte bestätigen Sie, dass Sie das tägliche Update des IT4ESM Atlas per E-Mail erhalten möchten: was an dem Tag geprüft, geändert und hinzugefügt wurde (auf Englisch).', button: 'Abonnement bestätigen', ignore: 'Sie haben das nicht angefordert? Dann ignorieren Sie diese E-Mail; ohne Bestätigung erhalten Sie nichts, und Ihre Adresse wird innerhalb einer Woche gelöscht.', regards: 'Mit freundlichen Grüßen,' },
 };
 export function confirmMail(lang, confirmUrl, name = '') {
   const L = CONFIRM[lang] ?? CONFIRM.en;
   const hello = name ? `${L.hello} ${name},` : '';
   const button = `<tr><td style="padding:22px 32px 0"><a href="${esc(confirmUrl)}" style="display:inline-block;background:${C.accent};color:#ffffff;font:700 15px/1 Arial,sans-serif;text-decoration:none;padding:13px 22px;border-radius:4px">${esc(L.button)}</a></td></tr>`;
   const html = layout({
-    lang, title: L.subject, label: 'IT4IT Atlas', tagline: (T[lang] ?? T.en).tagline, regards: L.regards, footer: (T[lang] ?? T.en).footer,
+    lang, title: L.subject, label: 'IT4ESM Atlas', tagline: (T[lang] ?? T.en).tagline, regards: L.regards, footer: (T[lang] ?? T.en).footer,
     rows: (hello ? para(esc(hello), 28) + para(esc(L.intro), 10) : para(esc(L.intro), 28)) + button + `<tr><td style="padding:22px 32px 0;font:13px/1.5 Arial,sans-serif;color:${C.muted}">${esc(L.ignore)}</td></tr>`,
   });
   const text = [...(hello ? [hello, ''] : []), L.intro, '', `${L.button}: ${confirmUrl}`, '', L.ignore, '', L.regards, '', 'JAVC Management & Consultancy', SITE].join('\n') + '\n';
@@ -129,7 +129,7 @@ export function confirmMail(lang, confirmUrl, name = '') {
 // A short notice to Jeroen (a new subscription request, a confirmation, an unsubscription), in the same layout.
 export function noticeMail(title, intro, rows) {
   const html = layout({
-    lang: 'nl', title, label: 'IT4IT Atlas · abonnees', tagline: T.nl.tagline, regards: T.nl.regards, footer: 'Automatisch bericht van javc.nl.',
+    lang: 'nl', title, label: 'IT4ESM Atlas · abonnees', tagline: T.nl.tagline, regards: T.nl.regards, footer: 'Automatisch bericht van javc.nl.',
     rows: para(esc(intro), 28) + table('Gegevens', rows, '34%'),
   });
   const text = [intro, '', ...rows.map(([k, v]) => `${(k + ':').padEnd(18)}${v}`)].join('\n') + '\n';

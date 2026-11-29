@@ -1,4 +1,4 @@
-// Preview of the IT4IT Atlas e-mails (scripts/atlas-mail.mjs) with the latest report in atlas/activity.json:
+// Preview of the IT4ESM Atlas e-mails (scripts/atlas-mail.mjs) with the latest report in atlas/activity.json:
 // node scripts/atlas-mail-preview.mjs [folder] writes report-nl.html, report-en.html, confirm-en.html and contact.html there.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { atlasMail, confirmMail, contactMail } from './atlas-mail.mjs';
