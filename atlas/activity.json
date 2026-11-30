@@ -1,5 +1,163 @@
 [
   {
+    "date": "2026-11-30",
+    "checked": 40,
+    "confirmed": 15,
+    "unverified": 10,
+    "updated": [
+      {
+        "id": "8dfe9d8847bc9bc8",
+        "name": "PeopleSpheres",
+        "change": "The hr-platform page now redirects to the Core HR page, which describes PeopleSpheres as a central HR data repository connecting existing HR tools. I updated the URL, source and description."
+      },
+      {
+        "id": "989071649d4c3fbe",
+        "name": "HUE (Works Applications)",
+        "was": "Works Application",
+        "change": "HUE is a cloud ERP for large enterprises covering finance, procurement, assets and HR, so the workforce-only category was too narrow. Added finance and procurement categories and renamed the entry to HUE."
+      },
+      {
+        "id": "9f3e8542fc48d9bf",
+        "name": "Palo Alto Networks Next-Generation Firewalls (Strata/Panorama)",
+        "change": "The Panorama page URL has moved to /network-security/panorama. The description now matches the current page."
+      },
+      {
+        "id": "a12de7ae6a9dd4b2",
+        "name": "Stackspot",
+        "change": "StackSpot AI is an AI software-development platform, not an enterprise-architecture tool, so I moved it to the development and AI categories."
+      },
+      {
+        "id": "a23fa17964abee92",
+        "name": "Visual Capacity Optimization Manager (VCOM)",
+        "change": "Eaton describes VCOM as a DCIM platform, and an Eaton product page now supports the description better than the old catalogue PDF. Updated the source and description."
+      },
+      {
+        "id": "a508cb9f3eba17d2",
+        "name": "OpenText Voltage SecureData",
+        "change": "OpenText's page now names the product Voltage SecureData Servers, part of the SecureData family; the description is otherwise still accurate."
+      },
+      {
+        "id": "e25404fca3220458",
+        "name": "Informatica Cloud Data Governance and Catalog (CDGC)",
+        "change": "Product is current as part of Informatica IDMC. I switched to the HTML data sheet as source and widened the description to cover governance, catalog and data quality."
+      },
+      {
+        "id": "e7379ee802454b9f",
+        "name": "HCP Gateways",
+        "change": "Hitachi documentation describes HCP Gateway as a cloud storage gateway. It also refers to migrating from it to HCP Anywhere Enterprise Edge Filers, so I corrected the description and source."
+      },
+      {
+        "id": "e8a1e10a559aa0ed",
+        "name": "SAP S/4HANA Finance",
+        "change": "SAP S/4HANA Finance is still the finance component of S/4HANA, and the old 2015-era admin guide is outdated, so I replaced it with a current specialist source."
+      },
+      {
+        "id": "aeaad75cd69be994",
+        "name": "Guide-Rails",
+        "change": "Guide-Rails was bought by CloudBees in 2022 and its website now shows CloudBees Unify; the description was reworded and the LinkedIn profile source replaced."
+      },
+      {
+        "id": "aef69301f8e60e02",
+        "name": "UCS Central",
+        "change": "Cisco's page describes UCS Central as server and domain management software, not data center facility management, so the subcategory was changed."
+      },
+      {
+        "id": "af5a835d306f79bf",
+        "name": "Cyberator GRC",
+        "change": "Cyberator's site confirms the product and vendor; the description was refined and a second subcategory, technology GRC, was added."
+      },
+      {
+        "id": "b0d9d05572543082",
+        "name": "StrategyDotZero",
+        "change": "StrategyDotZero is a strategy execution and portfolio tool, not a risk, audit or compliance product, so the subcategory was changed."
+      },
+      {
+        "id": "d01d9e99692ff7ed",
+        "name": "Cadence Reality DC (formerly Future Facilities 6SigmaDCX)",
+        "was": "Future Facilities 6SigmaDCX (CFD modeling)",
+        "change": "Cadence's own pages call the product Cadence Reality DC (formerly 6SigmaDCX), a CFD-based digital twin for data-center design and operations. It is a thermal and capacity simulation tool, so I added the data-center infrastructure subcategory."
+      },
+      {
+        "id": "d67cca43dfd57810",
+        "name": "Uptrends",
+        "change": "The vendor is wrong: Uptrends was acquired by ITRS Group in 2020 and I found no evidence of Progress Software ownership. I also pointed the source at the producer's English monitoring page."
+      }
+    ],
+    "added": [
+      {
+        "id": "4f47f8965a63f5df",
+        "name": "Bazel",
+        "vendor": "Google",
+        "sub": "Development, DevOps & Quality",
+        "change": "Widely used build system for large monorepos that is not yet in the catalogue."
+      },
+      {
+        "id": "9955c9b80a50a5cd",
+        "name": "Flux",
+        "vendor": "Flux project (CNCF)",
+        "sub": "Development, DevOps & Quality",
+        "change": "Well-known CNCF GitOps delivery tool; the catalogue lists Argo CD but not Flux."
+      },
+      {
+        "id": "ea3022c8ee27e3e9",
+        "name": "Appium",
+        "vendor": "OpenJS Foundation (Appium project)",
+        "sub": "Development, DevOps & Quality",
+        "change": "Standard open-source mobile test automation framework; the catalogue lists Selenium and Cypress but not Appium."
+      },
+      {
+        "id": "f9097aea3afeeb7e",
+        "name": "Pipedrive",
+        "vendor": "Pipedrive",
+        "sub": "Sales & Marketing",
+        "change": "Widely used sales CRM that is missing from the catalogue."
+      },
+      {
+        "id": "61d640c85cc13d33",
+        "name": "Klaviyo",
+        "vendor": "Klaviyo",
+        "sub": "Sales & Marketing",
+        "change": "Widely recognised marketing automation and customer data platform that is missing from the catalogue."
+      },
+      {
+        "id": "b24110be7e37751a",
+        "name": "BigCommerce",
+        "vendor": "BigCommerce",
+        "sub": "Sales & Marketing",
+        "change": "Well-known commerce platform that is missing; the catalogue has Shopify Plus but no BigCommerce."
+      },
+      {
+        "id": "6aab5b382d98f667",
+        "name": "Dagster",
+        "vendor": "Dagster Labs",
+        "sub": "API Management & Integration",
+        "change": "Widely used orchestration platform for data pipelines that was missing from the catalogue."
+      },
+      {
+        "id": "ff0d9e4c04c24b32",
+        "name": "Prefect",
+        "vendor": "Prefect Technologies",
+        "sub": "API Management & Integration",
+        "change": "Popular workflow orchestration product not yet listed alongside Airflow and Temporal."
+      },
+      {
+        "id": "5e46b71814aca3e3",
+        "name": "Hasura",
+        "vendor": "Hasura",
+        "sub": "API Management & Integration",
+        "change": "Well-known GraphQL API platform missing from the catalogue."
+      }
+    ],
+    "discontinued": [],
+    "errors": 0,
+    "searched": [
+      "Sales & Marketing",
+      "Development, DevOps & Quality",
+      "API Management & Integration"
+    ],
+    "summary": "Checked 40 tools: 15 confirmed, 15 updated, 0 discontinued, 10 could not be verified. Searched Sales & Marketing, Development, DevOps & Quality, API Management & Integration for missing products: 9 added."
+  },
+  {
     "date": "2026-11-29",
     "checked": 93,
     "confirmed": 50,
