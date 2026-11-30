@@ -61,6 +61,39 @@ for (const f of readdirSync('src/content/articles').filter((f) => f.endsWith('.m
   if (d.draft === 'true') continue;
   add(d.title, `/${basename(f, '.md')}/`, 'article', d.date, `${d.title}\n\n${body}`);
 }
+// An overview of all articles per category, for questions like "what does Jeroen write about?".
+// `boost`: words that put this overview first in the chatbot's search (in the site's four languages).
+{
+  const slugify = (x) => x.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const byCat = new Map();
+  let total = 0;
+  for (const f of readdirSync('src/content/articles').filter((f) => f.endsWith('.md'))) {
+    const src = readFileSync(join('src/content/articles', f), 'utf8');
+    const [d] = frontmatter(src);
+    if (d.draft === 'true') continue;
+    total++;
+    const cats = [...(src.match(/^categories:\n((?:\s+-\s.*\n)+)/m)?.[1] ?? '').matchAll(/-\s+["']?(.+?)["']?\s*$/gm)].map((m) => m[1]);
+    for (const c of cats.length ? cats : ['Uncategorized']) {
+      if (!byCat.has(c)) byCat.set(c, []);
+      byCat.get(c).push({ title: d.title, date: d.date ?? '', url: `/${basename(f, '.md')}/` });
+    }
+  }
+  const cats = [...byCat.entries()].filter(([c]) => c !== 'Uncategorized').sort((a, b) => b[1].length - a[1].length);
+  const boost = 'article articles artikel artikelen artikels blog blogs posts write writes schrijft schrijven ecrit écrit écrire schreibt topics onderwerpen sujets themen themes thema'.split(' ');
+  chunks.push({ title: "Jeroen's articles: overview", url: '/articles/', kind: 'overview', boost, text:
+    `Overview of Jeroen's ${total} articles (blog posts) on javc.nl, by category. Jeroen writes about: ${cats.map(([c, l]) => `${c} (${l.length} articles, /category/${slugify(c)}/)`).join(', ')}. All articles: /articles/.` });
+  for (const [c, list] of cats) {
+    list.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    let cur = `Jeroen's articles in the category ${c} (/category/${slugify(c)}/), newest first:`;
+    for (const a of list) {
+      const line = `\n- ${a.title} (${String(a.date).slice(0, 10)}, ${a.url})`;
+      if ((cur + line).length > MAX) { chunks.push({ title: `Jeroen's articles: ${c}`, url: `/category/${slugify(c)}/`, kind: 'overview', boost, text: cur }); cur = `Jeroen's articles in the category ${c}, continued:`; }
+      cur += line;
+    }
+    chunks.push({ title: `Jeroen's articles: ${c}`, url: `/category/${slugify(c)}/`, kind: 'overview', boost, text: cur });
+  }
+}
+
 for (const f of readdirSync('src/content/pages').filter((f) => f.endsWith('.md'))) {
   const [d, body] = frontmatter(readFileSync(join('src/content/pages', f), 'utf8'));
   add(d.title, `/${basename(f, '.md')}/`, 'page', undefined, `${d.title}\n\n${body}`);

@@ -40,7 +40,7 @@ const docs = KNOWLEDGE.map((c) => {
   const toks = tokens(`${c.title} ${c.title} ${c.text}`);
   for (const t of toks) tf.set(t, (tf.get(t) || 0) + 1);
   const vendor = c.vendor ? tokens(c.vendor.replace(/\(.*?\)/g, '')) : null;
-  return { tf, len: toks.length, vendor: vendor?.length ? vendor : null };
+  return { tf, len: toks.length, vendor: vendor?.length ? vendor : null, boost: c.boost ? new Set(c.boost) : null };
 });
 const avgLen = docs.reduce((s, d) => s + d.len, 0) / docs.length;
 const df = new Map();
@@ -61,18 +61,21 @@ function search(query, k = TOP_K) {
     }
     // A question that names a producer (e.g. "compare ServiceNow and Atlassian") gets that producer's product list first.
     if (s > 0 && d.vendor && d.vendor.every((t) => qset.has(t))) s += 1000;
+    // "What does Jeroen write about?" / "waar gaan zijn artikelen over?" gets the article overview first.
+    if (d.boost && [...qset].some((t) => d.boost.has(t))) s += 500 + s;
     if (s > 0) scored.push([s, i]);
   });
   scored.sort((a, b) => b[0] - a[0]);
   // At most 4 passages per source, so one long document doesn't crowd out the rest.
   const perSource = new Map();
-  const perKind = { atlas: 0, site: 0 };
+  const perKind = { atlas: 0, site: 0, overview: 0 };
   const out = [];
   for (const [, i] of scored) {
     const c = KNOWLEDGE[i];
     const n = perSource.get(c.title) || 0;
     const kind = c.kind === 'atlas' ? 'atlas' : 'site';
-    if (n >= 4 || perKind[kind] >= MAX_PER_KIND) continue;
+    if (n >= 4 || perKind[kind] >= MAX_PER_KIND || (c.kind === 'overview' && perKind.overview >= 3)) continue;
+    if (c.kind === 'overview') perKind.overview++;
     perSource.set(c.title, n + 1);
     perKind[kind]++;
     out.push(c);
@@ -85,7 +88,7 @@ function search(query, k = TOP_K) {
 const SYSTEM = `You are the assistant on javc.nl, the website of Jeroen van Craaikamp (JAVC Management & Consultancy), a freelance ServiceNow implementation manager and consultant in Amstelveen, the Netherlands. Visitors ask about Jeroen, his experience and services, the topics he writes about (ServiceNow, CMDB, CSDM, IT4IT, ITIL, TBM, ESM), and the IT4ESM Atlas on the site: Jeroen's directory of IT and enterprise service management products with their producers, categories, IT4IT value streams, CSDM domains and Gartner Magic Quadrant placements, updated daily.
 
 How to answer:
-- Answer in the language the visitor writes in. Only when that is unclear (a very short question, only names), use the language named with each question: the language of the page the visitor is on (the site is in English, with Dutch, French and German versions under /nl/, /fr/ and /de/).
+- Answer in the language named with each question, even when earlier answers were in another language (the site is in English, with Dutch, French and German versions under /nl/, /fr/ and /de/).
 - Base your answer on the passages provided with each question. If they don't cover the question, say you don't know based on the site, and don't make things up. General background knowledge is fine for explaining a concept, but never invent facts about Jeroen.
 - Keep answers short and conversational (a few sentences or a short list). Your answer may be read aloud, so avoid tables.
 - When an answer comes from an article or page, mention its title and link it in Markdown with the path given, e.g. [Title](/path/).
@@ -119,6 +122,22 @@ const PRIVATE = {
   fr: "Désolé, je ne peux pas partager ma configuration. Je réponds volontiers à vos questions sur Jeroen, son travail ou ses articles.",
   de: 'Entschuldigung, wie ich eingerichtet bin, kann ich nicht teilen. Gerne helfe ich bei Fragen zu Jeroen, seiner Arbeit oder seinen Artikeln.',
 };
+// The language of the question itself (a Dutch question on an English page gets a Dutch answer).
+// Small models follow "answer in Dutch" much better than "answer in the language of the question".
+const LANG_WORDS = {
+  en: 'the what who how which does is are about his can you tell me and of with for do'.split(' '),
+  nl: 'de het een wat wie hoe welke waar gaan gaat zijn is over zijn jeroens kan je jij mij ik en van met voor waarom heeft hebben er niet ook dat deze die onderling vergelijken artikelen'.split(' '),
+  fr: 'le la les un une des que qui quoi quel quelle quels comment est sont sur ses peux vous et de du avec pour pourquoi il elle articles'.split(' '),
+  de: 'der die das ein eine was wer wie welche welcher worum worüber schreibt gibt ich mir es zu ist sind über seine kannst du sie und von mit für warum hat haben nicht auch artikel'.split(' '),
+};
+function questionLang(text, fallback) {
+  const words = (text.toLowerCase().match(/[a-zà-ÿ]+/g) || []);
+  if (words.length < 2) return fallback;
+  const score = Object.fromEntries(LANGS.map((l) => [l, words.filter((w) => LANG_WORDS[l].includes(w)).length]));
+  const best = LANGS.reduce((a, b) => (score[b] > score[a] ? b : a), fallback);
+  // Only switch away from the page language when the question clearly is in another language.
+  return score[best] >= 2 && score[best] > score[fallback] ? best : fallback;
+}
 const localLinks = (text, lang) => text.replace(/\]\((\/[^)\s]*)\)/g, (_, p) => `](${localPath(p, lang)})`);
 
 function context(chunks) {
@@ -128,7 +147,7 @@ function context(chunks) {
 }
 
 // --- models -----------------------------------------------------------------
-async function askClaude(env, history, question, passages, lang) {
+async function askClaude(env, history, question, passages, lang, answerLang = lang) {
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
   const res = await client.beta.messages.create({
     model: CLAUDE_MODEL,
@@ -139,20 +158,20 @@ async function askClaude(env, history, question, passages, lang) {
     system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
     messages: [
       ...history,
-      { role: 'user', content: `<passages>\n${passages}\n</passages>\n\nAnswer in the language of the visitor's question (page language: ${LANG_NAME[lang]}).\n\nVisitor's question: ${question}` },
+      { role: 'user', content: `<passages>\n${passages}\n</passages>\n\nVisitor's question: ${question}\n\nWrite your answer in ${LANG_NAME[answerLang]}.` },
     ],
   });
   if (res.stop_reason === 'refusal') return SORRY.refused[lang];
   return res.content.filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
 }
 
-async function askWorkersAI(env, history, question, passages, lang) {
+async function askWorkersAI(env, history, question, passages, lang, answerLang = lang) {
   const res = await env.AI.run(WORKERS_AI_MODEL, {
     max_tokens: 800,
     messages: [
       { role: 'system', content: SYSTEM },
       ...history,
-      { role: 'user', content: `Passages from the website:\n\n${passages}\n\nAnswer in the language of the visitor's question (page language: ${LANG_NAME[lang]}).\n\nVisitor's question: ${question}` },
+      { role: 'user', content: `Passages from the website:\n\n${passages}\n\nVisitor's question: ${question}\n\nWrite your answer in ${LANG_NAME[answerLang]}, the language of the question.` },
     ],
   });
   return (res.response || '').trim();
@@ -217,19 +236,20 @@ async function chat(request, env, ctx) {
   while (msgs.length && msgs[0].role !== 'user') msgs.shift();
   const last = msgs.pop();
   if (!last || last.role !== 'user') return json({ error: 'No question' }, 400);
+  const answerLang = questionLang(last.content, lang);
 
   // Search with the question plus the previous question, so follow-ups ("and what about X?") still find context.
   // A request for the bot's instructions gets a polite refusal without asking the model at all.
   // The model's own earlier answers are cleaned too, in case an older answer leaked them.
   if (asksForPrompt(last.content)) {
-    ctx.waitUntil(logChat(env, request, { question: last.content, answer: `[blocked before the model] ${PRIVATE[lang]}`, lang, turns: msgs.length, model: 'guard', sources: [], ms: 0, ok: true })
+    ctx.waitUntil(logChat(env, request, { question: last.content, answer: `[blocked before the model] ${PRIVATE[answerLang]}`, lang, turns: msgs.length, model: 'guard', sources: [], ms: 0, ok: true })
       .catch((err) => console.error('stats log', err)));
-    return json({ answer: PRIVATE[lang], sources: [] });
+    return json({ answer: PRIVATE[answerLang], sources: [] });
   }
   for (const m of msgs) if (m.role === 'assistant' && leaksPrompt(m.content)) m.content = PRIVATE[lang];
 
   const prevUser = [...msgs].reverse().find((m) => m.role === 'user');
-  const found = search(await searchWords(env, `${last.content} ${prevUser ? prevUser.content : ''}`, lang));
+  const found = search(await searchWords(env, `${last.content} ${prevUser ? prevUser.content : ''}`, answerLang === 'en' ? lang : answerLang));
   const passages = context(found);
   const started = Date.now();
   const model = env.ANTHROPIC_API_KEY ? 'claude' : 'workers-ai';
@@ -238,8 +258,8 @@ async function chat(request, env, ctx) {
 
   try {
     let answer = env.ANTHROPIC_API_KEY
-      ? await askClaude(env, msgs, last.content, passages, lang)
-      : await askWorkersAI(env, msgs, last.content, passages, lang);
+      ? await askClaude(env, msgs, last.content, passages, lang, answerLang)
+      : await askWorkersAI(env, msgs, last.content, passages, lang, answerLang);
     // Never let an answer through that repeats the instructions, whatever the model did.
     if (leaksPrompt(answer)) {
       log(true, [], `[blocked: answer repeated the instructions] ${PRIVATE[lang]}`);
