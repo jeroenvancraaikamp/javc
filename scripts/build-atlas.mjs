@@ -1,9 +1,9 @@
-// Builds the data for the IT4IT Atlas page (/it4it-atlas/) from atlas/tools.json, the catalogue itself
+// Builds the data for the IT4ESM Atlas page (/it4esm-atlas/) from atlas/tools.json, the catalogue itself
 // (one tool per line, all fields as in the original Atlas app):
 //   public/atlas/tools.json   the tools as the page loads them in the browser (logos: public/atlas-logos/, chosen with atlas/logos.json)
 //   src/data/atlas-meta.json  edition, number of tools, tools per subcategory and the latest weekly update, used when building the pages
 // Runs before every build (npm run build). atlas/tools.json is kept up to date every week by
-// scripts/maintain-atlas.mjs (GitHub Action "Update IT4IT Atlas"); it can also be replaced by an Excel export of the
+// scripts/maintain-atlas.mjs (GitHub Action "Update IT4ESM Atlas"); it can also be replaced by an Excel export of the
 // original Atlas app (same columns; the column "Complete attributes (JSON)" holds everything that is used):
 //   node scripts/build-atlas.mjs --import export.xlsx
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -68,7 +68,7 @@ if (at > 0) {
   if (!col) throw new Error(`${file}: no column "Complete attributes (JSON)"`);
   const list = rows.filter((r) => r[col]).map((r) => JSON.parse(r[col]));
   writeCatalogue(list);
-  console.log(`IT4IT Atlas: imported ${list.length} tools from ${file} into atlas/tools.json`);
+  console.log(`IT4ESM Atlas: imported ${list.length} tools from ${file} into atlas/tools.json`);
 }
 
 // --- tools -------------------------------------------------------------------------------------------
@@ -108,7 +108,7 @@ const tools = catalogue
       streams,
       // CSDM 5 domains follow from the subcategories (src/data/atlas-taxonomy.json).
       domains: [...new Set(subs.flatMap((s) => SUB[s].csdm))],
-      gartner: (a.gartnerMagicQuadrants ?? []).map((g) => ({ market: g.market, vendor: g.vendor, year: g.year, url: g.sourceUrl })),
+      gartner: (a.gartnerMagicQuadrants ?? []).map((g) => ({ market: g.market, vendor: g.vendor, year: g.year, url: g.sourceUrl, placement: g.placement ?? '' })),
     };
   })
   .filter((t) => t.subs.length)
@@ -128,14 +128,35 @@ mkdirSync('public/atlas', { recursive: true });
 writeFileSync('public/atlas/tools.json', JSON.stringify(tools));
 // The latest report, which the Worker e-mails to the subscribers (worker/atlas-subscribers.js).
 writeFileSync('public/atlas/report.json', JSON.stringify(activity[0] ?? null));
+// Per Gartner Magic Quadrant (market + year) the Atlas tools in it, for /it4esm-atlas/gartner/.
+const mqs = new Map();
+for (const t of tools) for (const g of t.gartner) {
+  const key = `${g.market}|${g.year}`;
+  if (!mqs.has(key)) mqs.set(key, { market: g.market, year: g.year, url: '', tools: [] });
+  const q = mqs.get(key);
+  // Some report links point to an internal Gartner host; use the public one.
+  if (!q.url && g.url) q.url = g.url.replace('://gcomdr.pdo.aws.gartner.com/', '://www.gartner.com/');
+  if (!q.tools.some((x) => x.id === t.id)) q.tools.push({ id: t.id, name: t.name, vendor: t.vendor, placement: g.placement && g.placement !== 'unknown' ? g.placement : '' });
+}
+// Grouped by TBM technology tower (atlas/mq-markets.json); listed markets without Atlas tools yet are shown empty.
+const MQ_MARKETS = JSON.parse(readFileSync('atlas/mq-markets.json', 'utf8'));
+const towerOf = new Map(MQ_MARKETS.towers.flatMap((t, i) => t.markets.map((m, j) => [m, { tower: t.id, order: i * 100 + j }])));
+for (const m of towerOf.keys()) if (![...mqs.values()].some((q) => q.market === m)) mqs.set(`${m}|${MQ_MARKETS.year}`, { market: m, year: MQ_MARKETS.year, url: '', tools: [] });
+const quadrants = [...mqs.values()]
+  .map((q) => ({ ...q, tower: towerOf.get(q.market)?.tower ?? 'other' }))
+  .sort((a, b) => (towerOf.get(a.market)?.order ?? 1e6) - (towerOf.get(b.market)?.order ?? 1e6) || a.market.localeCompare(b.market, 'en', { sensitivity: 'base' }) || b.year - a.year);
+const towers = [...MQ_MARKETS.towers.map(({ id, name }) => ({ id, name })), { id: 'other', name: 'Other' }].filter((t) => quadrants.some((q) => q.tower === t.id));
+
 writeFileSync('src/data/atlas-meta.json', JSON.stringify({
   tools: tools.length,
   imported,
   checked: tools.map((t) => t.checked).filter(Boolean).sort().pop(),
   gartner: tools.filter((t) => t.gartner.length).length,
+  quadrants,
+  towers,
   views,
   domains,
   counts,
   activity,
 }, null, 2) + '\n');
-console.log(`IT4IT Atlas: ${tools.length} tools from atlas/tools.json`);
+console.log(`IT4ESM Atlas: ${tools.length} tools from atlas/tools.json`);

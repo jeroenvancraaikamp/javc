@@ -1,10 +1,10 @@
 ---
 title: "Die ultimative Liste von (über 700) IT-Management-Tools, Dezember 2024"
 excerpt: "Nachfolgend finden Sie eine Übersicht über 727 IT-Management-Tools, sorgfältig in acht Hauptkategorien gegliedert. Diese Zusammenstellung zeigt die Breite und Tiefe der IT-Management-Landschaft – von strategischer Planung und Governance bis hin zum Tagesbetrieb und zur Sicherheitsüberwachung IT Enterprise"
-source: "1d14f32ec5fa307c"
+source: "cb1bb10e075ce363"
 ---
 
-### UPDATE: Wir haben einen neuen [IT4IT Atlas](https://javc.nl/it4it-atlas/) auf unserer Website veröffentlicht.
+### UPDATE: Wir haben einen neuen [IT4ESM Atlas](https://javc.nl/it4esm-atlas/) auf unserer Website veröffentlicht.
 
 Nachfolgend finden Sie eine Übersicht über 727 IT-Management-Tools, sorgfältig in acht Hauptkategorien gegliedert. Diese Zusammenstellung zeigt die Breite und Tiefe der IT-Management-Landschaft – von strategischer Planung und Governance bis hin zum Tagesbetrieb und zur Sicherheitsüberwachung  
 

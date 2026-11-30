@@ -1,4 +1,4 @@
-// A minimal Excel (.xlsx) writer for one sheet of text cells, so the IT4IT Atlas can export without a library.
+// A minimal Excel (.xlsx) writer for one sheet of text cells, so the IT4ESM Atlas can export without a library.
 // An .xlsx file is a zip of a few XML files; they are stored uncompressed here.
 
 const enc = new TextEncoder();

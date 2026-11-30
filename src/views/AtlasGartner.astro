@@ -1,0 +1,248 @@
+---
+// Gartner Magic Quadrants of the IT4ESM Atlas (/it4esm-atlas/gartner/ and its translations): per Magic Quadrant the
+// Atlas tools in it (product + producer), one block per MQ; on the left a list of all MQs linking to their block (#anchor). Data comes from scripts/build-atlas.mjs (atlas-meta.json).
+// Each tool shows its placement (Leader, Challenger, Visionary, Niche Player) from public announcements, looked up by
+// scripts/atlas-mq-placement.mjs. The MQ graphics are Gartner's copyright, so they are not shown; each block links to the report.
+import META from '../data/atlas-meta.json';
+import Base from '../layouts/Base.astro';
+import { locale, url, langOf } from '../i18n';
+import { ATLAS_TEXT } from '../data/atlas-text';
+
+type Quadrant = { market: string; year: number; url: string; tower?: string; tools: { id: string; name: string; vendor: string; placement?: string }[] };
+const ORDER = ['Leader', 'Challenger', 'Visionary', 'Niche Player', ''];
+const rank = (p?: string) => { const i = ORDER.indexOf(p ?? ''); return i < 0 ? ORDER.length : i; };
+const lang = langOf(Astro.url.pathname);
+const TEXT = ATLAS_TEXT[lang];
+const nf = new Intl.NumberFormat(locale[lang]);
+const quadrants = ((META as { quadrants?: Quadrant[] }).quadrants ?? []).map((q) => ({
+  ...q,
+  tools: [...q.tools].sort((a, b) => rank(a.placement) - rank(b.placement) || a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })),
+}));
+const towers = ((META as { towers?: { id: string; name: string }[] }).towers ?? [{ id: 'other', name: '' }])
+  .map((t) => ({ ...t, quadrants: quadrants.filter((q) => (q.tower ?? 'other') === t.id) }))
+  .filter((t) => t.quadrants.length);
+const toolCount = new Set(quadrants.flatMap((q) => q.tools.map((t) => t.id))).size;
+const atlas = url(lang, '/it4esm-atlas/');
+const PLACEMENTS = ['Leader', 'Challenger', 'Visionary', 'Niche Player'];
+const plClass = (p: string) => `pl pl-${p.replace(' ', '-').toLowerCase()}`;
+const plCount = (p: string) => quadrants.reduce((n, q) => n + q.tools.filter((t) => t.placement === p).length, 0);
+const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+<Base title={`${TEXT.mqPage} · IT4ESM Atlas`} pageTitle={TEXT.mqPage} crumbs={[{ label: 'IT4ESM Atlas', href: atlas }, { label: TEXT.mqPage }]}>
+  <div class="wrap page-body atlas-page">
+    <section class="atlas-mq">
+      <h1 class="atlas-guide-title">IT4ESM Atlas · {TEXT.mqPage}</h1>
+      <p>{TEXT.mqIntro(nf.format(toolCount), nf.format(quadrants.length))} {TEXT.mqGrouped}</p>
+      <div class="atlas-mq-body">
+        <div class="atlas-mq-side">
+          <div id="mq-active" class="atlas-active" hidden data-active={TEXT.active} data-remove={TEXT.remove} data-reset={TEXT.reset}></div>
+          <details open>
+            <summary>Gartner Magic Quadrants <small>{nf.format(quadrants.length)}</small></summary>
+            <nav>
+              {towers.map((t) => (
+                <Fragment>
+                  <a class="tower" href={`#tower-${t.id}`} data-t={t.id}><span>{t.name}</span> <small>{nf.format(t.quadrants.length)}</small></a>
+                  {t.quadrants.map((q) => (
+                    <a href={`#${slug(q)}`} data-q={slug(q)} data-tower={t.id}><span>{q.market}</span> <small data-total={q.tools.length}>{nf.format(q.tools.length)}</small></a>
+                  ))}
+                </Fragment>
+              ))}
+            </nav>
+          </details>
+        </div>
+        <div class="atlas-mq-list">
+          <div class="atlas-mq-bar">
+            <div class="atlas-mq-pls" role="group" aria-label="Gartner Magic Quadrant">
+              {PLACEMENTS.map((p) => (
+                <button type="button" data-pl={p} aria-pressed="false"><em class={plClass(p)}>{p}</em> <small>{nf.format(plCount(p))}</small></button>
+              ))}
+            </div>
+            <label class="atlas-mq-search">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+              <input type="search" id="mq-q" placeholder={TEXT.mqSearch} aria-label={TEXT.mqSearch} />
+            </label>
+          </div>
+          <p id="mq-none" class="atlas-mq-pending" hidden>{TEXT.none}</p>
+          {towers.map((tw) => (
+            <section class="atlas-mq-tower" id={`tower-${tw.id}`}>
+            <h2 class="atlas-mq-tower-title">{tw.name} <small><span data-n data-total={tw.quadrants.length}>{nf.format(tw.quadrants.length)}</span> Magic Quadrants</small></h2>
+          {tw.quadrants.map((q) => (
+            <article class="atlas-mq-block" id={slug(q)}>
+              <h3><a href={`#${slug(q)}`}>{q.market}</a> <small>{q.year}</small></h3>
+              {!q.tools.length && <p class="atlas-mq-pending">{TEXT.mqPending}</p>}
+              <ul>
+                {q.tools.map((t) => (
+                  <li data-pl={t.placement ?? ''}>
+                    <a href={`${atlas}?q=${encodeURIComponent(t.name)}`}>{t.name}</a>
+                    <span>{t.vendor}</span>
+                    {t.placement ? <em class={plClass(t.placement)}>{t.placement}</em> : ''}
+                  </li>
+                ))}
+              </ul>
+              <p class="atlas-mq-foot">
+                <span><span data-n data-total={q.tools.length}>{nf.format(q.tools.length)}</span> {TEXT.tools}</span>
+                {q.url && <a href={q.url} target="_blank" rel="noopener">{TEXT.mqReport} ↗</a>}
+              </p>
+            </article>
+          ))}
+            </section>
+          ))}
+        </div>
+      </div>
+      <p class="atlas-note">{TEXT.mqNote}</p>
+      <p><a class="atlas-back" href={atlas}>← {TEXT.backToAtlas}</a></p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // On small screens the list of Magic Quadrants starts folded, like the sidebar of the Atlas.
+  if (matchMedia('(max-width: 900px)').matches) document.querySelectorAll('.atlas-mq-side details').forEach((d) => d.removeAttribute('open'));
+
+  // Placement filter: the buttons above the list choose one or more placements (any combination); only tools with a
+  // chosen placement stay, and Magic Quadrants and towers without such tools are hidden. The chosen placements show as
+  // removable chips at the top left, like on the Atlas page, and are kept in the URL (?pl=Leader,Challenger).
+  const PLACEMENTS = ['Leader', 'Challenger', 'Visionary', 'Niche Player'];
+  const lang = document.documentElement.lang || 'en';
+  const nf = new Intl.NumberFormat(lang);
+  const esc = (v: string) => v.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const box = document.getElementById('mq-active')!;
+  const fromUrl = (new URLSearchParams(location.search).get('pl') ?? '').split(',');
+  let chosen = PLACEMENTS.filter((p) => fromUrl.includes(p));
+  // Search on product or vendor name (the text of each list item), combined with the placement filter.
+  const input = document.getElementById('mq-q') as HTMLInputElement;
+  let q = (new URLSearchParams(location.search).get('q') ?? '').trim();
+  input.value = q;
+  const norm = (v: string) => v.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+  const setCount = (el: Element | null, n: number) => { if (el) el.textContent = nf.format(n); };
+
+  function apply() {
+    const on = chosen.length > 0 || q !== '';
+    const words = norm(q).split(/\s+/).filter(Boolean);
+    document.querySelectorAll<HTMLButtonElement>('.atlas-mq-pls button').forEach((b) => b.setAttribute('aria-pressed', String(chosen.includes(b.dataset.pl!))));
+    let shown = 0;
+    document.querySelectorAll<HTMLElement>('.atlas-mq-tower').forEach((tw) => {
+      let blocks = 0;
+      tw.querySelectorAll<HTMLElement>('.atlas-mq-block').forEach((bl) => {
+        let n = 0;
+        bl.querySelectorAll<HTMLElement>('li').forEach((li) => { const text = norm(li.textContent ?? '');
+          const ok = (!chosen.length || chosen.includes(li.dataset.pl!)) && words.every((w) => text.includes(w)); li.hidden = !ok; if (ok) n++; });
+        const visible = !on || n > 0;
+        bl.hidden = !visible;
+        bl.querySelector('.atlas-mq-pending')?.toggleAttribute('hidden', on);
+        setCount(bl.querySelector('.atlas-mq-foot [data-n]'), n);
+        const side = document.querySelector<HTMLElement>(`.atlas-mq-side a[data-q="${bl.id}"]`);
+        if (side) { side.hidden = !visible; setCount(side.querySelector('small'), n); }
+        if (visible) blocks++;
+      });
+      tw.hidden = blocks === 0;
+      setCount(tw.querySelector('.atlas-mq-tower-title [data-n]'), blocks);
+      const side = document.querySelector<HTMLElement>(`.atlas-mq-side a[data-t="${tw.id.replace('tower-', '')}"]`);
+      if (side) { side.hidden = blocks === 0; setCount(side.querySelector('small'), blocks); }
+      shown += blocks;
+    });
+    document.getElementById('mq-none')!.hidden = shown > 0;
+    box.hidden = !on;
+    box.innerHTML = on ? `<div class="head"><b>${esc(box.dataset.active!)}</b>${chosen.length + (q ? 1 : 0) > 1 ? `<a href="#" data-clear="all">${esc(box.dataset.reset!)}</a>` : ''}</div>`
+      + `<div class="chips">${q ? `<button type="button" data-clear="__q" title="${esc(box.dataset.remove!)}">“${esc(q)}” <span aria-hidden="true">×</span></button>` : ''}${chosen.map((p) => `<button type="button" data-clear="${esc(p)}" title="${esc(box.dataset.remove!)}">${esc(p)} <span aria-hidden="true">×</span></button>`).join('')}</div>` : '';
+    const u = new URL(location.href);
+    if (chosen.length) u.searchParams.set('pl', chosen.join(',')); else u.searchParams.delete('pl');
+    if (q) u.searchParams.set('q', q); else u.searchParams.delete('q');
+    history.replaceState(null, '', u);
+  }
+
+  document.querySelector('.atlas-mq-pls')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-pl]');
+    if (!b) return;
+    const p = b.dataset.pl!;
+    const set = new Set(chosen);
+    if (set.has(p)) set.delete(p); else set.add(p);
+    chosen = PLACEMENTS.filter((x) => set.has(x));
+    apply();
+  });
+  box.addEventListener('click', (e) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-clear]');
+    if (!el) return;
+    e.preventDefault();
+    const c = el.dataset.clear;
+    if (c === 'all' || c === '__q') { q = ''; input.value = ''; }
+    if (c !== '__q') chosen = c === 'all' ? [] : chosen.filter((p) => p !== c);
+    apply();
+  });
+  let timer = 0;
+  input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(() => { q = input.value.trim(); apply(); }, 200); });
+  if (chosen.length || q) apply();
+</script>
+
+<style is:global>
+  .atlas-page { max-width: 1400px; }
+  .atlas-guide-title { margin: 0 0 8px; font-size: 30px; }
+  .atlas-mq-body { display: grid; grid-template-columns: 300px 1fr; gap: 30px; align-items: start; margin-top: 20px; }
+  .atlas-mq-side { position: sticky; top: 150px; max-height: calc(100vh - 170px); overflow-y: auto; }
+  .atlas-mq-side details { border: 0; padding: 0; }
+  .atlas-mq-side summary { font: 600 15px var(--head-font); color: var(--heading); cursor: pointer; margin-bottom: 10px; }
+  .atlas-mq-side summary small { color: var(--muted); font-weight: 400; margin-left: 4px; }
+  .atlas-mq-side nav { display: flex; flex-direction: column; font-size: 14px; line-height: 1.35; }
+  .atlas-mq-side nav a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 8px; border-radius: 4px; color: var(--text); }
+  .atlas-mq-side nav a small { color: var(--muted); }
+  .atlas-mq-side nav a:hover { background: var(--bg-soft); }
+  .atlas-mq-list { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+  .atlas-mq-block { scroll-margin-top: 150px; }
+  .atlas-mq-block h3 a { color: inherit; }
+  @media (max-width: 900px) {
+    .atlas-mq-body { grid-template-columns: 1fr; gap: 16px; }
+    .atlas-mq-side { position: static; max-height: none; overflow: visible; }
+    .atlas-mq-side details { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+    .atlas-mq-side summary { margin: 0; }
+    .atlas-mq-side details[open] summary { margin-bottom: 8px; }
+  }
+  .atlas-mq-block { border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; }
+  .atlas-mq-block h3 { margin: 0 0 10px; font-size: 18px; line-height: 1.3; }
+  .atlas-mq-block h3 small { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 4px; }
+  .atlas-mq-block ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.45; columns: 3; column-gap: 18px; flex: 1; }
+  @media (max-width: 1200px) { .atlas-mq-block ul { columns: 2; } }
+  @media (max-width: 600px) { .atlas-mq-block ul { columns: 1; } }
+  .atlas-mq-block li { padding: 5px 0; border-top: 1px solid var(--line); break-inside: avoid; }
+  .atlas-mq-block li a { font-weight: 600; }
+  .atlas-mq-block li span { display: block; color: var(--muted); font-size: 13px; }
+  .atlas-mq-block .pl { display: inline-block; margin-top: 3px; font-style: normal; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 3px; border: 1px solid; }
+  .atlas-mq-block .pl-leader { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .atlas-mq-block .pl-challenger, .atlas-mq-block .pl-visionary { color: var(--accent); border-color: var(--accent); }
+  .atlas-mq-block .pl-niche-player { color: #5b6b63; border-color: #b9c4be; }
+  .atlas-mq-tower { display: flex; flex-direction: column; gap: 22px; scroll-margin-top: 150px; }
+  .atlas-mq-tower-title { margin: 10px 0 -8px; font-size: 22px; }
+  .atlas-mq-tower-title small { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 6px; }
+  .atlas-mq-side nav a.tower { font-weight: 600; color: var(--heading); margin-top: 8px; }
+  .atlas-mq-side nav a:not(.tower) { padding-left: 18px; }
+  .atlas-mq-pending { margin: 0; font-size: 14px; color: var(--muted); font-style: italic; }
+  .atlas-mq-foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+  .atlas-mq-foot a { font-weight: 600; }
+  .atlas-mq-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: -6px; }
+  .atlas-mq-pls { display: flex; flex-wrap: wrap; gap: 6px; }
+  .atlas-mq-search { position: relative; flex: 1 1 260px; min-width: 0; display: block; }
+  .atlas-mq-search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--accent); pointer-events: none; }
+  .atlas-mq-search input { width: 100%; box-sizing: border-box; height: 41px; padding: 0 10px 0 34px; border: 1px solid var(--accent); border-radius: 6px; font: inherit; font-size: 14px; color: var(--text); background: #fff; }
+  .atlas-mq-search input::placeholder { color: #6f7f77; }
+  .atlas-mq-pls button { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 4px; padding: 7px 12px; font: 600 14px var(--head-font); color: var(--text); cursor: pointer; }
+  .atlas-mq-pls button:hover { border-color: var(--accent); }
+  .atlas-mq-pls button small { color: var(--muted); font-weight: 400; }
+  .atlas-mq-pls button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .atlas-mq-pls button[aria-pressed="true"] small { color: #fff; }
+  .atlas-mq-pls .pl { font-style: normal; font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 3px; border: 1px solid; }
+  .atlas-mq-pls .pl-leader { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .atlas-mq-pls .pl-challenger, .atlas-mq-pls .pl-visionary { color: var(--accent); border-color: var(--accent); background: #fff; }
+  .atlas-mq-pls .pl-niche-player { color: #5b6b63; border-color: #b9c4be; background: #fff; }
+  .atlas-mq-pls button[aria-pressed="true"] .pl-leader { border-color: #fff; }
+  .atlas-mq-list [hidden], .atlas-mq-side [hidden] { display: none !important; }
+  .atlas-active { border: 1px solid var(--accent); border-radius: 6px; padding: 10px 12px; margin-bottom: 18px; }
+  .atlas-active[hidden] { display: none; }
+  .atlas-active .head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; margin-bottom: 8px; }
+  .atlas-active .head b { font: 600 15px var(--head-font); color: var(--heading); }
+  .atlas-active .head a { font-size: 13px; font-weight: 600; }
+  .atlas-active .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .atlas-active button { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px 3px 10px; border: 1px solid var(--accent); border-radius: 999px; background: #fff; color: var(--accent); font: inherit; font-size: 13px; line-height: 1.3; cursor: pointer; }
+  .atlas-active button span { font-size: 16px; line-height: 1; }
+  .atlas-active button:hover { background: var(--accent); color: #fff; }
+  .atlas-note { margin-top: 30px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .atlas-back { font-weight: 600; }
+</style>

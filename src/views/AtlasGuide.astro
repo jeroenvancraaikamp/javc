@@ -1,5 +1,5 @@
 ---
-// Category guide of the IT4IT Atlas (/it4it-atlas/categories/ and its translations): every section, group and
+// Category guide of the IT4ESM Atlas (/it4esm-atlas/categories/ and its translations): every section, group and
 // subcategory with its description, number of tools and CSDM 5 domains; each subcategory links to the filtered Atlas.
 import TAXONOMY from '../data/atlas-taxonomy.json';
 import META from '../data/atlas-meta.json';
@@ -15,17 +15,17 @@ const views = META.views as Record<string, number>;
 const domains = META.domains as Record<string, number>;
 const DOMAIN = Object.fromEntries(TAXONOMY.csdmDomains.map((d) => [d.id, d.name]));
 ---
-<Base title={`${TEXT.guide} · IT4IT Atlas`} pageTitle={TEXT.guide} crumbs={[{ label: 'IT4IT Atlas', href: url(lang, '/it4it-atlas/') }, { label: TEXT.guide }]}>
+<Base title={`${TEXT.guide} · IT4ESM Atlas`} pageTitle={TEXT.guide} crumbs={[{ label: 'IT4ESM Atlas', href: url(lang, '/it4esm-atlas/') }, { label: TEXT.guide }]}>
   <div class="wrap page-body atlas-page">
     <section class="atlas-guide">
-      <h1 class="atlas-guide-title">IT4IT Atlas · {TEXT.guide}</h1>
+      <h1 class="atlas-guide-title">IT4ESM Atlas · {TEXT.guide}</h1>
       <p>{TEXT.guideIntro}</p>
       <div class="atlas-guide-section">
         <h3>{TEXT.csdmLabel}</h3>
         <p class="muted">{TEXT.csdmGuide}</p>
         <ul class="atlas-guide-domains">
           {TAXONOMY.csdmDomains.map((d) => (
-            <li><a href={url(lang, `/it4it-atlas/?domain=${d.id}`)}>{d.name}</a> <small>({domains[d.id] ?? 0})</small><div>{d.desc}</div></li>
+            <li><a href={url(lang, `/it4esm-atlas/?domain=${d.id}`)}>{d.name}</a> <small>({domains[d.id] ?? 0})</small><div>{d.desc}</div></li>
           ))}
         </ul>
       </div>
@@ -40,10 +40,10 @@ const DOMAIN = Object.fromEntries(TAXONOMY.csdmDomains.map((d) => [d.id, d.name]
                 <ul>
                   {g.subs.map((x) => (
                     <li>
-                      <a href={url(lang, `/it4it-atlas/?view=${s.id}&sub=${x.id}`)}>{x.name}</a> <small>({counts[x.id] ?? 0})</small>
+                      <a href={url(lang, `/it4esm-atlas/?view=${s.id}&sub=${x.id}`)}>{x.name}</a> <small>({counts[x.id] ?? 0})</small>
                       <div>{x.desc}</div>
                       {x.streams && <div class="muted" title={TEXT.streamsLabel}>{TEXT.streamsLabel}: {x.streams}</div>}
-                      <div class="csdm" title={TEXT.csdmLabel}>{x.csdm.map((d) => <a href={url(lang, `/it4it-atlas/?domain=${d}`)}>{DOMAIN[d]}</a>)}</div>
+                      <div class="csdm" title={TEXT.csdmLabel}>{x.csdm.map((d) => <a href={url(lang, `/it4esm-atlas/?domain=${d}`)}>{DOMAIN[d]}</a>)}</div>
                     </li>
                   ))}
                 </ul>
@@ -53,7 +53,7 @@ const DOMAIN = Object.fromEntries(TAXONOMY.csdmDomains.map((d) => [d.id, d.name]
         </div>
       ))}
       <p class="atlas-note">{TEXT.note}</p>
-      <p><a class="atlas-back" href={url(lang, '/it4it-atlas/')}>← {TEXT.backToAtlas}</a></p>
+      <p><a class="atlas-back" href={url(lang, '/it4esm-atlas/')}>← {TEXT.backToAtlas}</a></p>
     </section>
   </div>
 </Base>

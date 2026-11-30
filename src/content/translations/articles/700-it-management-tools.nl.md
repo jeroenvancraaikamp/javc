@@ -1,10 +1,10 @@
 ---
 title: "De ultieme lijst van (700+) IT-managementtools, december 2024"
 excerpt: "Hieronder vind je een overzicht van 727 IT-managementtools, zorgvuldig ingedeeld in acht hoofdcategorieën. Deze verzameling laat de breedte en diepte van het IT-managementlandschap zien, van strategische planning en governance tot dagelijkse operations en securitytoezicht IT Enterprise"
-source: "1d14f32ec5fa307c"
+source: "cb1bb10e075ce363"
 ---
 
-### UPDATE: We hebben een nieuwe [IT4IT Atlas](https://javc.nl/it4it-atlas/) op onze site gepubliceerd.
+### UPDATE: We hebben een nieuwe [IT4ESM Atlas](https://javc.nl/it4esm-atlas/) op onze site gepubliceerd.
 
 Hieronder vind je een overzicht van 727 IT-managementtools, zorgvuldig ingedeeld in acht hoofdcategorieën. Deze verzameling laat de breedte en diepte van het IT-managementlandschap zien, van strategische planning en governance tot dagelijkse operations en securitytoezicht  
 

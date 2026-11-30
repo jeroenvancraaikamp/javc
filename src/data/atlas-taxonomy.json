@@ -1,8 +1,8 @@
 {
   "sections": [
     {
-      "id": "it4it", "name": "IT4IT tools",
-      "intro": "Management tools for running IT, grouped by capability and mapped to the IT4IT value streams.",
+      "id": "it4it", "name": "IT4IT products",
+      "intro": "Management products for running IT, grouped by capability and mapped to the IT4IT value streams.",
       "groups": [
         { "name": "Strategy & Portfolio", "subs": [
           { "id": "it-strategy-architecture", "name": "Enterprise Architecture & Product Portfolio", "desc": "Models business capabilities, applications and technology, and maintains architecture roadmaps and digital product portfolios.", "streams": "Plan · Evaluate, Explore", "csdm": ["design-planning", "manage-portfolio"] },

@@ -1,4 +1,4 @@
-// Subscribers to the daily IT4IT Atlas update e-mail, kept in the D1 database (binding DB, table atlas_subscribers).
+// Subscribers to the daily IT4ESM Atlas update e-mail, kept in the D1 database (binding DB, table atlas_subscribers).
 //
 // POST /api/atlas/subscribe          the form on the Atlas pages: stores the address as pending and e-mails a confirmation link
 // GET  /api/atlas/confirm?token=…    the link in that mail: the subscription becomes active (double opt-in)
@@ -12,14 +12,14 @@ import { atlasMail, confirmMail, noticeMail } from '../scripts/atlas-mail.mjs';
 import { humanCheck, tooFast } from './turnstile.js';
 
 const SITE = 'https://javc.nl';
-const LANGS = ['en', 'nl', 'cn', 'fr', 'de'];
+const LANGS = ['en', 'nl', 'fr', 'de'];
 const BATCH = 25; // mails per cron run (the free Workers plan allows 50 outgoing requests per run)
 const PENDING_DAYS = 7; // unconfirmed addresses are deleted after a week
 // Against mass sign-ups by bots (on top of Turnstile and the rate limit per minute): at most 3 requests per IP address
 // per day, and at most 20 new requests per hour in all.
 const PER_IP_DAY = 3;
 const PER_HOUR = 20;
-const FROM = 'IT4IT Atlas (JAVC) <info@javc.nl>';
+const FROM = 'IT4ESM Atlas (JAVC) <info@javc.nl>';
 const SEND_AT = '07:30'; // Amsterdam time
 
 // The time of day in Amsterdam as "HH:MM" (follows summer and winter time).
@@ -36,7 +36,7 @@ function table(env) {
 }
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
-const changesPage = (lang, query) => `${SITE}${lang && lang !== 'en' ? `/${lang}` : ''}/it4it-atlas/changes/?${query}#subscribe`;
+const changesPage = (lang, query) => `${SITE}${lang && lang !== 'en' ? `/${lang}` : ''}/it4esm-atlas/changes/?${query}#subscribe`;
 const newToken = () => (crypto.randomUUID() + crypto.randomUUID()).replace(/-/g, '');
 const cleanToken = (t) => (typeof t === 'string' && /^[0-9a-f]{64}$/.test(t) ? t : '');
 
@@ -52,7 +52,7 @@ async function send(env, { to, subject, text, html, headers = [] }) {
 }
 
 // A short note to Jeroen (CONTACT_TO) with the subscriber's details. Failures are only logged.
-const LANG_NAME = { en: 'Engels', nl: 'Nederlands', cn: 'Chinees', fr: 'Frans', de: 'Duits' };
+const LANG_NAME = { en: 'Engels', nl: 'Nederlands', fr: 'Frans', de: 'Duits' };
 const notifyOwner = (env, subject, intro, s) => send(env, { to: env.CONTACT_TO, ...noticeMail(subject, intro, [
   ['Naam', s.name || '—'], ['E-mailadres', s.email], ['Taal van de site', `${LANG_NAME[s.lang] || s.lang} (${s.lang})`],
   ['Land (Cloudflare)', s.country || '—'], ['Plaats', s.city || '—'], ['IP-adres', s.ip || '—'],
@@ -88,7 +88,7 @@ export async function subscribe(request, env, ctx) {
   else await db.prepare("INSERT INTO atlas_subscribers (email, name, lang, token, status, created, mailed, country, city, ip) VALUES (?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?)").bind(email, name, lang, token, now, now, who.country, who.city, who.ip).run();
   const ok = await send(env, { to: email, ...confirmMail(lang, `${SITE}/api/atlas/confirm?token=${token}`, name) });
   if (!ok) return json({ error: 'failed' }, 502);
-  ctx.waitUntil(notifyOwner(env, `IT4IT Atlas: aanmeldverzoek van ${name}`, `${name} heeft zich aangemeld voor de dagelijkse update van de IT4IT Atlas. De aanmelding is actief zodra de link in de bevestigingsmail is aangeklikt.`, who));
+  ctx.waitUntil(notifyOwner(env, `IT4ESM Atlas: aanmeldverzoek van ${name}`, `${name} heeft zich aangemeld voor de dagelijkse update van de IT4ESM Atlas. De aanmelding is actief zodra de link in de bevestigingsmail is aangeklikt.`, who));
   return json({ ok: true });
 }
 
@@ -100,7 +100,7 @@ export async function confirm(request, env, ctx) {
   if (!row) return Response.redirect(changesPage('en', 'subscription=invalid'), 303);
   if (row.status !== 'active') {
     await db.prepare("UPDATE atlas_subscribers SET status = 'active', confirmed = ? WHERE token = ?").bind(Date.now(), token).run();
-    ctx.waitUntil(notifyOwner(env, `IT4IT Atlas: nieuwe abonnee ${row.name || row.email}`, `${row.name || row.email} heeft de aanmelding bevestigd en ontvangt nu de dagelijkse update van de IT4IT Atlas.`, row));
+    ctx.waitUntil(notifyOwner(env, `IT4ESM Atlas: nieuwe abonnee ${row.name || row.email}`, `${row.name || row.email} heeft de aanmelding bevestigd en ontvangt nu de dagelijkse update van de IT4ESM Atlas.`, row));
   }
   return Response.redirect(changesPage(row.lang, 'subscription=confirmed'), 303);
 }
@@ -115,7 +115,7 @@ export async function unsubscribe(request, env, ctx) {
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
   if (row) {
     await db.prepare('DELETE FROM atlas_subscribers WHERE token = ?').bind(token).run();
-    ctx.waitUntil(notifyOwner(env, `IT4IT Atlas: afgemeld ${row.name || row.email}`, `${row.name || row.email} heeft zich afgemeld voor de dagelijkse update van de IT4IT Atlas. De gegevens zijn verwijderd.`, row));
+    ctx.waitUntil(notifyOwner(env, `IT4ESM Atlas: afgemeld ${row.name || row.email}`, `${row.name || row.email} heeft zich afgemeld voor de dagelijkse update van de IT4ESM Atlas. De gegevens zijn verwijderd.`, row));
   }
   return json({ ok: true });
 }

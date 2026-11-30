@@ -3,9 +3,6 @@ import '../styles/site.css';
 import { SITE, getPages } from '../lib';
 import { langOf, url, t, locale, LANGS, LANG_LABEL, hreflang } from '../i18n';
 import ChatWidget from '../components/ChatWidget.astro';
-import ATLAS_TAXONOMY from '../data/atlas-taxonomy.json';
-import { ATLAS_TEXT } from '../data/atlas-text';
-import { STATS_MENU, STATS_PARTS } from '../data/stats-text';
 
 interface Props {
   title: string;
@@ -22,26 +19,13 @@ interface Props {
   type?: 'website' | 'article';
 }
 const path = Astro.url.pathname;
-// The language follows the address: /nl/... is Dutch, /cn/... Chinese, /fr/... French, /de/... German, everything else English.
+// The language follows the address: /nl/... is Dutch, /fr/... French, /de/... German, everything else English.
 const lang = langOf(path);
 const T = t(lang);
 const { title, description = T.description, pageTitle, crumbs = [], edit, noindex = false, chat = true, translated = false, image = '/og-image.jpg', type = 'website' } = Astro.props;
 const menu = (await getPages(lang)).filter((p) => p.data.menu).sort((a, b) => a.data.order - b.data.order);
 const isActive = (href: string) => path === href || (href !== url(lang, '/') && path.startsWith(href));
-// Submenu of the IT4IT Atlas page (layout "atlas"): its sections, the category guide, the daily updates and the IT4IT, CSDM and TBM standards.
-const AT = ATLAS_TEXT[lang];
 // Statistics menu, only shown when signed in to the CMS (see showLogin below).
-const SM = STATS_MENU[lang];
-const atlasMenu = (href: string) => [
-  { label: AT.all, href },
-  ...ATLAS_TAXONOMY.sections.map((s) => ({ label: s.name, href: `${href}?view=${s.id}` })),
-  { label: AT.mqTab, href: `${href}?view=gartner` },
-  { sep: true, label: AT.guide, href: `${href}categories/` },
-  { label: AT.changes, href: `${href}changes/` },
-  { label: AT.standard, href: 'https://www.opengroup.org/it4it', external: true },
-  { label: AT.csdmStandard, href: 'https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-landing-page.html', external: true },
-  { label: AT.tbmStandard, href: 'https://www.tbmcouncil.org/taxonomy/', external: true },
-];
 const articlesActive = ['/articles/', '/category/', '/archive/', '/search/'].some((p) => path.startsWith(url(lang, p)));
 // Pages for signed-in use only exist in English only (editor), so there the flags lead to the home page of each language.
 const switchable = !noindex;
@@ -51,7 +35,6 @@ const ogImage = new URL(image, site).href;
 const FLAGS = {
   en: '<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>',
   nl: '<svg viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true"><path fill="#21468B" d="M0 0h9v6H0z"/><path fill="#fff" d="M0 0h9v4H0z"/><path fill="#AE1C28" d="M0 0h9v2H0z"/></svg>',
-  cn: '<svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><path fill="#EE1C25" d="M0 0h30v20H0z"/><g fill="#FFDE00"><polygon points="5.00,2.00 5.67,4.07 7.85,4.07 6.09,5.35 6.76,7.43 5.00,6.15 3.24,7.43 3.91,5.35 2.15,4.07 4.33,4.07"/><polygon points="9.14,2.51 9.62,1.97 9.25,1.34 9.91,1.63 10.39,1.08 10.33,1.80 11.00,2.09 10.29,2.25 10.22,2.97 9.85,2.35"/><polygon points="11.01,4.14 11.66,3.82 11.56,3.10 12.07,3.62 12.72,3.30 12.38,3.95 12.88,4.47 12.17,4.34 11.83,4.99 11.73,4.27"/><polygon points="11.04,6.73 11.76,6.70 11.96,6.00 12.21,6.68 12.94,6.66 12.37,7.10 12.62,7.79 12.01,7.38 11.44,7.83 11.64,7.13"/><polygon points="9.22,8.38 9.90,8.63 10.35,8.06 10.32,8.79 11.00,9.05 10.30,9.24 10.26,9.96 9.87,9.36 9.16,9.55 9.62,8.98"/></g></svg>',
   fr: '<svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><path fill="#ED2939" d="M0 0h3v2H0z"/><path fill="#fff" d="M0 0h2v2H0z"/><path fill="#002395" d="M0 0h1v2H0z"/></svg>',
   de: '<svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h5v3H0z"/><path fill="#DD0000" d="M0 1h5v2H0z"/><path fill="#FFCE00" d="M0 2h5v1H0z"/></svg>',
 };
@@ -90,7 +73,6 @@ const FLAGS = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet" />
-    {lang === 'cn' && <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet" />}
     {SITE.gaId && (
       <>
         <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`}></script>
@@ -134,23 +116,9 @@ const FLAGS = {
           <ul>
             {menu.map((p) => {
               const href = url(lang, `/${p.id}/`);
-              if (p.data.layout !== 'atlas') return <li><a href={href} class:list={{ active: isActive(href) }}>{p.data.menu}</a></li>;
-              return (
-                <li class="has-sub">
-                  <a href={href} class:list={{ active: isActive(href) }} aria-haspopup="true">{p.data.menu}<span class="caret" aria-hidden="true">▾</span></a>
-                  <ul class="sub">
-                    {atlasMenu(href).map((x) => (
-                      <li class:list={{ sep: x.sep }}><a href={x.href} {...(x.external ? { target: '_blank', rel: 'noopener' } : {})}>{x.label}{x.external && ' ↗'}</a></li>
-                    ))}
-                  </ul>
-                </li>
-              );
+              return <li><a href={href} class:list={{ active: isActive(href) }}>{p.data.menu}</a></li>;
             })}
             <li><a href={url(lang, '/articles/')} class:list={{ active: articlesActive }}>{T.articles}</a></li>
-            <li class="has-sub cms-statsmenu" hidden>
-              <a href={url(lang, '/stats/')} class:list={{ active: isActive(url(lang, '/stats/')) }} aria-haspopup="true">{SM.label}<span class="caret" aria-hidden="true">▾</span></a>
-              <ul class="sub">{STATS_PARTS.map((x) => <li><a href={url(lang, x.path)}>{SM[x.part]}</a></li>)}</ul>
-            </li>
             <li><a href={url(lang, '/contact-me/')} class:list={{ active: isActive(url(lang, '/contact-me/')) }}>{T.contact}</a></li>
           </ul>
         </nav>

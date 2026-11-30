@@ -19,7 +19,7 @@ const MENU = {
   skills: ['Skills/Expertise', 1],
   experience: ['Projects/Assignments', 2],
   'customers-employers': ['Customers/Employers', 3],
-  'it4it-atlas': ['IT4IT Atlas', 4],
+  'it4esm-atlas': ['IT4ESM Atlas', 4],
 };
 // Pages that have their own template and are not imported as content pages.
 const SKIP_PAGES = new Set(['home', 'articles', 'contact-me', 'sample-page', 'maintenance-page']);
