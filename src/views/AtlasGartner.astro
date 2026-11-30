@@ -2,7 +2,8 @@
 // Gartner Magic Quadrants of the IT4ESM Atlas (/it4esm-atlas/gartner/ and its translations): per Magic Quadrant the
 // Atlas tools in it (product + producer), one block per MQ; on the left a list of all MQs linking to their block (#anchor). Data comes from scripts/build-atlas.mjs (atlas-meta.json).
 // Each tool shows its placement (Leader, Challenger, Visionary, Niche Player) from public announcements, looked up by
-// scripts/atlas-mq-placement.mjs. The MQ graphics are Gartner's copyright, so they are not shown; each block links to the report.
+// scripts/atlas-mq-placement.mjs. "Export to Excel" downloads the products shown (all of them without a filter) as
+// product, vendor, Magic Quadrant and quadrant, and is counted on /stats. The MQ graphics are Gartner's copyright, so they are not shown; each block links to the report.
 import META from '../data/atlas-meta.json';
 import Base from '../layouts/Base.astro';
 import { locale, url, langOf } from '../i18n';
@@ -61,6 +62,7 @@ const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('N
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
               <input type="search" id="mq-q" placeholder={TEXT.mqSearch} aria-label={TEXT.mqSearch} />
             </label>
+            <button type="button" class="atlas-export" id="mq-export">{TEXT.export}</button>
           </div>
           <p id="mq-none" class="atlas-mq-pending" hidden>{TEXT.none}</p>
           {towers.map((tw) => (
@@ -96,6 +98,7 @@ const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('N
 </Base>
 
 <script>
+  import { xlsx } from '../scripts/xlsx';
   // On small screens the list of Magic Quadrants starts folded, like the sidebar of the Atlas.
   if (matchMedia('(max-width: 900px)').matches) document.querySelectorAll('.atlas-mq-side details').forEach((d) => d.removeAttribute('open'));
 
@@ -169,6 +172,27 @@ const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('N
     if (c !== '__q') chosen = c === 'all' ? [] : chosen.filter((p) => p !== c);
     apply();
   });
+  // Export to Excel: every product shown on the page, one row per Magic Quadrant it is in.
+  document.getElementById('mq-export')!.addEventListener('click', () => {
+    const rows = [['Product', 'Vendor', 'Gartner Magic Quadrant', 'Quadrant']];
+    document.querySelectorAll<HTMLElement>('.atlas-mq-block:not([hidden])').forEach((bl) => {
+      const mq = `${bl.querySelector('h3 a')?.textContent ?? ''} ${bl.querySelector('h3 small')?.textContent ?? ''}`.trim();
+      bl.querySelectorAll<HTMLElement>('li:not([hidden])').forEach((li) => {
+        rows.push([li.querySelector('a')?.textContent ?? '', li.querySelector('span')?.textContent ?? '', mq, li.dataset.pl ?? '']);
+      });
+    });
+    const n = rows.length - 1;
+    const blob = new Blob([xlsx('Gartner Magic Quadrants', rows, [40, 32, 55, 14])], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `IT4ESM-Atlas-Gartner-MQ-${new Date().toISOString().slice(0, 10)}-${n}-products.xlsx`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    // Counted on /stats (worker/stats.js, logExport).
+    fetch('/api/export', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ k: 'gartner', p: location.pathname, n }) }).catch(() => {});
+  });
+
   let timer = 0;
   input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(() => { q = input.value.trim(); apply(); }, 200); });
   if (chosen.length || q) apply();
@@ -218,6 +242,8 @@ const slug = (q: Quadrant) => `${q.market}-${q.year}`.toLowerCase().normalize('N
   .atlas-mq-foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
   .atlas-mq-foot a { font-weight: 600; }
   .atlas-mq-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: -6px; }
+  .atlas-mq-bar .atlas-export { flex: none; height: 41px; padding: 0 14px; background: var(--btn-dark); color: #fff; border: 0; border-radius: 4px; white-space: nowrap; font: 600 14px var(--head-font); cursor: pointer; }
+  .atlas-mq-bar .atlas-export:hover { background: var(--accent); }
   .atlas-mq-pls { display: flex; flex-wrap: wrap; gap: 6px; }
   .atlas-mq-search { position: relative; flex: 1 1 260px; min-width: 0; display: block; }
   .atlas-mq-search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--accent); pointer-events: none; }

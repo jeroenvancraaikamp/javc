@@ -25,6 +25,9 @@ export function db(env) {
     // Requests for pages that do not exist: kind 'probe' (looks like a hack attempt, with IP address) or 'notfound' (without IP address).
     env.DB.prepare('CREATE TABLE IF NOT EXISTS probes (ts INTEGER, day TEXT, kind TEXT, ip TEXT, country TEXT, city TEXT, org TEXT, method TEXT, path TEXT, ref TEXT, ua TEXT, status INTEGER)'),
     env.DB.prepare('CREATE INDEX IF NOT EXISTS probes_ts ON probes (ts)'),
+    // Clicks on the "Export to Excel" buttons: kind 'atlas' (the Atlas page) or 'gartner' (the Gartner Magic Quadrant page).
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS exports (ts INTEGER, day TEXT, kind TEXT, path TEXT, rows INTEGER, country TEXT)'),
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS exports_day ON exports (day)'),
   ])
     // Browser language and place (added later): add the columns to an existing table; fails harmlessly when they are already there.
     .then(() => env.DB.prepare('ALTER TABLE hits ADD COLUMN blang TEXT').run().catch(() => {}))
@@ -78,6 +81,26 @@ export async function logHit(request, env) {
   const visitor = await sha(`${day}|${request.headers.get('cf-connecting-ip')}|${ua}|${env.STATS_PASSWORD || ''}`);
   await d.prepare('INSERT INTO hits (ts, day, path, ref, country, device, visitor, blang, city) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
     .bind(Date.now(), day, path, ref, request.cf?.country || '', device(ua), visitor, browserLang(request), request.cf?.city || '').run();
+  return new Response(null, { status: 204 });
+}
+
+// POST /api/export {k: 'atlas' | 'gartner', p: path, n: number of rows}, sent when someone presses "Export to Excel"
+// on the IT4ESM Atlas page or the Gartner Magic Quadrant page. Same rules as page views: no bots, other sites or Jeroen.
+const EXPORT_KINDS = ['atlas', 'gartner'];
+export async function logExport(request, env) {
+  const ua = request.headers.get('user-agent') || '';
+  const origin = request.headers.get('origin');
+  if (request.method !== 'POST' || BOT.test(ua) || !origin || new URL(origin).host !== new URL(request.url).host
+    || /(^|;\s*)javc_me=1/.test(request.headers.get('cookie') || '')) return new Response(null, { status: 204 });
+  const d = await db(env);
+  if (!d) return new Response(null, { status: 204 });
+  let b = {};
+  try { b = await request.json(); } catch { /* empty */ }
+  if (!EXPORT_KINDS.includes(b.k)) return new Response(null, { status: 204 });
+  const path = typeof b.p === 'string' ? b.p.slice(0, 300) : '';
+  const rows = Number.isInteger(b.n) && b.n >= 0 ? Math.min(b.n, 1e6) : null;
+  await d.prepare('INSERT INTO exports (ts, day, kind, path, rows, country) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(Date.now(), today(), b.k, path, rows, request.cf?.country || '').run();
   return new Response(null, { status: 204 });
 }
 
@@ -225,6 +248,7 @@ async function revisions() {
 const LOCALE = { en: 'en-GB', nl: 'nl-NL', fr: 'fr-FR', de: 'de-DE' };
 const TEXT = {
   en: {
+    exportsT: 'Excel exports', exportsH: 'Exports', exportKinds: { atlas: 'IT4ESM Atlas', gartner: 'Gartner Magic Quadrants' }, exportsPerDay: 'Exports per day', latestExports: 'Latest exports', button: 'Button', rowsH: 'Rows', noExports: 'No exports yet in this period. Clicks on "Export to Excel" are counted from 30 November 2026.',
     chatsT: "Chat conversations", oddH: "Suspicious questions", oddTag: "suspicious", showOdd: "Show only suspicious questions", showAll: "Show all questions", answer: "Answer", followUp: (n) => `follow-up question (${n} earlier)`, noAnswer: "No answer saved (from before 2 November 2026, or the chatbot failed).", chatsNote: "The latest 200 questions to the chatbot with its answer. \"Suspicious\" marks questions that try to make the chatbot leave its role (prompt injection, asking for its instructions or keys). Answers, place and IP address are saved from 2 November 2026; the IP address is wiped after 30 days.",
     visitsT: "Visits", visitsH: "Visits", oneBounce: "Left after one page", avgPages: "Pages per visit", avgDur: "Average duration", entry: "Entry pages", exit: "Exit pages", latestVisits: "Latest visits", pagesN: (n) => (n === 1 ? '1 page' : `${n} pages`), visitsNote: "A visit is a series of pages viewed by the same visitor (recognised without cookies, for one day at most) with less than 30 minutes between them. The duration is the time from the first to the last page: the time spent on the last page cannot be measured, so a visit of one page has no duration. The latest 300 visits are shown; the place is known from 2 November 2026.", secT: "Hack attempts", attempts: "Suspicious requests", ips: "IP addresses", topIps: "Most active IP addresses", provider: "Provider", lastSeen: "Last seen", tried: "Most tried addresses", address: "Address", latestAttempts: "Latest attempts", method: "Method", browser: "Browser / tool", notFound: "Other pages not found (possible broken links)", linkedFrom: "Linked from", count: "Times", noAttempts: "No suspicious requests in this period.", secNote: "Requests for addresses that do not exist on this site and look like an attack (such as wp-login.php, xmlrpc.php, .env or .git) are logged with IP address, place, country and provider, and deleted after 30 days. Click an IP address to look it up at AbuseIPDB. Other pages that were not found are logged without IP address. Your own visits in this browser are not logged. Logging started on 2 November 2026.",
     remove: 'Remove from the list', removeQ: (n, e) => `Remove ${n} (${e}) from the list of subscribers? They will not receive the daily update any more.`,
@@ -245,6 +269,7 @@ const TEXT = {
     note: 'Your own visits are not counted in this browser. Visitors are counted without cookies.',
   },
   nl: {
+    exportsT: 'Excel-exports', exportsH: 'Exports', exportKinds: { atlas: 'IT4ESM Atlas', gartner: 'Gartner Magic Quadrants' }, exportsPerDay: 'Exports per dag', latestExports: 'Laatste exports', button: 'Knop', rowsH: 'Regels', noExports: 'Nog geen exports in deze periode. Klikken op "Exporteren naar Excel" worden geteld vanaf 30 november 2026.',
     chatsT: "Chatgesprekken", oddH: "Verdachte vragen", oddTag: "verdacht", showOdd: "Alleen verdachte vragen", showAll: "Alle vragen tonen", answer: "Antwoord", followUp: (n) => `vervolgvraag (${n} eerder)`, noAnswer: "Geen antwoord bewaard (van vóór 2 november 2026, of de chatbot gaf een fout).", chatsNote: "De laatste 200 vragen aan de chatbot met het antwoord. \"Verdacht\" staat bij vragen die de chatbot uit zijn rol proberen te halen (prompt injection, vragen naar zijn instructies of sleutels). Antwoorden, plaats en IP-adres worden bewaard vanaf 2 november 2026; het IP-adres wordt na 30 dagen gewist.",
     visitsT: "Bezoeken", visitsH: "Bezoeken", oneBounce: "Na één pagina weg", avgPages: "Pagina's per bezoek", avgDur: "Gemiddelde duur", entry: "Eerste pagina's", exit: "Laatste pagina's", latestVisits: "Laatste bezoeken", pagesN: (n) => (n === 1 ? '1 pagina' : `${n} pagina's`), visitsNote: "Een bezoek is een reeks pagina's die dezelfde bezoeker (herkend zonder cookies, hooguit één dag) bekijkt met minder dan 30 minuten ertussen. De duur is de tijd van de eerste tot de laatste pagina: hoe lang iemand op de laatste pagina blijft is niet te meten, dus een bezoek van één pagina heeft geen duur. De laatste 300 bezoeken staan hier; de plaats is bekend vanaf 2 november 2026.", secT: "Hackpogingen", attempts: "Verdachte verzoeken", ips: "IP-adressen", topIps: "Meest actieve IP-adressen", provider: "Provider", lastSeen: "Laatst gezien", tried: "Meest geprobeerde adressen", address: "Adres", latestAttempts: "Laatste pogingen", method: "Methode", browser: "Browser / programma", notFound: "Andere niet-gevonden pagina's (mogelijk kapotte links)", linkedFrom: "Gelinkt vanaf", count: "Keer", noAttempts: "Geen verdachte verzoeken in deze periode.", secNote: "Verzoeken om adressen die niet op deze site bestaan en op een aanval lijken (zoals wp-login.php, xmlrpc.php, .env of .git) worden bewaard met IP-adres, plaats, land en provider, en na 30 dagen verwijderd. Klik op een IP-adres om het op te zoeken bij AbuseIPDB. Andere niet-gevonden pagina's worden zonder IP-adres bewaard. Je eigen bezoeken in deze browser worden niet vastgelegd. Het vastleggen is begonnen op 2 november 2026.",
     remove: 'Verwijderen van de lijst', removeQ: (n, e) => `${n} (${e}) verwijderen van de lijst met abonnees? Die ontvangt de dagelijkse update dan niet meer.`,
@@ -265,6 +290,7 @@ const TEXT = {
     note: 'Je eigen bezoeken worden in deze browser niet geteld. Bezoekers worden geteld zonder cookies.',
   },
   fr: {
+    exportsT: 'Exports Excel', exportsH: 'Exports', exportKinds: { atlas: 'IT4ESM Atlas', gartner: 'Gartner Magic Quadrants' }, exportsPerDay: 'Exports par jour', latestExports: 'Derniers exports', button: 'Bouton', rowsH: 'Lignes', noExports: "Pas encore d'exports sur cette période. Les clics sur « Exporter vers Excel » sont comptés depuis le 30 novembre 2026.",
     chatsT: "Conversations du chatbot", oddH: "Questions suspectes", oddTag: "suspect", showOdd: "Seulement les questions suspectes", showAll: "Toutes les questions", answer: "Réponse", followUp: (n) => `question de suivi (${n} avant)`, noAnswer: "Pas de réponse enregistrée (avant le 2 novembre 2026, ou le chatbot a échoué).", chatsNote: "Les 200 dernières questions posées au chatbot avec sa réponse. « Suspect » signale les questions qui tentent de faire sortir le chatbot de son rôle (injection de prompt, demande de ses instructions ou de clés). Les réponses, la ville et l'adresse IP sont enregistrées depuis le 2 novembre 2026 ; l'adresse IP est effacée après 30 jours.",
     visitsT: "Visites", visitsH: "Visites", oneBounce: "Parti après une page", avgPages: "Pages par visite", avgDur: "Durée moyenne", entry: "Pages d'entrée", exit: "Pages de sortie", latestVisits: "Dernières visites", pagesN: (n) => (n === 1 ? '1 page' : `${n} pages`), visitsNote: "Une visite est une suite de pages vues par le même visiteur (reconnu sans cookies, pendant un jour au maximum) avec moins de 30 minutes d'intervalle. La durée est le temps entre la première et la dernière page : le temps passé sur la dernière page ne peut pas être mesuré, donc une visite d'une seule page n'a pas de durée. Les 300 dernières visites sont affichées ; la ville est connue depuis le 2 novembre 2026.", secT: "Tentatives de piratage", attempts: "Requêtes suspectes", ips: "Adresses IP", topIps: "Adresses IP les plus actives", provider: "Fournisseur", lastSeen: "Vu en dernier", tried: "Adresses les plus tentées", address: "Adresse", latestAttempts: "Dernières tentatives", method: "Méthode", browser: "Navigateur / outil", notFound: "Autres pages introuvables (liens peut-être cassés)", linkedFrom: "Lien depuis", count: "Fois", noAttempts: "Aucune requête suspecte sur cette période.", secNote: "Les requêtes vers des adresses qui n'existent pas sur ce site et ressemblent à une attaque (comme wp-login.php, xmlrpc.php, .env ou .git) sont enregistrées avec l'adresse IP, la ville, le pays et le fournisseur, et supprimées après 30 jours. Cliquez sur une adresse IP pour la vérifier sur AbuseIPDB. Les autres pages introuvables sont enregistrées sans adresse IP. Vos propres visites dans ce navigateur ne sont pas enregistrées. L'enregistrement a commencé le 2 novembre 2026.",
     remove: 'Retirer de la liste', removeQ: (n, e) => `Retirer ${n} (${e}) de la liste des abonnés ? Cette personne ne recevra plus la mise à jour quotidienne.`,
@@ -285,6 +311,7 @@ const TEXT = {
     note: 'Vos propres visites ne sont pas comptées dans ce navigateur. Les visiteurs sont comptés sans cookies.',
   },
   de: {
+    exportsT: 'Excel-Exporte', exportsH: 'Exporte', exportKinds: { atlas: 'IT4ESM Atlas', gartner: 'Gartner Magic Quadrants' }, exportsPerDay: 'Exporte pro Tag', latestExports: 'Letzte Exporte', button: 'Schaltfläche', rowsH: 'Zeilen', noExports: 'Noch keine Exporte in diesem Zeitraum. Klicks auf „Nach Excel exportieren“ werden seit dem 30. November 2026 gezählt.',
     chatsT: "Chatverläufe", oddH: "Verdächtige Fragen", oddTag: "verdächtig", showOdd: "Nur verdächtige Fragen", showAll: "Alle Fragen anzeigen", answer: "Antwort", followUp: (n) => `Folgefrage (${n} vorher)`, noAnswer: "Keine Antwort gespeichert (vor dem 2. November 2026 oder der Chatbot ist fehlgeschlagen).", chatsNote: "Die letzten 200 Fragen an den Chatbot mit seiner Antwort. „Verdächtig“ markiert Fragen, die den Chatbot aus seiner Rolle bringen wollen (Prompt-Injection, Fragen nach seinen Anweisungen oder Schlüsseln). Antworten, Ort und IP-Adresse werden ab dem 2. November 2026 gespeichert; die IP-Adresse wird nach 30 Tagen gelöscht.",
     visitsT: "Besuche", visitsH: "Besuche", oneBounce: "Nach einer Seite weg", avgPages: "Seiten pro Besuch", avgDur: "Durchschnittliche Dauer", entry: "Einstiegsseiten", exit: "Ausstiegsseiten", latestVisits: "Letzte Besuche", pagesN: (n) => (n === 1 ? '1 Seite' : `${n} Seiten`), visitsNote: "Ein Besuch ist eine Folge von Seiten, die derselbe Besucher (ohne Cookies erkannt, höchstens einen Tag lang) mit weniger als 30 Minuten Abstand ansieht. Die Dauer ist die Zeit von der ersten bis zur letzten Seite: Die Zeit auf der letzten Seite lässt sich nicht messen, daher hat ein Besuch mit nur einer Seite keine Dauer. Angezeigt werden die letzten 300 Besuche; der Ort ist ab dem 2. November 2026 bekannt.", secT: "Hackversuche", attempts: "Verdächtige Anfragen", ips: "IP-Adressen", topIps: "Aktivste IP-Adressen", provider: "Provider", lastSeen: "Zuletzt gesehen", tried: "Am häufigsten versuchte Adressen", address: "Adresse", latestAttempts: "Letzte Versuche", method: "Methode", browser: "Browser / Programm", notFound: "Andere nicht gefundene Seiten (möglicherweise defekte Links)", linkedFrom: "Verlinkt von", count: "Mal", noAttempts: "Keine verdächtigen Anfragen in diesem Zeitraum.", secNote: "Anfragen nach Adressen, die es auf dieser Website nicht gibt und die wie ein Angriff aussehen (etwa wp-login.php, xmlrpc.php, .env oder .git), werden mit IP-Adresse, Ort, Land und Provider gespeichert und nach 30 Tagen gelöscht. Klicken Sie auf eine IP-Adresse, um sie bei AbuseIPDB nachzuschlagen. Andere nicht gefundene Seiten werden ohne IP-Adresse gespeichert. Ihre eigenen Besuche in diesem Browser werden nicht erfasst. Die Erfassung hat am 2. November 2026 begonnen.",
     remove: 'Von der Liste entfernen', removeQ: (n, e) => `${n} (${e}) von der Abonnentenliste entfernen? Die Person erhält das tägliche Update dann nicht mehr.`,
@@ -574,11 +601,12 @@ export async function statsData(request, env) {
       <p class="muted"><small>${T.subsNote}</small></p></section>`);
   }
 
-  let site = `<p class="muted">${T.noDb}</p>`, bot = site;
+  let site = `<p class="muted">${T.noDb}</p>`, bot = site, exp = site, expData = [[], []];
   if (d) {
     await d.prepare('DELETE FROM hits WHERE ts < ?').bind(Date.now() - KEEP_DAYS * 864e5).run();
+    await d.prepare('DELETE FROM exports WHERE ts < ?').bind(Date.now() - KEEP_DAYS * 864e5).run();
     const q = (sql) => d.prepare(sql).bind(from);
-    const [tot, daily, langs, langDaily, blangs, pages, refs, countries, countryDaily, devices, ctot, cdaily, cmodels, csources, recent] = (await d.batch([
+    const [tot, daily, langs, langDaily, blangs, pages, refs, countries, countryDaily, devices, ctot, cdaily, cmodels, csources, recent, ...extra] = (await d.batch([
       q('SELECT COUNT(*) views, (SELECT SUM(n) FROM (SELECT COUNT(DISTINCT visitor) n FROM hits WHERE day >= ?1 GROUP BY day)) visitors FROM hits WHERE day >= ?1'),
       q('SELECT day, COUNT(*) views, COUNT(DISTINCT visitor) visitors FROM hits WHERE day >= ? GROUP BY day'),
       q(`SELECT ${SITE_LANG} lang, COUNT(*) views, COUNT(DISTINCT day || visitor) visitors FROM hits WHERE day >= ? GROUP BY 1 ORDER BY views DESC`),
@@ -594,7 +622,10 @@ export async function statsData(request, env) {
       q('SELECT model, COUNT(*) n FROM chats WHERE day >= ? GROUP BY model ORDER BY n DESC'),
       q("SELECT sources FROM chats WHERE day >= ? AND sources != ''"),
       q('SELECT ts, question, sources, ms, ok, country FROM chats WHERE day >= ? ORDER BY ts DESC LIMIT 100'),
+      q(`SELECT day, ${EXPORT_KINDS.map((k) => `SUM(kind = '${k}') ${k}`).join(', ')} FROM exports WHERE day >= ? GROUP BY day`),
+      q('SELECT ts, kind, path, rows, country FROM exports WHERE day >= ? ORDER BY ts DESC LIMIT 50'),
     ])).map((r) => r.results);
+    expData = extra;
 
     // Visitors per country per day: the 5 countries with the most visitors in the period get their own colour, the rest is "other".
     const regionName = new Intl.DisplayNames([LOCALE[lang]], { type: 'region' });
@@ -657,10 +688,26 @@ export async function statsData(request, env) {
         { label: T.source, html: (r) => `<a href="${esc(r.url)}">${esc(r.url)}</a>` }, { label: T.times, key: 'n', num: true }], T)}</div></div>`;
   }
 
+  if (d) {
+    const [edaily, erecent] = expData;
+    const sumK = (k) => edaily.reduce((n, r) => n + (r[k] || 0), 0);
+    const total = EXPORT_KINDS.reduce((n, k) => n + sumK(k), 0);
+    const labels = EXPORT_KINDS.map((k) => T.exportKinds[k]);
+    exp = `<div class="tiles">${tile(T.exportsH, nf.format(total))}${EXPORT_KINDS.map((k) => tile(T.exportKinds[k], nf.format(sumK(k)))).join('')}</div>
+      ${total ? `${days > 1 ? `<h3>${T.exportsPerDay} <small>${labels.map((l, i) => `<i class="k b${i}"></i>${esc(l)}`).join(' ')}</small></h3>${bars(edaily, days, EXPORT_KINDS, labels, true)}` : ''}
+      <h3>${T.latestExports}</h3>${table(erecent, [
+        { label: T.time, html: (r) => `<span class="nw">${esc(when(r.ts, lang))}</span>` },
+        { label: T.button, html: (r) => esc(T.exportKinds[r.kind] || r.kind) },
+        { label: T.page, html: (r) => `<a href="${esc(r.path)}">${esc(r.path)}</a>` },
+        { label: T.rowsH, html: (r) => (r.rows == null ? '' : nf.format(r.rows)), num: true },
+        { label: T.country, key: 'country' }], T)}` : `<p class="muted">${T.noExports}</p>`}`;
+  }
+
   const tabs = [1, 7, 30, 90, 365].map((n) => `<a href="?days=${n}"${n === days ? ' class="on"' : ''}>${n === 1 ? T.today : T.days(n)}</a>`).join('');
   const html = `<div class="ranges">${tabs}</div>
 <section><h2>1. ${T.site}</h2>${site}</section>
 <section><h2>2. ${T.bot}</h2>${bot}</section>
+<section><h2>3. ${T.exportsT}</h2>${exp}</section>
 <p class="muted">${T.note}</p>`;
   return done(html);
 }

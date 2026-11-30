@@ -10,7 +10,7 @@ import KNOWLEDGE from './knowledge.json';
 import WP_IDS from './wp-ids.json';
 // Large PNG pictures that were turned into much smaller JPGs (old path -> new path), so old links keep working.
 import IMAGE_RENAMES from './image-renames.json';
-import { logHit, logChat, logContact, logProbe, cleanProbes, statsData } from './stats.js';
+import { logHit, logExport, logChat, logContact, logProbe, cleanProbes, statsData } from './stats.js';
 import { turnstileConfig, humanCheck, tooFast } from './turnstile.js';
 import { contactMail } from '../scripts/atlas-mail.mjs';
 import { subscribe, confirm, unsubscribe, sendUpdates } from './atlas-subscribers.js';
@@ -300,6 +300,7 @@ export default {
     if (to) return Response.redirect(new URL(to, url).toString(), 301);
     if (url.pathname === '/api/chat') return chat(request, env, ctx);
     if (url.pathname === '/api/hit') return logHit(request, env).catch((err) => { console.error('hit', err); return new Response(null, { status: 204 }); });
+    if (url.pathname === '/api/export') return logExport(request, env).catch((err) => { console.error('export', err); return new Response(null, { status: 204 }); });
     if (url.pathname === '/api/stats') return statsData(request, env);
     if (url.pathname === '/api/turnstile') return turnstileConfig(env);
     if (url.pathname === '/api/contact') return contact(request, env);
