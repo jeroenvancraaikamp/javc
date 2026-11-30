@@ -3,6 +3,7 @@ import '../styles/site.css';
 import { SITE, getPages } from '../lib';
 import { langOf, url, t, locale, LANGS, LANG_LABEL, hreflang } from '../i18n';
 import ChatWidget from '../components/ChatWidget.astro';
+import { existsSync } from 'node:fs';
 
 interface Props {
   title: string;
@@ -14,7 +15,8 @@ interface Props {
   chat?: boolean;
   // Page exists in all languages although it is not indexed (stats).
   translated?: boolean;
-  // Share image for LinkedIn, Facebook etc.; defaults to the homepage picture.
+  // Share image for LinkedIn, Facebook etc. (1200x630 JPG). Without it the page's own picture from
+  // public/og/<lang>/ is used (made by scripts/og-pages.mjs), else the homepage picture.
   image?: string;
   type?: 'website' | 'article';
 }
@@ -22,7 +24,7 @@ const path = Astro.url.pathname;
 // The language follows the address: /nl/... is Dutch, /fr/... French, /de/... German, everything else English.
 const lang = langOf(path);
 const T = t(lang);
-const { title, description = T.description, pageTitle, crumbs = [], edit, noindex = false, chat = true, translated = false, image = '/og-image.jpg', type = 'website' } = Astro.props;
+const { title, description = T.description, pageTitle, crumbs = [], edit, noindex = false, chat = true, translated = false, image: imageProp, type = 'website' } = Astro.props;
 const menu = (await getPages(lang)).filter((p) => p.data.menu).sort((a, b) => a.data.order - b.data.order);
 const isActive = (href: string) => path === href || (href !== url(lang, '/') && path.startsWith(href));
 // Statistics menu, only shown when signed in to the CMS (see showLogin below).
@@ -31,6 +33,13 @@ const articlesActive = ['/articles/', '/category/', '/archive/', '/search/'].som
 const switchable = !noindex;
 const flagHref = (l) => switchable || translated ? url(l, path) : url(l, '/');
 const site = Astro.site?.origin ?? 'https://javc.nl';
+// Page share image: /og/<lang>/<path with / as _>.jpg, e.g. /og/nl/it4esm-atlas_gartner.jpg for /nl/it4esm-atlas/gartner/.
+// Page 2, 3... of a list share the picture of page 1; the month archives share the one of the article list.
+const ogKey = (path.replace(/^\/(nl|fr|de)(?=\/)/, '').replace(/\/\d+\/$/, '/').replace(/^\/archive\/.*/, '/articles/')
+  .replace(/^\/|\/$/g, '').replace(/\//g, '_')) || 'home';
+const pageImage = `/og/${lang}/${ogKey}.jpg`;
+const image = imageProp && existsSync(`public${imageProp}`) || imageProp?.startsWith('http') ? imageProp
+  : existsSync(`public${pageImage}`) ? pageImage : '/og-image.jpg';
 const ogImage = new URL(image, site).href;
 const FLAGS = {
   en: '<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>',
@@ -54,7 +63,7 @@ const FLAGS = {
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:locale" content={locale[lang].replace('-', '_')} />
     <meta property="og:image" content={ogImage} />
-    {image === '/og-image.jpg' && (
+    {image.startsWith('/og') && (
       <>
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
