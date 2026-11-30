@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "node scripts/build-atlas.mjs && node scripts/build-knowledge.mjs && astro build",
+    "build": "node scripts/build-atlas.mjs && node scripts/build-og-articles.mjs && node scripts/build-knowledge.mjs && astro build",
     "dev": "node scripts/build-atlas.mjs && astro dev",
     "preview": "astro preview",
     "import": "node scripts/import-wxr.mjs",
