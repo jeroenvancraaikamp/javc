@@ -524,6 +524,9 @@ const config = {
     a.href = URL.createObjectURL(blob);
     a.download = `IT4ESM-Atlas-${new Date().toISOString().slice(0, 10)}-${current.length}-products.xlsx`;
     a.click();
+    // Counted on /stats (worker/stats.js, logExport).
+    fetch('/api/export', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ k: 'atlas', p: location.pathname, n: current.length }) }).catch(() => {});
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
 
