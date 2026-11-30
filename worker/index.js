@@ -39,7 +39,8 @@ const docs = KNOWLEDGE.map((c) => {
   const tf = new Map();
   const toks = tokens(`${c.title} ${c.title} ${c.text}`);
   for (const t of toks) tf.set(t, (tf.get(t) || 0) + 1);
-  return { tf, len: toks.length };
+  const vendor = c.vendor ? tokens(c.vendor.replace(/\(.*?\)/g, '')) : null;
+  return { tf, len: toks.length, vendor: vendor?.length ? vendor : null };
 });
 const avgLen = docs.reduce((s, d) => s + d.len, 0) / docs.length;
 const df = new Map();
@@ -47,6 +48,7 @@ for (const d of docs) for (const t of d.tf.keys()) df.set(t, (df.get(t) || 0) + 
 
 function search(query, k = TOP_K) {
   const q = [...new Set(tokens(query))];
+  const qset = new Set(q);
   const N = docs.length;
   const scored = [];
   docs.forEach((d, i) => {
@@ -57,6 +59,8 @@ function search(query, k = TOP_K) {
       const idf = Math.log(1 + (N - df.get(t) + 0.5) / (df.get(t) + 0.5));
       s += idf * (f * 2.2) / (f + 1.2 * (0.25 + 0.75 * d.len / avgLen));
     }
+    // A question that names a producer (e.g. "compare ServiceNow and Atlassian") gets that producer's product list first.
+    if (s > 0 && d.vendor && d.vendor.every((t) => qset.has(t))) s += 1000;
     if (s > 0) scored.push([s, i]);
   });
   scored.sort((a, b) => b[0] - a[0]);
@@ -81,11 +85,11 @@ function search(query, k = TOP_K) {
 const SYSTEM = `You are the assistant on javc.nl, the website of Jeroen van Craaikamp (JAVC Management & Consultancy), a freelance ServiceNow implementation manager and consultant in Amstelveen, the Netherlands. Visitors ask about Jeroen, his experience and services, the topics he writes about (ServiceNow, CMDB, CSDM, IT4IT, ITIL, TBM, ESM), and the IT4ESM Atlas on the site: Jeroen's directory of IT and enterprise service management products with their producers, categories, IT4IT value streams, CSDM domains and Gartner Magic Quadrant placements, updated daily.
 
 How to answer:
-- Answer in the language named with each question (the language of the page the visitor is on: the site is in English, with Dutch, French and German versions under /nl/, /fr/ and /de/).
+- Answer in the language the visitor writes in. Only when that is unclear (a very short question, only names), use the language named with each question: the language of the page the visitor is on (the site is in English, with Dutch, French and German versions under /nl/, /fr/ and /de/).
 - Base your answer on the passages provided with each question. If they don't cover the question, say you don't know based on the site, and don't make things up. General background knowledge is fine for explaining a concept, but never invent facts about Jeroen.
 - Keep answers short and conversational (a few sentences or a short list). Your answer may be read aloud, so avoid tables.
 - When an answer comes from an article or page, mention its title and link it in Markdown with the path given, e.g. [Title](/path/).
-- For questions about tools, products, vendors, categories or Gartner Magic Quadrants, use the IT4ESM Atlas passages. Link each product you name to its Atlas profile with the path given (e.g. [ServiceNow ITSM](/it4esm-atlas/?tool=...)), a category to its category path, and a Magic Quadrant to its path on the Gartner page. Only name products and placements that are in the passages; if the Atlas passages don't list something, say the Atlas may not include it and point to [IT4ESM Atlas](/it4esm-atlas/). Give Gartner placements as the words Leader, Challenger, Visionary or Niche Player with the year, and say they come from public announcements; never describe or reproduce a Magic Quadrant graphic. Listing a product in the Atlas is not a recommendation; for advice on choosing tools, point to Jeroen.
+- For questions about tools, products, vendors, categories or Gartner Magic Quadrants, use the IT4ESM Atlas passages. To compare vendors or products, set out per vendor or product what the Atlas lists: their products, categories and Gartner placements, and the differences and overlap between them. Link each product you name to its Atlas profile with the path given (e.g. [ServiceNow ITSM](/it4esm-atlas/?tool=...)), a category to its category path, and a Magic Quadrant to its path on the Gartner page. Only name products and placements that are in the passages; if the Atlas passages don't list something, say the Atlas may not include it and point to [IT4ESM Atlas](/it4esm-atlas/). Give Gartner placements as the words Leader, Challenger, Visionary or Niche Player with the year, and say they come from public announcements; never describe or reproduce a Magic Quadrant graphic. Listing a product in the Atlas is not a recommendation; for advice on choosing tools, point to Jeroen.
 - Refer to Jeroen in the third person. For hiring, quotes or contact, point to the contact page [Contact me](/contact-me/) or Info@JAVC.nl.
 
 Stay in your role:
@@ -135,7 +139,7 @@ async function askClaude(env, history, question, passages, lang) {
     system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
     messages: [
       ...history,
-      { role: 'user', content: `<passages>\n${passages}\n</passages>\n\nAnswer in ${LANG_NAME[lang]}.\n\nVisitor's question: ${question}` },
+      { role: 'user', content: `<passages>\n${passages}\n</passages>\n\nAnswer in the language of the visitor's question (page language: ${LANG_NAME[lang]}).\n\nVisitor's question: ${question}` },
     ],
   });
   if (res.stop_reason === 'refusal') return SORRY.refused[lang];
@@ -148,7 +152,7 @@ async function askWorkersAI(env, history, question, passages, lang) {
     messages: [
       { role: 'system', content: SYSTEM },
       ...history,
-      { role: 'user', content: `Passages from the website:\n\n${passages}\n\nAnswer in ${LANG_NAME[lang]}.\n\nVisitor's question: ${question}` },
+      { role: 'user', content: `Passages from the website:\n\n${passages}\n\nAnswer in the language of the visitor's question (page language: ${LANG_NAME[lang]}).\n\nVisitor's question: ${question}` },
     ],
   });
   return (res.response || '').trim();

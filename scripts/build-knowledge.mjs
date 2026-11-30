@@ -150,6 +150,26 @@ Gartner placements are shown as text only (Leader, Challenger, Visionary, Niche 
     ].filter(Boolean).join('\n'));
   }
 
+  // Every producer with all its products, so questions about (or comparing) vendors find them in one place.
+  const byVendor = new Map();
+  for (const t of tools) {
+    const v = (t.vendor || '').trim();
+    if (!v) continue;
+    if (!byVendor.has(v)) byVendor.set(v, []);
+    byVendor.get(v).push(t);
+  }
+  for (const [v, list] of byVendor) {
+    if (list.length < 2) continue; // a single product already has its own passage
+    const items = list.map((t) => {
+      const cats = [...new Set(t.subs.map((s) => SUB[s]?.name).filter(Boolean))].join(', ');
+      const mq = t.gartner.filter((g) => g.placement && g.placement !== 'unknown').map((g) => `${g.placement} in Gartner MQ ${g.market} ${g.year}`).join(', ');
+      return `${t.name} (${cats}${mq ? `; ${mq}` : ''})`;
+    });
+    const from = chunks.length;
+    listChunks(`${v}: products in the IT4ESM Atlas`, `${ATLAS}?q=${encodeURIComponent(v)}`, `Producer ${v} has ${list.length} products in the IT4ESM Atlas:`, items);
+    for (const c of chunks.slice(from)) c.vendor = v; // the chatbot puts these first when the question names the producer
+  }
+
   // The latest daily update.
   const run = activity[0];
   if (run) {
