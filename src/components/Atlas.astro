@@ -532,11 +532,19 @@ const config = {
 
   // On a phone the capability list starts folded, so the tools come first.
   if (matchMedia('(max-width: 900px)').matches) root.querySelectorAll('.atlas-side details').forEach((d) => d.removeAttribute('open'));
+  // ?tool=<id> opens that tool's profile (the chatbot links to tool profiles this way); closing it removes the parameter.
+  const openTool = new URLSearchParams(location.search).get('tool');
   readUrl();
   if (state.mqm) $('atlas-mqm-box').open = true;
   fetch('/atlas/tools.json')
     .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
-    .then((data: Tool[]) => { const gone = new Set(archived()); tools = data.filter((t) => !gone.has(t.id)); render(); })
+    .then((data: Tool[]) => {
+      const gone = new Set(archived());
+      tools = data.filter((t) => !gone.has(t.id));
+      render();
+      const t = openTool && tools.find((x) => x.id === openTool);
+      if (t) { dialog.innerHTML = profile(t); dialog.showModal(); }
+    })
     .catch(() => { $('atlas-list').innerHTML = `<p>${esc(T.error)}</p>`; });
 </script>
 

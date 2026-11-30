@@ -1,7 +1,7 @@
-// Builds worker/knowledge.json: the articles, pages and documents in knowledge/
+// Builds worker/knowledge.json: the articles, pages, documents in knowledge/ and the IT4ESM Atlas
 // cut into small chunks, so the chatbot can look up relevant passages.
 // Runs before every build (npm run build), so new articles are picked up automatically.
-import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { join, basename } from 'node:path';
 
 const MAX = 1400; // characters per chunk
@@ -73,6 +73,91 @@ for (const f of readdirSync('knowledge').filter((f) => f.endsWith('.txt') || f.e
     .replace(/^\s*Page \d+ of \d+\s*$/gm, '')
     .replace(/([^\n.:;!?])\n(?=[^\n])/g, '$1 '); // join lines inside paragraphs
   add(title, sources[f]?.url ?? null, 'document', undefined, text);
+}
+
+// --- IT4ESM Atlas: built from public/atlas/tools.json, which scripts/build-atlas.mjs writes just before this script
+// (npm run build), so the chatbot always knows the same tools as the Atlas page, also after the daily update.
+if (existsSync('public/atlas/tools.json')) {
+  const tools = JSON.parse(readFileSync('public/atlas/tools.json', 'utf8'));
+  const TAX = JSON.parse(readFileSync('src/data/atlas-taxonomy.json', 'utf8'));
+  const MARKETS = JSON.parse(readFileSync('atlas/mq-markets.json', 'utf8'));
+  const activity = existsSync('atlas/activity.json') ? JSON.parse(readFileSync('atlas/activity.json', 'utf8')) : [];
+  const SUB = {};
+  for (const sec of TAX.sections) for (const g of sec.groups) for (const x of g.subs) SUB[x.id] = { ...x, group: g.name, section: sec.name };
+  const DOMAIN = Object.fromEntries((TAX.csdmDomains ?? []).map((d) => [d.id, d.name]));
+  const ATLAS = '/it4esm-atlas/';
+  const atlas = (title, url, text) => chunks.push({ title, url, kind: 'atlas', text });
+  // Long lists are cut into chunks that each repeat the heading, so every chunk can be found on its own.
+  const listChunks = (title, url, head, items) => {
+    let cur = '';
+    for (const it of items) {
+      if (cur && (head + cur + it).length > MAX) { atlas(title, url, `${head}\n${cur.trim()}`); cur = ''; }
+      cur += `${it}; `;
+    }
+    if (cur || !items.length) atlas(title, url, `${head}\n${cur.trim()}`);
+  };
+  const PLURAL = { Leader: 'Leaders', Challenger: 'Challengers', Visionary: 'Visionaries', 'Niche Player': 'Niche Players' };
+  const mqSlug = (market, year) => `${market}-${year}`.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  // What the Atlas is.
+  const latest = activity[0]?.date;
+  atlas('IT4ESM Atlas', ATLAS, `IT4ESM Atlas: about the Atlas
+The IT4ESM Atlas (${ATLAS}) on javc.nl is Jeroen's directory of ${tools.length} IT and enterprise service management (ESM) products and tools, with their producer, a short description, categories (capabilities), IT4IT value streams, CSDM 5 domains and Gartner Magic Quadrant placements. It was formerly called the IT4IT Atlas.
+It has three sections: ${TAX.sections.map((x) => `${x.name} (${x.intro})`).join(' ')}
+The content is updated automatically every day: the entries checked longest ago are researched again and missing notable products are added${latest ? `; the last update was on ${latest}` : ''}. The changelog is at ${ATLAS}changes/, the category guide at ${ATLAS}categories/, and the products per Gartner Magic Quadrant at ${ATLAS}gartner/. Visitors can subscribe to a daily update e-mail on the Atlas page. Each product has a profile in the Atlas with its description, producer website and source.
+Gartner placements are shown as text only (Leader, Challenger, Visionary, Niche Player); the Magic Quadrant graphics are Gartner's copyright and are not shown. Gartner does not endorse any vendor, product or service.`);
+
+  // Categories: every subcategory with its description and its products.
+  for (const [id, x] of Object.entries(SUB)) {
+    const list = tools.filter((t) => t.subs.includes(id));
+    const head = `IT4ESM Atlas category "${x.name}" (group ${x.group}, section ${x.section}): ${x.desc}${x.streams ? ` IT4IT value streams: ${x.streams.replace(/\s*·\s*(.*)/, ' (activities: $1)')}.` : ''}${x.csdm?.length ? ` CSDM 5 domains: ${x.csdm.map((d) => DOMAIN[d] ?? d).join(', ')}.` : ''} ${list.length} products:`;
+    listChunks(`IT4ESM Atlas category: ${x.name}`, `${ATLAS}?sub=${id}`, head, list.map((t) => `${t.name} (${t.vendor})`));
+  }
+
+  // Gartner Magic Quadrants: placements per market, grouped by TBM tower.
+  const towerOf = new Map(MARKETS.towers.flatMap((t) => t.markets.map((m) => [m, t.name])));
+  const mqs = new Map();
+  for (const t of tools) for (const g of t.gartner) {
+    const key = `${g.market}|${g.year}`;
+    if (!mqs.has(key)) mqs.set(key, { market: g.market, year: g.year, by: {} });
+    const p = PLURAL[g.placement] ?? 'Placement not known';
+    (mqs.get(key).by[p] ??= []).push(`${t.name} (${g.vendor || t.vendor})`);
+  }
+  for (const m of towerOf.keys()) if (![...mqs.values()].some((q) => q.market === m)) mqs.set(`${m}|${MARKETS.year}`, { market: m, year: MARKETS.year, by: {} });
+  for (const q of mqs.values()) {
+    const order = [...Object.values(PLURAL), 'Placement not known'].filter((p) => q.by[p]);
+    const head = `Gartner Magic Quadrant for ${q.market} ${q.year} in the IT4ESM Atlas (TBM tower: ${towerOf.get(q.market) ?? 'Other'}). ${order.length ? 'Placements of the products in the Atlas:' : 'The vendors in this Magic Quadrant are still being added to the Atlas.'}`;
+    listChunks(`Gartner Magic Quadrant: ${q.market} ${q.year}`, `${ATLAS}gartner/#${mqSlug(q.market, q.year)}`, head,
+      order.map((p) => `${p}: ${q.by[p].join(', ')}`));
+  }
+  listChunks('IT4ESM Atlas: Gartner Magic Quadrants', `${ATLAS}gartner/`,
+    `The IT4ESM Atlas lists the products in ${mqs.size} Gartner Magic Quadrants, grouped by TBM technology tower:`,
+    MARKETS.towers.map((t) => `${t.name}: ${t.markets.join(', ')}`));
+
+  // Every product: its own profile. Kept free of words that every product would repeat ("IT4ESM Atlas", "IT4IT",
+  // "CSDM"): with 2,000+ products those words would count for almost nothing in the search, also for the articles.
+  for (const t of tools) {
+    const subs = t.subs.map((s) => SUB[s] && `${SUB[s].name} (${SUB[s].section})`).filter(Boolean);
+    const mq = t.gartner.map((g) => `${g.market} ${g.year}: ${g.placement && g.placement !== 'unknown' ? g.placement : 'placement not known'}`);
+    atlas(t.name, `${ATLAS}?tool=${t.id}`, [
+      `${t.name}, by ${t.vendor}.`,
+      t.description,
+      `Categories: ${subs.join('; ')}.`,
+      t.streams?.length ? `Value streams: ${t.streams.join(', ')}.` : '',
+      mq.length ? `Gartner Magic Quadrant: ${mq.join('; ')}.` : '',
+      t.url ? `Producer website: ${t.url}` : '',
+      t.checked ? `Last checked: ${t.checked}.` : '',
+    ].filter(Boolean).join('\n'));
+  }
+
+  // The latest daily update.
+  const run = activity[0];
+  if (run) {
+    const names = (k) => (run[k] ?? []).map((x) => x.name);
+    listChunks('IT4ESM Atlas: latest daily update', `${ATLAS}changes/`,
+      `Latest daily update of the IT4ESM Atlas, ${run.date}: ${run.checked ?? 0} products checked, ${names('updated').length} updated, ${names('added').length} added, ${names('discontinued').length} no longer offered.`,
+      [names('added').length ? `Added: ${names('added').join(', ')}` : '', names('updated').length ? `Updated: ${names('updated').join(', ')}` : '', names('discontinued').length ? `No longer offered: ${names('discontinued').join(', ')}` : ''].filter(Boolean));
+  }
 }
 
 mkdirSync('worker', { recursive: true });
