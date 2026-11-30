@@ -621,7 +621,7 @@ export async function statsData(request, env) {
       q('SELECT day, COUNT(*) questions FROM chats WHERE day >= ? GROUP BY day'),
       q('SELECT model, COUNT(*) n FROM chats WHERE day >= ? GROUP BY model ORDER BY n DESC'),
       q("SELECT sources FROM chats WHERE day >= ? AND sources != ''"),
-      q('SELECT ts, question, sources, ms, ok, country FROM chats WHERE day >= ? ORDER BY ts DESC LIMIT 100'),
+      q('SELECT ts, question, answer, sources, ms, ok, country FROM chats WHERE day >= ? ORDER BY ts DESC LIMIT 100'),
       q(`SELECT day, ${EXPORT_KINDS.map((k) => `SUM(kind = '${k}') ${k}`).join(', ')} FROM exports WHERE day >= ? GROUP BY day`),
       q('SELECT ts, kind, path, rows, country FROM exports WHERE day >= ? ORDER BY ts DESC LIMIT 50'),
     ])).map((r) => r.results);
@@ -682,7 +682,8 @@ export async function statsData(request, env) {
       ${days > 1 ? `<h3>${T.qPerDay}</h3>${bars(cdaily, days, ['questions'], [T.questions])}` : ''}
       <div class="grid"><div><h3>${T.latest}</h3>${table(recent, [
         { label: T.time, html: (r) => esc(when(r.ts, lang)) },
-        { label: T.question, html: (r) => `${esc(r.question)}${r.ok ? '' : ` <span class="err">${T.failed}</span>`}` },
+        { label: T.question, html: (r) => `${esc(r.question)}${r.ok ? '' : ` <span class="err">${T.failed}</span>`}${r.answer
+          ? `<details class="ans"><summary>${T.answer}</summary><p>${esc(r.answer).replace(/\n/g, '<br>')}</p></details>` : ''}` },
         { label: T.country, key: 'country' }], T)}</div>
       <div><h3>${T.sources}</h3>${table(top, [
         { label: T.source, html: (r) => `<a href="${esc(r.url)}">${esc(r.url)}</a>` }, { label: T.times, key: 'n', num: true }], T)}</div></div>`;
