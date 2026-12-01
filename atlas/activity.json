@@ -1,5 +1,138 @@
 [
   {
+    "date": "2026-12-01",
+    "checked": 40,
+    "confirmed": 25,
+    "unverified": 5,
+    "updated": [
+      {
+        "id": "f6fc5ffae3cb4f13",
+        "name": "CoCounsel Legal (formerly Casetext)",
+        "was": "Casetext (CoCounsel)",
+        "change": "Casetext was retired as a standalone product in April 2025; the product is now CoCounsel Legal from Thomson Reuters, so name, source and description were updated."
+      },
+      {
+        "id": "fbe90703c9745043",
+        "name": "Inopli",
+        "change": "Inopli is a SOC/security-event management and SOAR platform, so it was reclassified from risk/audit compliance to security detection and response."
+      },
+      {
+        "id": "fdb78626540b5af4",
+        "name": "Qube Global Software",
+        "change": "Qube Global Software is no longer a separate brand; it is now part of MRI Software, and the description was updated to say so."
+      },
+      {
+        "id": "f0dcec83dceb105e",
+        "name": "Mistral Vibe (formerly Le Chat Enterprise)",
+        "was": "Mistral AI Platform (Le Chat Enterprise)",
+        "change": "Mistral's help centre says Le Chat has become Vibe (a unified agent for work, code and chat), so the subcategories now cover generative and agentic AI instead of model platforms."
+      },
+      {
+        "id": "f48a050c02f516c0",
+        "name": "Perplexity Enterprise Pro",
+        "change": "Perplexity Enterprise Pro is an AI research and answer-search service, not an AI model-development platform, so I reclassified it as conversational and interpretive AI."
+      },
+      {
+        "id": "middleware-9df1f08558b741c5",
+        "name": "Microsoft Exchange Server",
+        "change": "Switched the source to Microsoft's Exchange Server product documentation; the current release is Exchange Server Subscription Edition (SE), with 2016 and 2019 upgrade paths."
+      },
+      {
+        "id": "middleware-fb06e9b0ef7d6385",
+        "name": "IBM MQ",
+        "change": "IBM MQ is still offered; I removed the tracking parameters from the URL and refreshed the source note."
+      },
+      {
+        "id": "middleware-c0cd2b72cdebe6b5",
+        "name": "IBM Db2",
+        "change": "The IBM docs page could not be opened, so the source is now IBM's Db2 Database product page, which shows an actively developed relational database (12.1.x)."
+      },
+      {
+        "id": "middleware-c88c08d4c58b004b",
+        "name": "Valkey",
+        "change": "The listed docs URL now only redirects to valkey.io/topics/data-types/, so the url and sourceUrl were changed to the current location."
+      },
+      {
+        "id": "1cdd6913bc6a657c",
+        "name": "Benchmark Gensuite",
+        "change": "Benchmark Gensuite's own site now also lists sustainability/ESG and quality; description broadened accordingly."
+      }
+    ],
+    "added": [
+      {
+        "id": "f760d9aaaf8e28ac",
+        "name": "DoiT Cloud Intelligence",
+        "vendor": "DoiT",
+        "sub": "IT Financial Management, TBM & FinOps",
+        "change": "Widely recognised FinOps platform and FinOps Foundation member that was missing from the catalogue."
+      },
+      {
+        "id": "494e93e1218fd9dd",
+        "name": "ProsperOps",
+        "vendor": "ProsperOps",
+        "sub": "IT Financial Management, TBM & FinOps",
+        "change": "Recognised autonomous cloud commitment and savings optimization product missing from the catalogue."
+      },
+      {
+        "id": "110137d71906943d",
+        "name": "IBM Kubecost",
+        "vendor": "IBM (Kubecost)",
+        "sub": "IT Financial Management, TBM & FinOps",
+        "change": "Widely used Kubernetes cost management product missing from the catalogue."
+      },
+      {
+        "id": "f45b071af3151cec",
+        "name": "Bubble",
+        "vendor": "Bubble Group",
+        "sub": "Low-code Application Development",
+        "change": "Widely used no-code/low-code application builder that was missing from the catalogue."
+      },
+      {
+        "id": "36ff547b7f200495",
+        "name": "Bizagi",
+        "vendor": "Bizagi",
+        "sub": "Low-code Application Development",
+        "change": "Recognised low-code process automation platform that was missing from the catalogue."
+      },
+      {
+        "id": "486aa30beb6668ec",
+        "name": "Appsmith",
+        "vendor": "Appsmith",
+        "sub": "Low-code Application Development",
+        "change": "Well-known open-source low-code internal-tool builder that was missing from the catalogue."
+      },
+      {
+        "id": "6ea4eafd8e2327e3",
+        "name": "Microsoft Purview Compliance Manager",
+        "vendor": "Microsoft",
+        "sub": "Technology Governance, Risk & Compliance",
+        "change": "Widely used Microsoft compliance assessment tool missing from the GRC subcategory."
+      },
+      {
+        "id": "4e5a970ea1c71247",
+        "name": "Thoropass",
+        "vendor": "Thoropass",
+        "sub": "Technology Governance, Risk & Compliance",
+        "change": "Recognised compliance automation and audit platform alongside Vanta, Drata and Sprinto, but not yet listed."
+      },
+      {
+        "id": "10a843198ad36e19",
+        "name": "Black Kite Third-Party Risk Intelligence Platform",
+        "vendor": "Black Kite",
+        "sub": "Technology Governance, Risk & Compliance",
+        "change": "Well-known third-party cyber risk platform not yet in the catalogue."
+      }
+    ],
+    "discontinued": [],
+    "errors": 0,
+    "searched": [
+      "Low-code Application Development",
+      "IT Financial Management, TBM & FinOps",
+      "Technology Governance, Risk & Compliance"
+    ],
+    "summary": "Checked 40 tools: 25 confirmed, 10 updated, 0 discontinued, 5 could not be verified. Searched Low-code Application Development, IT Financial Management, TBM & FinOps, Technology Governance, Risk & Compliance for missing products: 9 added."
+  },
+  {
     "date": "2026-11-30",
     "checked": 40,
     "confirmed": 15,
