@@ -9,7 +9,9 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/"]
+    // Pages go through the Worker first (to block visitors with a Chinese browser language, see worker/index.js);
+    // images, scripts and other files in these folders are served directly, so they don't use up Worker requests.
+    "run_worker_first": ["/*", "!/assets/*", "!/images/*", "!/atlas-logos/*", "!/og/*", "!/media/*", "!/files/*", "!/wp-content/*", "!/atlas/*", "!/admin/*", "!/favicon.svg"]
   },
   // javc.nl and www.javc.nl point to this Worker (www is redirected to javc.nl in worker/index.js)
   "routes": [
