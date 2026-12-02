@@ -7,4 +7,5 @@ worker/knowledge.json
 public/atlas/tools.json
 src/data/atlas-meta.json
 public/atlas/report.json
+public/atlas/mq-editions.json
 public/og/articles/

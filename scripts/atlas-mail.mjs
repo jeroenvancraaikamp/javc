@@ -151,3 +151,22 @@ export function contactMail({ name, email, phone, message, lang, country, city, 
   const text = [`Naam: ${name}`, `E-mail: ${email}`, `Telefoon: ${phone || '-'}`, `Taal: ${lang}`, `Land: ${country || '-'}`, `Plaats: ${city || '-'}`, '', message, '', `(Verstuurd via het contactformulier op ${host || 'javc.nl'})`].join('\n') + '\n';
   return { subject: `Contactformulier javc.nl: ${name.replace(/[\r\n]+/g, ' ')}`, text, html };
 }
+
+// A new edition of a Gartner Magic Quadrant on the Atlas (scripts/atlas-mq-editions.mjs), to Jeroen in Dutch (worker/mq-updates.js).
+export function mqUpdateMail(u) {
+  const day = (d) => (d ? new Date(d + 'T12:00:00Z').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : 'onbekend');
+  const title = `Gartner Magic Quadrant bijgewerkt: ${u.market} ${u.year}`;
+  const rows = [
+    ['Magic Quadrant', u.market], ['Nieuwe editie', String(u.year)], ['Gepubliceerd', day(u.publishedAt)],
+    ['Vorige editie', u.previous?.year ? `${u.previous.year}${u.previous.publishedAt ? ` (${day(u.previous.publishedAt)})` : ''}` : '—'],
+    ['Gevonden op', day(u.detectedAt)], ['Gartner-document', u.url || '—'], ['Bron', u.sourceUrl || '—'],
+  ];
+  const intro = `Gartner heeft een nieuwe editie gepubliceerd van de Magic Quadrant for ${u.market}.`;
+  const after = 'De plaatsingen in de Atlas zijn nog die van de vorige editie. Stuur de nieuwe MQ-afbeelding als je de tools en plaatsingen wilt laten bijwerken. Deze melding komt uit een automatische zoekactie: controleer de bron even.';
+  const html = layout({
+    lang: 'nl', title, label: 'IT4ESM Atlas · Gartner Magic Quadrants', tagline: T.nl.tagline, regards: T.nl.regards, footer: 'Automatisch bericht van de nachtelijke Atlas-update op javc.nl.',
+    rows: para(esc(intro), 28) + table('Gegevens', rows, '34%') + para(esc(after)) + para(link(`${SITE}/nl/it4esm-atlas/gartner/`, 'Magic Quadrants in de Atlas')),
+  });
+  const text = [intro, '', ...rows.map(([k, v]) => `${(k + ':').padEnd(18)}${v}`), '', after, '', `${SITE}/nl/it4esm-atlas/gartner/`].join('\n') + '\n';
+  return { subject: title, text, html };
+}

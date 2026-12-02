@@ -45,6 +45,10 @@ jobs:
         run: node scripts/atlas-mq-placement.mjs
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Look for new editions of the Gartner Magic Quadrants (the Worker e-mails Jeroen about them)
+        run: node scripts/atlas-mq-editions.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Check that the site still builds
         run: node scripts/build-atlas.mjs
       - name: Commit the update
@@ -53,7 +57,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Tools removed on the site while this ran (the bin on a card) stay removed; on a clash with such a
           # change the version of this run wins, which already contains it.
-          git add atlas/tools.json atlas/activity.json atlas/maintenance.json
+          git add atlas/tools.json atlas/activity.json atlas/maintenance.json atlas/mq-editions.json
           git diff --cached --quiet && echo "Nothing to commit" && exit 0
           git commit -m "Daily update of the IT4ESM Atlas"
           for i in 1 2 3; do

@@ -14,6 +14,7 @@ import { logHit, logExport, logChat, logContact, logProbe, cleanProbes, statsDat
 import { turnstileConfig, humanCheck, tooFast } from './turnstile.js';
 import { contactMail } from '../scripts/atlas-mail.mjs';
 import { subscribe, confirm, unsubscribe, sendUpdates } from './atlas-subscribers.js';
+import { notifyMqUpdates } from './mq-updates.js';
 import { asksForPrompt, makeLeakCheck } from './guardrails.js';
 
 const CLAUDE_MODEL = 'claude-opus-5-5';
@@ -386,9 +387,11 @@ export default {
     if (res.status === 404 || res.status === 405) ctx.waitUntil(logProbe(env, request, res.status).catch((err) => console.error('probe', err)));
     return res;
   },
-  // Cron trigger (wrangler.jsonc): e-mail the daily IT4ESM Atlas report to its subscribers.
+  // Cron trigger (wrangler.jsonc): e-mail the daily IT4ESM Atlas report to its subscribers, and new Gartner MQ editions to Jeroen.
   async scheduled(event, env, ctx) {
     ctx.waitUntil(sendUpdates(env).catch((err) => console.error('atlas updates', err)));
+    // A new edition of a Gartner Magic Quadrant found by the nightly Atlas run: e-mail Jeroen (worker/mq-updates.js).
+    ctx.waitUntil(notifyMqUpdates(env).catch((err) => console.error('mq updates', err)));
     // Once an hour: delete logged hack attempts older than 30 days.
     if (new Date(event.scheduledTime).getUTCMinutes() === 0) ctx.waitUntil(cleanProbes(env).catch((err) => console.error('clean probes', err)));
   },
