@@ -5,6 +5,7 @@ categories:
   - AI4IT
   - IT4ESM
 excerpt: Incumbent vendors have added AI to their products, but a new generation of AI-native service management platforms offers a completely different way of working. They are data-driven instead of process-driven, cover the whole enterprise instead of only IT, and can be implemented in a fraction of the time. The catch is that your culture has to change with them.
+image: /Converging incident paths in the service hub.png
 readingTime: 3
 popular: false
 draft: false
