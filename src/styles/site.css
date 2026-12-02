@@ -74,7 +74,7 @@ html:lang(zh) body, html:lang(zh) #nav a { font-family: var(--head-font); }
 /* cards */
 .cards { display: grid; gap: 34px; }
 .cards-3 { grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.card { display: grid; grid-template-columns: 300px 1fr; gap: 28px; border-bottom: 1px solid var(--line); padding-bottom: 34px; }
+.card { display: grid; grid-template-columns: 360px 1fr; align-items: center; gap: 32px; border-bottom: 1px solid var(--line); padding-bottom: 34px; }
 .cards-3 .card { grid-template-columns: 1fr; border: 1px solid var(--line); padding: 0 0 20px; gap: 14px; }
 .cards-3 .card-body { padding: 0 20px; }
 .card-img img { border-radius: var(--radius); aspect-ratio: 16/9; object-fit: cover; width: 100%; transition: opacity .2s; }
@@ -229,7 +229,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--heading); }
   .blocks, .cards-3 { grid-template-columns: 1fr; }
   .block + .block { border-left: 0; border-top: 1px solid #e3e3e3; }
   .block { padding: 36px 24px; }
-  .card { grid-template-columns: 1fr; gap: 14px; }
+  .card { grid-template-columns: 1fr; gap: 14px; align-items: start; }
 }
 @media (max-width: 600px) {
   .wrap { padding-left: 16px; padding-right: 16px; }
