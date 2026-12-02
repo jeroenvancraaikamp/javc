@@ -4,8 +4,9 @@ date: 2026-12-02
 categories:
   - AI4IT
   - IT4ESM
+  - ITIL
 excerpt: ServiceNow, Serval and Xurrent all promise an AI-powered service desk, but they start from different places and put the AI in different spots. A neutral comparison of features, architecture and technology, based only on public vendor information and analyst publications.
-image: /images/three-ways-ai-service-desk.svg
+image: /Three AI approaches for service desks.png
 readingTime: 6
 popular: false
 draft: false
