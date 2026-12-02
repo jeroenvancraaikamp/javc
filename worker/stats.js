@@ -6,6 +6,7 @@
 // so the same person is counted once per day and no IP address is stored.
 
 import { subscriberList, removeSubscriber } from './atlas-subscribers.js';
+import { mqSection } from './mq-updates.js';
 
 const REPO = 'jeroenvancraaikamp/javc';
 const KEEP_DAYS = 400;
@@ -704,11 +705,14 @@ export async function statsData(request, env) {
         { label: T.country, key: 'country' }], T)}` : `<p class="muted">${T.noExports}</p>`}`;
   }
 
+  // New editions of the Gartner Magic Quadrants found by the nightly Atlas run (worker/mq-updates.js).
+  const mq = await mqSection(env, request, lang, esc).catch(() => ({ title: 'Gartner Magic Quadrant updates', html: `<p class="muted">${T.noData}</p>` }));
   const tabs = [1, 7, 30, 90, 365].map((n) => `<a href="?days=${n}"${n === days ? ' class="on"' : ''}>${n === 1 ? T.today : T.days(n)}</a>`).join('');
   const html = `<div class="ranges">${tabs}</div>
 <section><h2>1. ${T.site}</h2>${site}</section>
 <section><h2>2. ${T.bot}</h2>${bot}</section>
 <section><h2>3. ${T.exportsT}</h2>${exp}</section>
+<section><h2>4. ${mq.title}</h2>${mq.html}</section>
 <p class="muted">${T.note}</p>`;
   return done(html);
 }

@@ -128,6 +128,9 @@ mkdirSync('public/atlas', { recursive: true });
 writeFileSync('public/atlas/tools.json', JSON.stringify(tools));
 // The latest report, which the Worker e-mails to the subscribers (worker/atlas-subscribers.js).
 writeFileSync('public/atlas/report.json', JSON.stringify(activity[0] ?? null));
+// The latest edition per Gartner Magic Quadrant and the new editions found (scripts/atlas-mq-editions.mjs), for the
+// notification mail to Jeroen (worker/mq-updates.js) and /stats.
+writeFileSync('public/atlas/mq-editions.json', existsSync('atlas/mq-editions.json') ? readFileSync('atlas/mq-editions.json', 'utf8') : '{"markets":{},"updates":[]}');
 // Per Gartner Magic Quadrant (market + year) the Atlas tools in it, for /it4esm-atlas/gartner/.
 const mqs = new Map();
 for (const t of tools) for (const g of t.gartner) {
