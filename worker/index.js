@@ -353,8 +353,20 @@ function redirectFor(url) {
   return null;
 }
 
+// Block visitors whose browser's first language is Chinese (zh, zh-CN, zh-TW, ...). The site has no Chinese version
+// (/cn/ was removed on 2026-11-28) and almost all such traffic was scraper bots on US/EU addresses (Jeroen, 2026-12-02).
+// Jeroen himself (javc_me cookie, set when /stats is opened) is never blocked; crawlers without Accept-Language pass.
+// Blocked requests stop here, so they are not counted in the statistics.
+function blockedLanguage(request) {
+  if (/(^|;\s*)javc_me=1/.test(request.headers.get('cookie') || '')) return false;
+  return /^zh\b/i.test((request.headers.get('accept-language') || '').trim());
+}
+
 export default {
   async fetch(request, env, ctx) {
+    if (blockedLanguage(request)) {
+      return new Response('Access denied.', { status: 403, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', vary: 'Accept-Language' } });
+    }
     const url = new URL(request.url);
     const to = redirectFor(url);
     // Visits to the old WordPress login are almost always bots trying passwords: log them for the "Hack attempts" page.
@@ -369,7 +381,7 @@ export default {
     if (url.pathname === '/api/atlas/subscribe') return (await guard(request, env, env.CONTACT_LIMITER)) ?? subscribe(request, env, ctx);
     if (url.pathname === '/api/atlas/confirm') return confirm(request, env, ctx);
     if (url.pathname === '/api/atlas/unsubscribe') return unsubscribe(request, env, ctx);
-    // The Worker only runs for files that are not on the site, so this is a missing page (or a hack attempt).
+    // Serve the page or file; a 404/405 is a missing page (or a hack attempt).
     const res = await env.ASSETS.fetch(request);
     if (res.status === 404 || res.status === 405) ctx.waitUntil(logProbe(env, request, res.status).catch((err) => console.error('probe', err)));
     return res;
