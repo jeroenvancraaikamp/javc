@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 616" role="img" aria-label="Three ways of placing AI in a service management platform" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b95a1"/></marker></defs>
+<rect width="760" height="616" fill="#ffffff"/>
+<text x="24" y="28" font-size="15" font-weight="700" fill="#1f2a37">Three ways of placing AI in a service management platform</text>
+<text x="24" y="62" font-size="14" font-weight="700" fill="#1f2a37">Serval</text>
+<rect x="24" y="80" width="224" height="72" rx="8" fill="none" stroke="#8b95a1" stroke-width="1.25"/>
+<text x="40" y="104" font-weight="700" fill="#1f2a37">Channels</text>
+<text x="40" y="120" font-size="11.5" fill="#5b6675">Slack, Teams, email,</text>
+<text x="40" y="136" font-size="11.5" fill="#5b6675">voice, web portal</text>
+<path d="M136 152V172" fill="none" stroke="#8b95a1" stroke-width="1.25" marker-end="url(#a)"/>
+<rect x="24" y="172" width="224" height="88" rx="8" fill="#1f6feb" fill-opacity="0.12" stroke="#1f6feb" stroke-width="2"/>
+<text x="40" y="196" font-weight="700" fill="#1f2a37">Help Desk Agent</text>
+<text x="40" y="212" font-size="11.5" fill="#5b6675">Answers from knowledge,</text>
+<text x="40" y="228" font-size="11.5" fill="#5b6675">routes and escalates; can call</text>
+<text x="40" y="244" font-size="11.5" fill="#5b6675">only published workflows</text>
+<path d="M136 260V280" fill="none" stroke="#8b95a1" stroke-width="1.25" marker-end="url(#a)"/>
+<rect x="24" y="280" width="224" height="88" rx="8" fill="none" stroke="#8b95a1" stroke-width="1.25"/>
+<text x="40" y="304" font-weight="700" fill="#1f2a37">Published workflows</text>
+<text x="40" y="320" font-size="11.5" fill="#5b6675">Deterministic TypeScript</text>
+<text x="40" y="336" font-size="11.5" fill="#5b6675">with approvals; versioned,</text>
+<text x="40" y="352" font-size="11.5" fill="#5b6675">testable and fully logged</text>
+<path d="M136 368V388" fill="none" stroke="#8b95a1" stroke-width="1.25" marker-end="url(#a)"/>
+<rect x="24" y="388" width="224" height="88" rx="8" fill="none" stroke="#8b95a1" stroke-width="1.25"/>
+<text x="40" y="412" font-weight="700" fill="#1f2a37">Connected systems</text>
+<text x="40" y="428" font-size="11.5" fill="#5b6675">Okta, Google Workspace,</text>
+<text x="40" y="444" font-size="11.5" fill="#5b6675">Jamf, any API; asset DB</text>
+<text x="40" y="460" font-size="11.5" fill="#5b6675">and CMDB reconcile sources</text>
+<rect x="24" y="496" width="224" height="72" rx="8" fill="none" stroke="#8b95a1" stroke-width="1.25"/>
+<text x="40" y="520" font-weight="700" fill="#1f2a37">Catalyst agents</text>
+<text x="40" y="536" font-size="11.5" fill="#5b6675">Draft workflows from text</text>
+<text x="40" y="552" font-size="11.5" fill="#5b6675">or tickets; a person publishes</text>
+<text x="268" y="62" font-size="14" font-weight="700" fill="#1f2a37">ServiceNow</text>
+<rect x="268" y="80" width="224" height="72" rx="8" fill="none" stroke="#8b95a1" stroke-width="1.25"/>
+<text x="284" y="104" font-weight="700" fill="#1f2a37">Channels</text>
+<text x="284" y="120" font-size="11.5" fill="#5b6675">Employee Center, Virtual Agent,</text>
+<text x="284" y="136" font-size="11.5" fill="#5b6675">Teams, Copilot, voice agents</text>
+<path d="M380 152V172" fill="none" stroke="#8b95a1" stroke-width="1.25" marker-end="url(#a)"/>
+<rect x="268" y="172" width="224" height="88" rx="8" fill="#1f6feb" fill-opacity="0.12" stroke="#1f6feb" stroke-width="2"/>
+<text x="284" y="196" font-weight="700" fill="#1f2a37">ServiceNow Otto</text>
+<text x="284" y="212" font-size="11.5" fill="#5b6675">Unifies Now Assist, Moveworks</text>
+<text x="284" y="228" font-size="11.5" fill="#5b6675">and AI Experience; models from</text>
+<text x="284" y="244" font-size="11.5" fill="#5b6675">Now LLM, Azure OpenAI, others</text>
+<path d="M380 260V280" fill="none" stroke="#8b95a1" stroke-width="1.25" marker-end="url(#a)"/>
+<rect x="268" y="280" width="224" height="88" rx="8" fill="none" stroke="#8b95a1" stroke-width="1.25"/>
+<text x="284" y="304" font-weight="700" fill="#1f2a37">ITSM and ESM by tier</text>
+<text x="284" y="320" font-size="11.5" fill="#5b6675">Foundation: incident, request,</text>
+<text x="284" y="336" font-size="11.5" fill="#5b6675">asset and CMDB. Advanced adds</text>
+<text x="284" y="352" font-size="11.5" fill="#5b6675">change, problem and on-call</text>
+<path d="M380 368V388" fill="none" stroke="#8b95a1" stroke-width="1.25" marker-end="url(#a)"/>
+<rect x="268" y="388" width="224" height="88" rx="8" fill="none" stroke="#8b95a1" stroke-width="1.25"/>
+<text x="284" y="412" font-weight="700" fill="#1f2a37">Single data model</text>
+<text x="284" y="428" font-size="11.5" fill="#5b6675">Configuration items and tasks</text>
+<text x="284" y="444" font-size="11.5" fill="#5b6675">on RaptorDB; Workflow Data</text>
+<text x="284" y="460" font-size="11.5" fill="#5b6675">Fabric reaches external data</text>
+<path d="M380 476V496" fill="none" stroke="#8b95a1" stroke-width="1.25"/>
+<rect x="268" y="496" width="224" height="72" rx="8" fill="none" stroke="#8b95a1" stroke-width="1.25"/>
+<text x="284" y="520" font-weight="700" fill="#1f2a37">Governance, integration</text>
+<text x="284" y="536" font-size="11.5" fill="#5b6675">AI Control Tower, Integration</text>
+<text x="284" y="552" font-size="11.5" fill="#5b6675">Hub, MID Server, MCP server</text>
+<text x="512" y="62" font-size="14" font-weight="700" fill="#1f2a37">Xurrent</text>
+<rect x="512" y="80" width="224" height="72" rx="8" fill="none" stroke="#8b95a1" stroke-width="1.25"/>
+<text x="528" y="104" font-weight="700" fill="#1f2a37">Channels</text>
+<text x="528" y="120" font-size="11.5" fill="#5b6675">Self Service portal,</text>
+<text x="528" y="136" font-size="11.5" fill="#5b6675">Slack, Teams, email</text>
+<path d="M624 152V172" fill="none" stroke="#8b95a1" stroke-width="1.25" marker-end="url(#a)"/>
+<rect x="512" y="172" width="224" height="88" rx="8" fill="#1f6feb" fill-opacity="0.12" stroke="#1f6feb" stroke-width="2"/>
+<text x="528" y="196" font-weight="700" fill="#1f2a37">Sera AI, in every tier</text>
+<text x="528" y="212" font-size="11.5" fill="#5b6675">Virtual agent, classification,</text>
+<text x="528" y="228" font-size="11.5" fill="#5b6675">summaries, Automation Builder;</text>
+<text x="528" y="244" font-size="11.5" fill="#5b6675">models on AWS Bedrock</text>
+<path d="M624 260V280" fill="none" stroke="#8b95a1" stroke-width="1.25" marker-end="url(#a)"/>
+<rect x="512" y="280" width="224" height="88" rx="8" fill="none" stroke="#8b95a1" stroke-width="1.25"/>
+<text x="528" y="304" font-weight="700" fill="#1f2a37">ITIL 4 process platform</text>
+<text x="528" y="320" font-size="11.5" fill="#5b6675">19 practices incl. incident,</text>
+<text x="528" y="336" font-size="11.5" fill="#5b6675">problem and change; ESM with</text>
+<text x="528" y="352" font-size="11.5" fill="#5b6675">a portal and SLAs per team</text>
+<path d="M624 368V388" fill="none" stroke="#8b95a1" stroke-width="1.25" marker-end="url(#a)"/>
+<rect x="512" y="388" width="224" height="88" rx="8" fill="none" stroke="#8b95a1" stroke-width="1.25"/>
+<text x="528" y="412" font-weight="700" fill="#1f2a37">Data and operations</text>
+<text x="528" y="428" font-size="11.5" fill="#5b6675">CMDB and ITAM; incident</text>
+<text x="528" y="444" font-size="11.5" fill="#5b6675">response (IMR); status pages;</text>
+<text x="528" y="460" font-size="11.5" fill="#5b6675">ITOM alerts feed workflows</text>
+<path d="M624 476V496" fill="none" stroke="#8b95a1" stroke-width="1.25"/>
+<rect x="512" y="496" width="224" height="72" rx="8" fill="none" stroke="#8b95a1" stroke-width="1.25"/>
+<text x="528" y="520" font-weight="700" fill="#1f2a37">Integrations</text>
+<text x="528" y="536" font-size="11.5" fill="#5b6675">API-first connectors for</text>
+<text x="528" y="552" font-size="11.5" fill="#5b6675">identity, HRIS and chat</text>
+<path d="M248 532H258V324H248" fill="none" stroke="#8b95a1" stroke-width="1.25" marker-end="url(#a)"/>
+<text x="24" y="596" font-size="11.5" fill="#5b6675">Highlighted: the AI that talks to employees</text></svg>
