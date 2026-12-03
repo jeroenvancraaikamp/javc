@@ -5,73 +5,73 @@
       "year": 2026,
       "publishedAt": "2026-07-27",
       "url": "https://www.gartner.com/en/documents/8168829",
-      "checkedAt": null
+      "checkedAt": "2026-12-03"
     },
     "AI Applications in IT Service Management": {
       "year": 2026,
       "publishedAt": "2026-08-17",
       "url": "https://www.gartner.com/en/documents/8270821",
-      "checkedAt": null
+      "checkedAt": "2026-12-03"
     },
     "AI Agent Management Platforms": {
       "year": 2026,
       "publishedAt": null,
       "url": "https://www.microsoft.com/en-us/security/blog/2026/11/03/microsoft-named-a-leader-in-the-2026-gartner-magic-quadrant-for-ai-agent-management-platforms/",
-      "checkedAt": null
+      "checkedAt": "2026-12-03"
     },
     "Observability Platforms": {
       "year": 2026,
       "publishedAt": "2026-07-13",
       "url": "https://www.gartner.com/en/documents/8114397",
-      "checkedAt": null
+      "checkedAt": "2026-12-03"
     },
     "Service Orchestration and Automation Platforms": {
       "year": 2026,
       "publishedAt": "2026-08-05",
       "url": "https://www.gartner.com/en/documents/8229761",
-      "checkedAt": null
+      "checkedAt": "2026-12-03"
     },
     "Enterprise Architecture Tools": {
       "year": 2026,
       "publishedAt": "2026-10-13",
       "url": "https://www.gartner.com/en/documents/8502677",
-      "checkedAt": null
+      "checkedAt": "2026-12-03"
     },
     "SaaS Management Platforms": {
       "year": 2026,
       "publishedAt": "2026-06-18",
       "url": "https://www.gartner.com/en/documents/8014669",
-      "checkedAt": null
+      "checkedAt": "2026-12-03"
     },
     "AI-Augmented Low-Code Application Platforms": {
       "year": 2026,
       "publishedAt": "2026-09-28",
       "url": "https://www.gartner.com/en/documents/8421913",
-      "checkedAt": null
+      "checkedAt": "2026-12-03"
     },
     "API Management": {
       "year": 2026,
       "publishedAt": "2026-09-28",
       "url": "https://www.gartner.com/en/documents/8428713",
-      "checkedAt": null
+      "checkedAt": "2026-12-03"
     },
     "Integration Platform as a Service": {
       "year": 2026,
       "publishedAt": "2026-03-16",
       "url": "https://www.gartner.com/en/documents/7591233",
-      "checkedAt": null
+      "checkedAt": "2026-12-03"
     },
     "DevSecOps Platforms": {
       "year": 2026,
       "publishedAt": "2026-06-15",
       "url": "https://www.gartner.com/en/documents/7995637",
-      "checkedAt": null
+      "checkedAt": "2026-12-03"
     },
     "Developer Productivity Insight Platforms": {
       "year": 2026,
       "publishedAt": "2026-05-05",
       "url": "https://www.gartner.com/en/documents/7804517",
-      "checkedAt": null
+      "checkedAt": "2026-12-03"
     },
     "AI Application Development Platforms": {
       "year": 2026,
@@ -209,6 +209,12 @@
       "year": 2026,
       "publishedAt": null,
       "url": "https://cloud.google.com/blog/products/identity-security/google-is-named-a-leader-in-the-2026-gartner-magic-quadrant-for-siem",
+      "checkedAt": null
+    },
+    "Integrated Security Operations Center Systems": {
+      "year": 2026,
+      "publishedAt": "2026-11-24",
+      "url": "https://www.gartner.com/en/documents/8663461",
       "checkedAt": null
     },
     "Privileged Access Management": {

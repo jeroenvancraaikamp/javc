@@ -1,5 +1,101 @@
 [
   {
+    "date": "2026-12-03",
+    "checked": 40,
+    "confirmed": 26,
+    "unverified": 7,
+    "updated": [
+      {
+        "id": "4b55e2bdfc902bd2",
+        "name": "Sekoia Defend",
+        "change": "The producer's site is now sekoia.com and Sekoia Defend is described as its agentic next-gen SIEM, so the URL, source and description were corrected."
+      },
+      {
+        "id": "851e228f03e1acda",
+        "name": "Odyssey ClearSkies",
+        "change": "ClearSkies now has its own product site (clearskies.io) and is described as an iISOC platform, so the URL, source and description were updated."
+      },
+      {
+        "id": "1f1d9bd120f49c38",
+        "name": "ACTICO Decision Management Platform",
+        "change": "The product page now stresses AI-agent-assisted modeling of rules and ML-based decisions, so the description is refreshed and a decision-automation category is added."
+      },
+      {
+        "id": "3799944ca8e2a3d4",
+        "name": "Salesforce Revenue Cloud",
+        "was": "Salesforce Revenue Management",
+        "change": "Salesforce now markets this product as Revenue Cloud (agentic, with a single data model for pricing, quoting, contracting, billing), so name, description and source are updated."
+      },
+      {
+        "id": "43252d2546bdfb77",
+        "name": "BillingPlatform",
+        "change": "The producer's site now positions BillingPlatform as a metering, billing and revenue recognition platform; the description is adjusted (no quoting is claimed on the homepage)."
+      },
+      {
+        "id": "product-fe9e1742e08f1560",
+        "name": "Productboard",
+        "change": "The Productboard homepage now presents it as an agentic product management system that connects feedback, usage and revenue, so I refreshed the description."
+      },
+      {
+        "id": "0a2878e777b61e34",
+        "name": "Altair AI Studio (formerly RapidMiner Studio)",
+        "change": "The old sourceUrl now redirects to a Siemens academic page, so I switched to the product documentation page. That page confirms the product is now called Altair AI Studio."
+      }
+    ],
+    "added": [
+      {
+        "id": "d809a5d240d81cd9",
+        "name": "Cledara",
+        "vendor": "Cledara",
+        "sub": "Technology Vendor & Contract Management",
+        "change": "Recognised SaaS subscription and renewal management product that was missing from the vendor and contract management subcategory."
+      },
+      {
+        "id": "55db0461c4356f32",
+        "name": "Binadox",
+        "vendor": "Binadox",
+        "sub": "Technology Vendor & Contract Management",
+        "change": "SaaS spend, renewal and vendor management product that was missing from the catalogue."
+      },
+      {
+        "id": "ef3090d2a03bda16",
+        "name": "MinIO AIStor",
+        "vendor": "MinIO",
+        "sub": "Network & Storage Management",
+        "change": "Widely used object storage platform that is missing from the storage management subcategory."
+      },
+      {
+        "id": "97905fa803a0f5e6",
+        "name": "Apstra Data Center Director (HPE Networking, formerly Juniper Apstra)",
+        "vendor": "Hewlett Packard Enterprise (Juniper Networks)",
+        "sub": "Network & Storage Management",
+        "change": "Well-known data center network automation product that is not yet in the catalogue."
+      },
+      {
+        "id": "d9a7a0734e9e747b",
+        "name": "Nokia Network Services Platform (NSP)",
+        "vendor": "Nokia",
+        "sub": "Network & Storage Management",
+        "change": "Recognised network management and automation platform that is missing from the catalogue."
+      },
+      {
+        "id": "4fadec7ecd00f216",
+        "name": "DCImanager",
+        "vendor": "ISPsystem",
+        "sub": "Data Center Infrastructure Management",
+        "change": "Added as a currently offered DCIM platform from ISPsystem that is missing from the catalogue."
+      }
+    ],
+    "discontinued": [],
+    "errors": 0,
+    "searched": [
+      "Technology Vendor & Contract Management",
+      "Data Center Infrastructure Management",
+      "Network & Storage Management"
+    ],
+    "summary": "Checked 40 tools: 26 confirmed, 7 updated, 0 discontinued, 7 could not be verified. Searched Technology Vendor & Contract Management, Data Center Infrastructure Management, Network & Storage Management for missing products: 6 added."
+  },
+  {
     "date": "2026-12-01",
     "checked": 40,
     "confirmed": 25,
