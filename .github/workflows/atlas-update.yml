@@ -16,6 +16,9 @@ on:
       new_subs:
         description: 'Number of subcategories to search for missing products'
         default: '3'
+      mq_editions:
+        description: 'Number of Gartner Magic Quadrants to check for a new edition (all: 100)'
+        default: '12'
 
 permissions:
   contents: write
@@ -49,6 +52,7 @@ jobs:
         run: node scripts/atlas-mq-editions.mjs
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ATLAS_MQ_EDITIONS: ${{ inputs.mq_editions || '12' }}
       - name: Check that the site still builds
         run: node scripts/build-atlas.mjs
       - name: Commit the update
