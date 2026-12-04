@@ -33,13 +33,13 @@ legal: false
 
 **2019-2021, Digital Realty / Interxion (Global Data Center Provider)**
 
--   Product Owner ServiceNow
+-   Product Owner ServiceNow (ITSM, CSM, FSM)
 -   Information Manager ICT & OPS Service Management
 -   Enterprise Architect for Service Management
 
 **2017-2019, CRH Europe (Construction products Company, Holding)**
 
--   IT-Service Manager and Product Owner ServiceNow
+-   IT-Service Manager and Product Owner ServiceNow (ITSM)
 
 **2008-2017, ING Bank**
 
