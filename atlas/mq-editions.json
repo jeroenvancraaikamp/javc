@@ -75,75 +75,75 @@
     },
     "AI Application Development Platforms": {
       "year": 2026,
-      "publishedAt": null,
+      "publishedAt": "2026-11-03",
       "url": "https://www.ibm.com/new/announcements/ibm-named-a-leader-in-the-2026-gartner-magic-quadrant-for-ai-application-development-platforms",
-      "checkedAt": null
+      "checkedAt": "2026-12-04"
     },
     "Cloud-Native Application Platforms": {
       "year": 2026,
-      "publishedAt": null,
+      "publishedAt": "2026-08-03",
       "url": "https://azure.microsoft.com/en-us/blog/microsoft-named-a-leader-in-the-2026-gartner-magic-quadrant-for-cloud-native-application-platforms/",
-      "checkedAt": null
+      "checkedAt": "2026-12-04"
     },
     "AI Platforms for Data Science and Machine Learning": {
       "year": 2026,
       "publishedAt": "2026-06-22",
       "url": "https://www.gartner.com/en/documents/8001969",
-      "checkedAt": null
+      "checkedAt": "2026-12-04"
     },
     "Conversational AI Platforms": {
       "year": 2026,
       "publishedAt": "2026-07-07",
       "url": "https://www.gartner.com/en/documents/8098097",
-      "checkedAt": null
+      "checkedAt": "2026-12-04"
     },
     "Robotic Process Automation": {
       "year": 2026,
       "publishedAt": "2026-06-24",
       "url": "https://www.gartner.com/en/documents/8049333",
-      "checkedAt": null
+      "checkedAt": "2026-12-04"
     },
     "Analytics and Business Intelligence Platforms": {
       "year": 2026,
       "publishedAt": "2026-06-29",
       "url": "https://www.gartner.com/en/documents/8062933",
-      "checkedAt": null
+      "checkedAt": "2026-12-04"
     },
     "Augmented Data Quality Solutions": {
       "year": 2026,
       "publishedAt": "2026-02-11",
       "url": "https://www.gartner.com/en/documents/7429962",
-      "checkedAt": null
+      "checkedAt": "2026-12-04"
     },
     "Data and Analytics Governance Platforms": {
       "year": 2026,
       "publishedAt": "2026-01-06",
       "url": "https://www.gartner.com/en/documents/7315430",
-      "checkedAt": null
+      "checkedAt": "2026-12-04"
     },
     "Data Integration Tools": {
       "year": 2026,
-      "publishedAt": null,
+      "publishedAt": "2026-11-02",
       "url": "https://www.informatica.com/blogs/2026-gartner-magic-quadrant-for-data-integration-tools-salesforce-informatica-is-recognized-as-a-leader-for-the-21st-consecutive-time.html",
-      "checkedAt": null
+      "checkedAt": "2026-12-04"
     },
     "Master Data Management Solutions": {
       "year": 2026,
-      "publishedAt": null,
+      "publishedAt": "2026-04-06",
       "url": "https://www.reltio.com/resources/blog/2026-gartner-magic-quadrant-mdm/",
-      "checkedAt": null
+      "checkedAt": "2026-12-04"
     },
     "Cloud Operational Database Management Systems": {
       "year": 2026,
-      "publishedAt": null,
+      "publishedAt": "2026-11-12",
       "url": "https://cloud.google.com/blog/products/databases/2026-gartner-mq-cloud-operational-databases-management-systems",
-      "checkedAt": null
+      "checkedAt": "2026-12-04"
     },
     "Strategic Cloud Platform Services": {
       "year": 2026,
-      "publishedAt": null,
+      "publishedAt": "2026-09-01",
       "url": "https://www.oracle.com/cloud/gartner-mq-strategic-cloud-platform-services-leader/",
-      "checkedAt": null
+      "checkedAt": "2026-12-04"
     },
     "Container Management": {
       "year": 2026,

@@ -1,5 +1,111 @@
 [
   {
+    "date": "2026-12-04",
+    "checked": 39,
+    "confirmed": 24,
+    "unverified": 10,
+    "updated": [
+      {
+        "id": "ca96b5cbe910d36b",
+        "name": "6clicks GRC Platform",
+        "change": "The 6clicks documentation still shows a GRC platform. It also has cyber-risk features (vulnerabilities, control monitoring, integrations), so I added the technology GRC subcategory."
+      },
+      {
+        "id": "da132f19af8862e4",
+        "name": "Acronis Cyber Protect Cloud",
+        "change": "Acronis Cyber Protect Cloud is still offered, and the URL now redirects to the platform page. The description covers security and endpoint management too, so I added those subcategories."
+      },
+      {
+        "id": "d86041937454a59d",
+        "name": "Akrivia HCM",
+        "change": "Product is current; vendor corrected to the legal entity, Akrivia Automations Pvt. Ltd., and the source note was added."
+      },
+      {
+        "id": "9811864866959176",
+        "name": "Quentic Sustainability (FigBytes)",
+        "change": "Page confirms FigBytes was acquired by AMCS in 2023 and is now the Quentic Sustainability module (ESG/climate reporting); category widened to include risk/compliance reporting."
+      },
+      {
+        "id": "9ab6a93ad7ba88e5",
+        "name": "Amazon Bedrock",
+        "change": "AWS's product page now positions Bedrock as a platform for running inference and building agents (AgentCore); description and source page refreshed."
+      }
+    ],
+    "added": [
+      {
+        "id": "4ea70a88d0456be5",
+        "name": "Fluentd",
+        "vendor": "Cloud Native Computing Foundation (CNCF) – Fluentd project",
+        "sub": "Observability, Events & AIOps",
+        "change": "Widely used CNCF log collection project that is missing, while its sibling Fluent Bit is listed."
+      },
+      {
+        "id": "1bce7968c8f18368",
+        "name": "UptimeRobot",
+        "vendor": "UptimeRobot",
+        "sub": "Observability, Events & AIOps",
+        "change": "Widely recognised uptime and availability monitoring service that is not yet in the catalogue."
+      },
+      {
+        "id": "7b19e0fd63d2bc90",
+        "name": "Dash0",
+        "vendor": "Dash0",
+        "sub": "Observability, Events & AIOps",
+        "change": "Current OpenTelemetry-native observability platform that is missing from the catalogue."
+      },
+      {
+        "id": "63cdad737d837c05",
+        "name": "Crossplane",
+        "vendor": "Crossplane project (CNCF; created by Upbound)",
+        "sub": "Deployment, Configuration & Workload Automation",
+        "change": "Widely used CNCF project for declarative infrastructure provisioning that is missing from the catalogue."
+      },
+      {
+        "id": "0794af63248232ed",
+        "name": "HPE Morpheus Enterprise",
+        "vendor": "Hewlett Packard Enterprise (HPE)",
+        "sub": "Deployment, Configuration & Workload Automation",
+        "change": "Recognised hybrid cloud provisioning and automation platform not yet listed."
+      },
+      {
+        "id": "cfc16e19ea513ad3",
+        "name": "AWS Systems Manager",
+        "vendor": "Amazon Web Services (AWS)",
+        "sub": "Deployment, Configuration & Workload Automation",
+        "change": "Widely used AWS operations automation service missing from the catalogue."
+      },
+      {
+        "id": "92c94f1b0cb5eeca",
+        "name": "WebCTRL Building Automation System",
+        "vendor": "Automated Logic (Carrier)",
+        "sub": "Power & Cooling Management",
+        "change": "Widely used building automation platform for HVAC and cooling control that was missing from the subcategory."
+      },
+      {
+        "id": "32a12bc73de68e62",
+        "name": "EcoStruxure Power Operation",
+        "vendor": "Schneider Electric",
+        "sub": "Power & Cooling Management",
+        "change": "Schneider's electrical distribution SCADA and power management product was not yet catalogued; only Power Monitoring Expert was."
+      },
+      {
+        "id": "4653288de24dffe2",
+        "name": "Vertiv Power Insight",
+        "vendor": "Vertiv",
+        "sub": "Power & Cooling Management",
+        "change": "Vertiv's UPS power monitoring application was missing from the catalogue."
+      }
+    ],
+    "discontinued": [],
+    "errors": 0,
+    "searched": [
+      "Power & Cooling Management",
+      "Deployment, Configuration & Workload Automation",
+      "Observability, Events & AIOps"
+    ],
+    "summary": "Checked 39 tools: 24 confirmed, 5 updated, 0 discontinued, 10 could not be verified. Searched Power & Cooling Management, Deployment, Configuration & Workload Automation, Observability, Events & AIOps for missing products: 9 added."
+  },
+  {
     "date": "2026-12-03",
     "checked": 40,
     "confirmed": 26,
