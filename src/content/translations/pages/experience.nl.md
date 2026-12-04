@@ -1,14 +1,14 @@
 ---
 title: "Projecten/Opdrachten"
 menu: "Projecten/Opdrachten"
-source: "84daf17558943bd1"
+source: "7f6134de0ea5df1a"
 ---
 
 ## Projecten/Opdrachten:
 
 **2025-2027, Stater Amersfoort (hypotheekdienstverlener)**
 
--   ServiceNow Expert voor de implementatie van CMDB/CSDM, ITOM. SOC2-certificering
+-   ServiceNow-expert voor de implementatie van CMDB/CSDM en ITOM. SOC2-certificering
 
 **2024-2025, Brenntag Amsterdam (wereldwijd chemiebedrijf)**
 
@@ -22,19 +22,19 @@ source: "84daf17558943bd1"
 
 -   Programmamanager ServiceNow (IT Asset Management en IT Operations Management)
 
-**2021-2022, Inter IKEA Group (de holdingmaatschappij van IKEA)**
+**2021-2022, Inter IKEA Group (houdstermaatschappij van IKEA)**
 
--   Platformmanager ServiceNow
+-   Platform Manager ServiceNow
 
-**2019-2021, Digital Realty / Interxion (wereldwijde datacenteraanbieder)**
+**2019-2021, Digital Realty / Interxion (wereldwijd datacenteraanbieder)**
 
--   Product owner ServiceNow
+-   Product owner ServiceNow (ITSM, CSM, FSM)
 -   Informatiemanager ICT & OPS Service Management
 -   Enterprise-architect voor Service Management
 
 **2017-2019, CRH Europe (bouwmaterialenbedrijf, holding)**
 
--   IT-servicemanager en product owner ServiceNow
+-   IT-servicemanager en product owner ServiceNow (ITSM)
 
 **2008-2017, ING Bank**
 
@@ -42,9 +42,9 @@ source: "84daf17558943bd1"
 -   Product owner ServiceNow Agile/Backlog Mngt (Retail Banking, IT)
 -   Product owner ServiceNow voor Private Cloud (IT Infra Services)
 -   Manager van het expertteam IT4IT (Retail Banking, IT)
--   Programmamanager, implementatie van HP’s uCMDB (Proc. Auth.)
+-   Programmamanager implementatie van HP's uCMDB (Proc. Auth.)
 -   Enterprise Process Owner voor ITIL Configuration Mngt (Proc. Auth.)
--   Management consultant ITIL Configuration Mngt (Retail Banking, IT)
+-   Managementconsultant ITIL Configuration Mngt (Retail Banking, IT)
 
 **2001-2007, Altran/CapGemini (adviesbureau)**
 
@@ -57,11 +57,11 @@ source: "84daf17558943bd1"
 -   Manager Customer Services EMEA
 -   Service Marketing Manager EMEA
 -   Programmamanager Voice over IP voor diverse klanten in EMEA
--   Programmamanager, uitrol kabelnetwerk in Frankrijk en Ierland
+-   Programmamanager uitrol kabelnetwerk in Frankrijk en Ierland
 
 **1997-1998, Intercai/StrICT (adviesbureau)**
 
--   Programmamanager Telefonieblauwdruk bij de Belastingdienst
+-   Programmamanager Blauwdruk Telefonie bij de Belastingdienst
 -   Programmamanager Outsourcing Telefonie bij KLM
 
 **1996-1997, Ericsson China Company Ltd**
@@ -70,9 +70,9 @@ source: "84daf17558943bd1"
 
 **1990-1996, KPN Telecom**
 
--   Business consultant voor KPN’s Corporate Account Group
+-   Businessconsultant voor KPN's Corporate Account Group
 -   Manager Operations, Voice Response & Operator Services
--   Projectmanager, Operator & Credit Card Calling Services
--   Software engineer, Ericsson Public Telephony Exchange
+-   Projectmanager Operator & Credit Card Calling Services
+-   Software engineer, Ericsson openbare telefooncentrale
 
 **MEER DETAILS VIND JE OP** [**MIJN LINKEDIN-PROFIEL**](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwj8rtCpvPb6AhU4_7sIHTimBKwQFnoECAkQAQ&url=https%3A%2F%2Fnl.linkedin.com%2Fin%2Fjeroenvancraaikamp&usg=AOvVaw3_ZDpR5u9OUD93fTYea_cN)

@@ -1,14 +1,14 @@
 ---
 title: "Projekte/Aufträge"
 menu: "Projekte/Aufträge"
-source: "84daf17558943bd1"
+source: "7f6134de0ea5df1a"
 ---
 
 ## Projekte/Aufträge:
 
 **2025-2027, Stater Amersfoort (Hypothekendienstleister)**
 
--   ServiceNow Expert für die Implementierung von CMDB/CSDM, ITOM. SOC2-Zertifizierung
+-   ServiceNow-Experte für die Implementierung von CMDB/CSDM und ITOM. SOC2-Zertifizierung
 
 **2024-2025, Brenntag Amsterdam (globales Chemieunternehmen)**
 
@@ -24,17 +24,17 @@ source: "84daf17558943bd1"
 
 **2021-2022, Inter IKEA Group (Holdinggesellschaft von IKEA)**
 
--   Platform Manager ServiceNow
+-   Plattform-Manager ServiceNow
 
 **2019-2021, Digital Realty / Interxion (globaler Rechenzentrumsanbieter)**
 
--   Product Owner ServiceNow
+-   Product Owner ServiceNow (ITSM, CSM, FSM)
 -   Information Manager ICT & OPS Service Management
 -   Enterprise Architect für Service Management
 
 **2017-2019, CRH Europe (Baustoffunternehmen, Holding)**
 
--   IT-Service-Manager und Product Owner ServiceNow
+-   IT-Service-Manager und Product Owner ServiceNow (ITSM)
 
 **2008-2017, ING Bank**
 
@@ -56,8 +56,8 @@ source: "84daf17558943bd1"
 
 -   Manager Customer Services EMEA
 -   Service Marketing Manager EMEA
--   Programm-Manager Voice over IP für diverse Kunden in EMEA
--   Programm-Manager, Roll-out von Kabelnetzen in Frankreich und Irland
+-   Programm-Manager Voice over IP für verschiedene Kunden in EMEA
+-   Programm-Manager, Kabelnetz-Rollout in Frankreich und Irland
 
 **1997-1998, Intercai/StrICT (Beratungsunternehmen)**
 

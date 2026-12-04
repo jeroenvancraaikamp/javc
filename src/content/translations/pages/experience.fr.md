@@ -1,7 +1,7 @@
 ---
 title: "Projets/Missions"
 menu: "Projets/Missions"
-source: "84daf17558943bd1"
+source: "7f6134de0ea5df1a"
 ---
 
 ## Projets/Missions :
@@ -20,35 +20,35 @@ source: "84daf17558943bd1"
 
 **2023-S1, Booking.com (agence de voyages en ligne)**
 
--   Program manager ServiceNow (IT Asset Management et IT Operations Management)
+-   Program Manager ServiceNow (IT Asset Management et IT Operations Management)
 
 **2021-2022, Inter IKEA Group (société holding d'IKEA)**
 
--   Platform manager ServiceNow
+-   Platform Manager ServiceNow
 
 **2019-2021, Digital Realty / Interxion (fournisseur mondial de centres de données)**
 
--   Product owner ServiceNow
--   Information manager ICT & OPS Service Management
+-   Product Owner ServiceNow (ITSM, CSM, FSM)
+-   Information Manager ICT & OPS Service Management
 -   Architecte d'entreprise pour le Service Management
 
-**2017-2019, CRH Europe (groupe de matériaux de construction, holding)**
+**2017-2019, CRH Europe (groupe de produits de construction, holding)**
 
--   IT Service Manager et product owner ServiceNow
+-   IT Service Manager et Product Owner ServiceNow (ITSM)
 
 **2008-2017, ING Bank**
 
--   Chief product owner ServiceNow (Shared/Group Services)
--   Product owner ServiceNow Agile/Backlog Mngt (Retail Banking, IT)
--   Product owner ServiceNow pour le Private Cloud (IT Infra Services)
+-   Chief Product Owner ServiceNow (Shared/Group Services)
+-   Product Owner ServiceNow Agile/Backlog Mngt (Retail Banking, IT)
+-   Product Owner ServiceNow pour le Private Cloud (IT Infra Services)
 -   Responsable de l'équipe d'experts IT4IT (Retail Banking, IT)
--   Program manager, mise en œuvre de l'uCMDB de HP (Proc. Auth.)
--   Enterprise Process Owner pour l'ITIL Configuration Mngt (Proc. Auth.)
+-   Program Manager, mise en œuvre de l'uCMDB de HP (Proc. Auth.)
+-   Enterprise Process Owner de l'ITIL Configuration Mngt (Proc. Auth.)
 -   Consultant en management ITIL Configuration Mngt (Retail Banking, IT)
 
 **2001-2007, Altran/CapGemini (cabinet de conseil)**
 
--   Program manager de la transformation IT chez ING (Retail Banking, IT)
+-   Program Manager IT-Transformation chez ING (Retail Banking, IT)
 -   Chef de projet pour le remplacement de True64/Alpha chez T-Mobile-NL
 -   Chef de projet pour la mise en œuvre de TIBCO chez T-Mobile-NL
 
@@ -56,13 +56,13 @@ source: "84daf17558943bd1"
 
 -   Responsable Customer Services EMEA
 -   Service Marketing Manager EMEA
--   Program manager Voice over IP pour divers clients en EMEA
--   Program manager, déploiement de réseaux câblés en France et en Irlande
+-   Program Manager Voice over IP pour divers clients en EMEA
+-   Program Manager, déploiement de réseaux câblés en France et en Irlande
 
 **1997-1998, Intercai/StrICT (cabinet de conseil)**
 
--   Program manager Telephony Blueprint auprès de la Belastingdienst
--   Program manager Outsourcing Telephony chez KLM
+-   Program Manager Telephony Blueprint à la Belastingdienst
+-   Program Manager Outsourcing Telephony chez KLM
 
 **1996-1997, Ericsson China Company Ltd**
 
