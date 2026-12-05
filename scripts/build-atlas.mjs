@@ -145,8 +145,10 @@ for (const t of tools) for (const g of t.gartner) {
 const MQ_MARKETS = JSON.parse(readFileSync('atlas/mq-markets.json', 'utf8'));
 const towerOf = new Map(MQ_MARKETS.towers.flatMap((t, i) => t.markets.map((m, j) => [m, { tower: t.id, order: i * 100 + j }])));
 for (const m of towerOf.keys()) if (![...mqs.values()].some((q) => q.market === m)) mqs.set(`${m}|${MQ_MARKETS.year}`, { market: m, year: MQ_MARKETS.year, url: '', tools: [] });
+// Publication date of each Magic Quadrant from atlas/mq-editions.json, only when that is the same edition (year) as the placements.
+const EDITIONS = existsSync('atlas/mq-editions.json') ? JSON.parse(readFileSync('atlas/mq-editions.json', 'utf8')).markets ?? {} : {};
 const quadrants = [...mqs.values()]
-  .map((q) => ({ ...q, tower: towerOf.get(q.market)?.tower ?? 'other' }))
+  .map((q) => ({ ...q, published: EDITIONS[q.market]?.year === q.year ? EDITIONS[q.market].publishedAt ?? '' : '', tower: towerOf.get(q.market)?.tower ?? 'other' }))
   .sort((a, b) => (towerOf.get(a.market)?.order ?? 1e6) - (towerOf.get(b.market)?.order ?? 1e6) || a.market.localeCompare(b.market, 'en', { sensitivity: 'base' }) || b.year - a.year);
 const towers = [...MQ_MARKETS.towers.map(({ id, name }) => ({ id, name })), { id: 'other', name: 'Other' }].filter((t) => quadrants.some((q) => q.tower === t.id));
 
