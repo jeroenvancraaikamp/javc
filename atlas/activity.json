@@ -1,5 +1,112 @@
 [
   {
+    "date": "2026-12-05",
+    "checked": 40,
+    "confirmed": 30,
+    "unverified": 5,
+    "updated": [
+      {
+        "id": "376956ecec60568a",
+        "name": "CyberStrong",
+        "change": "The product is still offered, so I switched sourceUrl to the main CyberStrong platform page, which I opened and checked."
+      },
+      {
+        "id": "6947ea12fab32d4d",
+        "name": "Torii",
+        "change": "Torii is now a Freshworks company and offers separate SaaS management, identity governance and AI management products; the vendor name and identity subcategory were added."
+      },
+      {
+        "id": "823044f444f2e504",
+        "name": "Alibaba Cloud Model Studio",
+        "change": "Model Studio now also covers fine-tuning, dedicated deployment and 100+ models including Wan video generation, so a generative AI subcategory was added."
+      },
+      {
+        "id": "d351ced233c6c84a",
+        "name": "Amazon Q Developer",
+        "change": "Amazon Q Developer is still offered. AWS says its IDE plugins lose support on 30 April 2027 and points to Kiro as the successor, so the source and note now reflect this."
+      },
+      {
+        "id": "0312849b7506964d",
+        "name": "SummitAI IT Asset Management",
+        "was": "SymphonyAI IT Asset Management",
+        "change": "SymphonyAI's Enterprise IT business, including this product, is now the independent company SummitAI, so the product is now SummitAI IT Asset Management."
+      }
+    ],
+    "added": [
+      {
+        "id": "499a5f10a9eac50a",
+        "name": "CyCognito Attack Surface Management Platform",
+        "vendor": "CyCognito",
+        "sub": "Vulnerability & Exposure Management",
+        "change": "Widely recognised external attack surface management vendor that was missing from the catalogue."
+      },
+      {
+        "id": "994286adc71c7437",
+        "name": "Picus Security Validation Platform",
+        "vendor": "Picus Security",
+        "sub": "Vulnerability & Exposure Management",
+        "change": "Well-known exposure validation (BAS/CTEM) platform that was missing from the catalogue."
+      },
+      {
+        "id": "b1a398d3d01c3cb3",
+        "name": "Cisco Vulnerability Management (formerly Kenna.VM)",
+        "vendor": "Cisco",
+        "sub": "Vulnerability & Exposure Management",
+        "change": "Established risk-based vulnerability prioritization product (ex-Kenna) that was missing from the catalogue."
+      },
+      {
+        "id": "5ed29780fa78cf4d",
+        "name": "Keepit",
+        "vendor": "Keepit",
+        "sub": "Backup & Disaster Recovery",
+        "change": "Added as a widely recognised SaaS data backup platform that was missing from the backup category."
+      },
+      {
+        "id": "12a31646f8b4c381",
+        "name": "Axcient x360Recover",
+        "vendor": "Axcient",
+        "sub": "Backup & Disaster Recovery",
+        "change": "Added as an MSP-focused BCDR product that was missing from the backup category."
+      },
+      {
+        "id": "824e87264a6080e1",
+        "name": "Google Cloud Backup and DR Service",
+        "vendor": "Google Cloud",
+        "sub": "Backup & Disaster Recovery",
+        "change": "Added as the native Google Cloud counterpart to the AWS and Azure backup services already listed."
+      },
+      {
+        "id": "68b59ecbda3c9d55",
+        "name": "Auth0",
+        "vendor": "Okta",
+        "sub": "Identity, Access & Secrets Management",
+        "change": "Widely used customer identity (CIAM) platform that is not yet listed. It is separate from the workforce Okta entry."
+      },
+      {
+        "id": "8f760862af317d28",
+        "name": "Teleport Infrastructure Identity Platform",
+        "vendor": "Teleport (Gravitational)",
+        "sub": "Identity, Access & Secrets Management",
+        "change": "Recognised infrastructure access and privileged access platform that is missing from the catalogue."
+      },
+      {
+        "id": "ace125981e270899",
+        "name": "Silverfort Identity Security Platform",
+        "vendor": "Silverfort",
+        "sub": "Identity, Access & Secrets Management",
+        "change": "Well-known identity protection and MFA platform for hybrid environments that is not yet listed."
+      }
+    ],
+    "discontinued": [],
+    "errors": 0,
+    "searched": [
+      "Backup & Disaster Recovery",
+      "Vulnerability & Exposure Management",
+      "Identity, Access & Secrets Management"
+    ],
+    "summary": "Checked 40 tools: 30 confirmed, 5 updated, 0 discontinued, 5 could not be verified. Searched Backup & Disaster Recovery, Vulnerability & Exposure Management, Identity, Access & Secrets Management for missing products: 9 added."
+  },
+  {
     "date": "2026-12-04",
     "checked": 1,
     "confirmed": 1,
