@@ -1,8 +1,8 @@
 {
   "title": "Bienvenue chez JAVC Management & Consultancy",
   "subtitle": "Le site web de Jeroen A. van Craaikamp à Amstelveen, aux Pays-Bas.",
-  "text": "Après avoir acquis des compétences et plus de 20 ans d'expérience en tant que salarié, je propose depuis 2022 mes services en indépendant aux entreprises comme chef de projet/programme, platform/product owner ou architecte dans le domaine du Service Management, avec des plateformes IT4IT telles que ServiceNow.",
-  "intro": "La page « [Articles/Publications](/articles/) » rassemble quelques dizaines de billets sur les différents sujets qui m'occupent.",
+  "text": "Après avoir développé mes compétences et acquis plus de 20 ans d'expérience en tant que salarié interne, je propose depuis 2022 mes services aux entreprises en tant qu'indépendant : chef de projet/programme, platform/product owner ou consultant dans le domaine du Service Management, en m'appuyant sur des plateformes IT4IT/IT4ESM telles que ServiceNow. Je suis un évangéliste émergent de l'IA et j'adopte les nouvelles méthodes de travail.",
+  "intro": "La page « [Articles/Publications](/articles/) » rassemble quelques dizaines de blogs sur les différents sujets qui m'occupent.",
   "blocks": [
     {
       "heading": "Ce que je fais",
@@ -11,8 +11,8 @@
       "link": "/skills/"
     },
     {
-      "heading": "Parcours",
-      "text": "Au cours des dernières décennies, j'ai dirigé des projets et des équipes IT4IT et CSM, en tant que salarié ou consultant externe, dans divers rôles techniques, commerciaux et de management.",
+      "heading": "Jusqu'à présent",
+      "text": "Au cours des dernières décennies, j'ai dirigé des projets et des équipes IT4IT et CSM, en tant que salarié interne ou consultant externe, dans divers rôles techniques, commerciaux et de management.",
       "button": "Projets/Missions",
       "link": "/experience/"
     },
@@ -23,5 +23,5 @@
       "link": "/customers-employers/"
     }
   ],
-  "source": "b70d3392517fbda7"
+  "source": "d57b90733180bb6e"
 }
