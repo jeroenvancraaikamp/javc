@@ -1,5 +1,5 @@
 ---
-title: "If AI-Native Service Management Is So Much Cheaper, Why Isn't Every Enterprise Switching?"
+title: If AI-Native Service Management Is So Much Cheaper, Why Isn't Every Enterprise Switching?
 date: 2026-12-06T19:07
 categories:
   - AI4IT
@@ -15,7 +15,7 @@ linkedin: ''
 
 **In short:** In my comparison, several AI-native platforms are a serious alternative to incumbent SaaS products, and most of them are indeed three to four times cheaper. By my estimate, newcomers are still only about 10% of the market, but if their growth claims are even partly true, that growth has to come at the expense of the incumbents. The real brakes on switching are not the licence price but migration effort, risk and organisational change. And before you sign anything, agree a ceiling on AI token consumption. A second article looks at the people side of the switch: working practices, partners, timing and the ServiceNow renewal.
 
-*Disclosure: I am an independent ServiceNow consultant with no commercial relationship with the vendors mentioned. This article reflects my own view and my own comparison, not vendor information.*
+_Disclosure: I am an independent ServiceNow consultant with no commercial relationship with the vendors mentioned. This article reflects my own view and my own comparison, not vendor information._
 
 ## What the newcomers claim
 
@@ -61,7 +61,6 @@ In recent years many customers have found out the hard way that AI token costs c
 
 If you are a customer, make agreements on:
 
-- A maximum token volume, and a maximum growth in that volume, per year.
 - The expected growth of the number of automations over several years, so that success does not become a surprise invoice.
 - What happens when you exceed the agreed volume: the price of extra capacity and who is warned when.
 - Visibility: regular reporting on consumption per automation.
@@ -84,4 +83,4 @@ There are good reasons why the big migration has not happened yet:
 
 The direction is hard to ignore: some newcomers already offer a serious alternative at a fraction of the price. But the speed of change is set by what it costs and what it risks to move, not by what a licence costs. The enterprises that win will be those that test the claims themselves and negotiate the AI consumption before they scale it. In the second article, I look at the people side of the switch: working practices, partners, timing and the ServiceNow renewal moment.
 
-*Are you evaluating an AI-native alternative, or already running one? I would like to hear what you see.*
+_Are you evaluating an AI-native alternative, or already running one? I would like to hear what you see._
