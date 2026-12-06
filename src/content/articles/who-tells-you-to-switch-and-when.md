@@ -21,7 +21,7 @@ This is the second part of my look at AI-native service management. In my [**pre
 
 ## Like-for-like, or a new way of working?
 
-Incumbent platforms still support practices that should be replaced or significantly modernised. ITIL problem management and change management, as most organisations run them, fit poorly with cloud management, containerisation, self-healing, security operations, CI/CD pipelines, DevOps and AI. As I wrote in earlier articles on [change management](https://javc.nl/modern-change-management-vs-csdm5/), I expect many changes to stop being governed by humans, and the part that humans still do to move into DevOps tools such as Jira and Azure DevOps.
+Incumbent platforms still support practices that should be replaced or significantly modernised. ITIL problem management and change management, as most organisations run them, fit poorly with cloud management, containerisation, self-healing, security operations, CI/CD pipelines, DevOps and AI. As I wrote in earlier articles on [change management](https://javc.nl/modern-change-management-vs-csdm5/), I expect many changes to stop being governed by humans, and the part that humans still do to move into DevOps tools such as Jira and Azure DevOps. What has changed/merged can easily be found in tools such as GitHub and Cloudflare via their GUI and analyzed with AI.
 
 Incident, knowledge and case management are candidates as well. When employees get their answers in a conversation with an AI agent, much of the ticket handling, knowledge searching and case routing can be replaced by that conversation.
 
