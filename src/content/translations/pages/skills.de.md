@@ -1,54 +1,54 @@
 ---
 title: "Skills/Expertise"
 menu: "Skills/Expertise"
-source: "7e6ef7aac46716ab"
+source: "44481479e6c98b8f"
 ---
 
 ##  Über mich
 
-Ich wurde 1966 geboren und habe die ersten zwei Jahrzehnte meines Lebens im Großraum Amsterdam gelebt. Danach habe ich in Ländern wie China, Frankreich und Irland gelebt und gearbeitet. Seit 2001 wohne ich mit meiner Frau und unseren beiden Katzen in Amstelveen in den Niederlanden.
+Ich wurde 1966 geboren und habe die ersten zwei Jahrzehnte meines Lebens im Großraum Amsterdam verbracht. Danach habe ich unter anderem in China, Frankreich und Irland gelebt und gearbeitet. Seit 2001 lebe ich mit meiner Frau und unseren beiden Katzen in Amstelveen in den Niederlanden.
 
-Ich habe die Persönlichkeitsmerkmale extravertiert, intuitiv, denkend und erkundend ([**ENTP)**](https://www.16personalities.com/entp-personality). Menschen mit diesen Merkmalen gelten als mutig und kreativ; sie zerlegen Ideen und setzen sie mit großer geistiger Beweglichkeit neu zusammen. Sie verfolgen ihre Ziele mit Nachdruck, auch gegen Widerstände, auf die sie stoßen.
+Ich besitze die Persönlichkeitsmerkmale Extraversion, Intuition, Denken und Wahrnehmen ([**ENTP)**](https://www.16personalities.com/entp-personality). Menschen mit diesen Merkmalen gelten als mutig und kreativ; sie zerlegen Ideen und setzen sie mit großer geistiger Beweglichkeit neu zusammen. Sie verfolgen ihre Ziele energisch, auch wenn ihnen Widerstand begegnet.
 
-In meiner Freizeit tauche ich, beschäftige mich mit Hausautomation und pflege private Websites. Außerdem liebe ich den Strand, das Segeln, gutes Essen und das Säbeln von Champagner.
+Zu meinen Hobbys gehören Tauchen, Hausautomation (Domotik) und der Betrieb von Hobby-Websites. Außerdem liebe ich den Strand, das Segeln, gutes Essen und das Säbeln von Champagner.
 
 ### Ausbildung & Zertifizierungen
 
 -   HAVO (Zaanlands Lyceum)
 -   HBO (Instituut voor Hoger Technisch en Nautisch Onderwijs)
 -   Post-HBO Informatie Analyse & Systeembeheer (Comtecno)
--   Product Owner (ING-intern)
+-   Product Owner (ING intern)
 -   AI in Business (Beekestein Business School)
 -   Zertifizierter PRINCE2 (Projektmanagement) Practitioner
--   Zertifiziert in ITIL 3 (Practitioner) und ITIL Version 5 (Foundation)
+-   Zertifizierter ITIL 3 (Practitioner) und ITIL Version 5 (Foundation)
 -   Zertifizierter ServiceNow Advanced Administrator
 -   Zertifizierter ServiceNow Implementer (Bootcamp)
 
-### Bisherige Rollen
+### Frühere Rollen
 
-In den ersten zwölf Jahren meiner Laufbahn war ich in der Telekommunikationsbranche tätig als:
+In den ersten zwölf Jahren meiner Laufbahn habe ich in der Telekommunikationsbranche gearbeitet, und zwar als:
 
--   Systemspezialist
+-   System Specialist
 -   Projektmanager
 -   Operations Manager
 -   Business Consultant
 -   Programmmanager
 -   Service Marketing Manager
 
-Seit 2001 arbeite ich in der IT in folgenden Rollen:
+Seit 2001 arbeite ich in der IT in den folgenden Rollen:
 
 -   Projektmanager
 -   ITIL Configuration Manager
 -   ITIL Enterprise Process Owner
--   PRINCE2-Projektmanager
--   PRINCE2-Programmmanager
--   IT4IT-Abteilungsleiter
+-   PRINCE2 Projektmanager
+-   PRINCE2 Programmmanager
+-   IT4IT Abteilungsleiter
 -   AGILE Product Owner
 -   AGILE Platform Owner
 
-**Seit 2014 implementiere ich ServiceNow-Plattformen und -Practices. In diesen Rollen habe ich technische, Management-, analytische, kaufmännische, finanzielle und kommunikative Fähigkeiten aufgebaut.** Ich bin ausgebildet und zertifiziert in der Implementierung von Service-Management-Prozessen, der Leitung von Wasserfall-Projekten und -Programmen sowie der Steuerung agiler DevSecOps-Backlogs. 
+**Seit 2014 führe ich ServiceNow-Plattformen und -Practices ein. In diesen Rollen habe ich technische, Management-, Analyse-, Vertriebs-, Finanz- und Kommunikationskompetenzen aufgebaut.** Ich bin ausgebildet und zertifiziert in der Einführung von Service-Management-Prozessen, der Leitung von Waterfall-Projekten und -Programmen sowie der Steuerung agiler DevSecOps-Backlogs. 
 
-Ich programmiere selbst nicht mehr, aber wenn und wo es nötig ist, **arbeite ich nach wie vor gern hands-on mit der Plattform und/oder strukturiere Daten in ihr bzw. für sie**. In den oben genannten Rollen habe ich gern an der Ausarbeitung von Strategien, Betriebs- und Sourcing-Modellen, Architekturen und Roadmaps mitgewirkt.
+Ich programmiere nicht mehr selbst, aber wenn es nötig ist, **arbeite ich weiterhin gerne praktisch mit der Plattform und/oder strukturiere Daten in oder für die Plattform**. In den oben genannten Rollen habe ich gerne dabei geholfen, Strategien, Betriebs- und Sourcing-Modelle, Architekturen und Roadmaps zu entwerfen.
 
 ##  Produktkenntnisse
 
@@ -61,7 +61,7 @@ Ich programmiere selbst nicht mehr, aber wenn und wo es nötig ist, **arbeite ic
 -   Field Service Management (FSM)
 -   Customer Service Management (CSM)
 -   Core Platform (inkl. CSDM, CMDB, Portal usw.)  
--   Individuelle Module (z. B. Joiner, Mover & Leaver)
+-   Individuelles Modul (z. B. Joiner, Mover & Leaver)
 
 **Cloud-Plattformen**
 
@@ -72,7 +72,7 @@ Ich programmiere selbst nicht mehr, aber wenn und wo es nötig ist, **arbeite ic
 -   Oracle Cloud Infrastructure (OCI)
 -   Microsoft Office365
 
-**Sonstige Plattformen**
+**Weitere Plattformen**
 
 -   SAP LeanIX, BlueDolphin (EA)
 -   LDAP/AD/OKTA (SSO)
@@ -100,8 +100,10 @@ Ich programmiere selbst nicht mehr, aber wenn und wo es nötig ist, **arbeite ic
 -   Prince2/Agile Scrum/SAFe
 -   Diverse Compliance-Frameworks
 
-### Bevorzugte Rollen
+### Rollenpräferenz
 
-Ich bin überzeugt, dass ich in einer Rolle am stärksten bin, die eine Mischung aus Management-, Prozess- und technisch-architektonischen Fähigkeiten erfordert. **Ich bevorzuge Rollen wie Projekt-/Programmmanager oder Interim Platform/Product Owner,** in denen ich mit Management, Stakeholdern, Anbietern sowie internen und externen Expertenteams zusammenarbeite.
+Ich glaube, dass ich am besten in einer Rolle bin, die eine Mischung aus Management-, Prozess- und technischen bzw. Architekturkompetenzen erfordert. **Ich bevorzuge Rollen wie Projekt-/Programmmanager oder Interim Platform/Product Owner** in der Zusammenarbeit mit Management, Stakeholdern, Anbietern sowie internen und externen Expertenteams.
 
-Ich gebe sehr gern die ServiceNow-Expertise weiter, die ich mir in meiner Tätigkeit als Consultant aufgebaut habe. Ich **implementiere, betreue und entwickle die ServiceNow-Plattform weiter, einschließlich der unterstützten Practices und** **Integrationen.**
+Ich gebe die ServiceNow-Expertise, die ich als Berater aufgebaut habe, sehr gerne weiter. Ich **führe die ServiceNow-Plattform ein, betreibe und erneuere sie, einschließlich der unterstützten Practices und** **Integrationen.**
+
+2026 habe ich mich auf eine KI-Reise begeben, neue KI-Lösungen und zukunftsweisende Arbeitsweisen untersucht und ein Dutzend [**Artikel**](https://javc.nl/category/ai4it/) darüber geschrieben. **Mein Ziel ist es, ein vertrauenswürdiger Berater zu werden, der Unternehmen beim Übergang vom Alten zum Neuen begleiten kann.**
