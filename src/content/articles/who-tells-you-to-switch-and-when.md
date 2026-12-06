@@ -1,6 +1,6 @@
 ---
-title: 'Who Tells You to Switch, and When? Working Practices, Partners, Timing and the ServiceNow Renewal'
-date: 2026-12-10
+title: Who Tells You to Switch, and When? Working Practices, Partners, Timing and the ServiceNow Renewal
+date: 2026-12-06
 categories:
   - AI4IT
   - IT4ESM
@@ -8,7 +8,7 @@ excerpt: A cheaper platform is only part of the story. The way of working, the p
 image: /images/who-tells-you-to-switch-and-when.webp
 readingTime: 7
 popular: false
-draft: true
+draft: false
 lang: en
 linkedin: ''
 ---
