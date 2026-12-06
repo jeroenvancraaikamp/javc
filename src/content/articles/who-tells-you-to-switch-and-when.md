@@ -1,6 +1,6 @@
 ---
 title: Who Tells You to Switch, and When? Working Practices, Partners, Timing and the ServiceNow Renewal
-date: 2026-12-06T17:10
+date: 2026-12-06T20:34
 categories:
   - AI4IT
   - IT4ESM
@@ -15,9 +15,9 @@ linkedin: ''
 
 **In short:** Moving to an AI-native platform is not a like-for-like swap: it is a chance to overhaul the way of working, and a pilot should test that as much as the tool. The large consultancies and implementation partners have little incentive to advise a switch, so ask how your partner is paid and get an independent view. The newcomers are still early in the hype cycle, so run a pilot now, limit the commitment and decide on the full move when the evidence is in. And treat your next ServiceNow renewal as the moment to ask what you still need ServiceNow for.
 
-*Disclosure: I am an independent ServiceNow consultant with no commercial relationship with the vendors mentioned. This article reflects my own view, not vendor information.*
+_Disclosure: I am an independent ServiceNow consultant with no commercial relationship with the vendors mentioned. This article reflects my own view, not vendor information._
 
-This is the second part of my look at AI-native service management. In my [previous article](https://javc.nl/if-ai-native-is-so-much-cheaper-why-isnt-everyone-switching/) I compared the claims of the newcomers with the incumbents on cost and automation. Here I look at the human side of the switch.
+This is the second part of my look at AI-native service management. In my [**previous article**](https://javc.nl/if-ai-native-is-so-much-cheaper-why-isnt-everyone-switching/) I compared the claims of the newcomers with the incumbents on cost and automation. Here I look at the human side of the switch.
 
 ## Like-for-like, or a new way of working?
 
@@ -74,4 +74,4 @@ Before committing to another three years:
 
 The direction is hard to ignore, but the pace is set by people, not by price lists: by whether an organisation is willing to change its way of working, by the advice it gets and from whom, and by the dates on its contracts. The enterprises that do best will be those that pilot early, commit late, and look at their next renewal as a decision rather than a formality.
 
-*Are you facing a ServiceNow renewal, or already working with an AI-native alternative? I would like to hear what you see.*
+_Are you facing a ServiceNow renewal, or already working with an AI-native alternative? I would like to hear what you see._
