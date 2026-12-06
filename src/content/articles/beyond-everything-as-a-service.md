@@ -10,7 +10,7 @@ readingTime: 9
 popular: false
 draft: false
 lang: en
-linkedin: ''
+linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7535347344318443520/
 ---
 
 **In short:** When AI agents do the work, tickets, licences and AI tokens stop being meaningful things to pay for. Each rewards the provider for something other than the customer's actual goal. The model that fits AI-driven Enterprise Service Management (ESM) best is one that pays for outcomes, and a hybrid of fixed fee and shared benefits is a realistic first step.
