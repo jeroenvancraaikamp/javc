@@ -1,6 +1,6 @@
 ---
 title: Who Tells You to Switch, and When? Working Practices, Partners, Timing and the ServiceNow Renewal
-date: 2026-12-06
+date: 2026-12-06T17:10
 categories:
   - AI4IT
   - IT4ESM
