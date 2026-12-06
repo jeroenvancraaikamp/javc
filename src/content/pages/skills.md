@@ -110,3 +110,5 @@ I no longer code myself, but if/where needed, **I still like to work hands-on wi
 I believe I'm best in a role that requires a mix of managerial, process, and technical/architectural skills. **I prefer roles such as Project/Program Manager or Interim Platform/Product Owner,** collaborating with management, stakeholders, vendors, and internal/external expert teams.
 
 I love sharing the ServiceNow expertise I have built while working as a Consultant. I **implement, maintain, and innovate the ServiceNow Platform, including its supported Practices and** **Integrations.**
+
+In 2026 i embarked on an AI journey, researched emerging AI solutions and nextgen ways of working, and have written a dozen [**articles**](https://javc.nl/category/ai4it/) about it.  **My ambition is to become a trusted advisor who can consult enterprises through the transition from old to new.**
