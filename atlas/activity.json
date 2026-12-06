@@ -1,5 +1,106 @@
 [
   {
+    "date": "2026-12-06",
+    "checked": 40,
+    "confirmed": 16,
+    "unverified": 20,
+    "updated": [
+      {
+        "id": "06600341e8c85424",
+        "name": "Guru",
+        "change": "Guru's homepage now presents it as a governed knowledge layer for people and AI tools, so I reworded the description to match."
+      },
+      {
+        "id": "0698be788b4e6e64",
+        "name": "Archangel",
+        "change": "Archangel's page now also stresses AI-agent threat detection and defense, so I added the security protection subcategory and widened the description."
+      },
+      {
+        "id": "04eac9dde71cd120",
+        "name": "SAP Solution Manager (Legacy, moving to SAP Cloud ALM)",
+        "change": "SAP's own support page confirms Solution Manager 7.2 mainstream maintenance runs to end of 2027. I moved the source to that page."
+      },
+      {
+        "id": "651fa2afefcc0402",
+        "name": "ServiceNow EmployeeWorks",
+        "change": "The product page now describes EmployeeWorks as an AI front door run by ServiceNow Otto, with no mention of Moveworks, so I rewrote the description and reclassified it as employee service and AI search/automation."
+      }
+    ],
+    "added": [
+      {
+        "id": "ba341c211124b7ec",
+        "name": "Prisma Cloud",
+        "vendor": "Palo Alto Networks",
+        "sub": "Security Protection, Detection & Response",
+        "change": "Widely used CNAPP from Palo Alto Networks that is missing from the catalogue; only Cortex, Strata and SASE products are listed."
+      },
+      {
+        "id": "54c3479048af7bb8",
+        "name": "Imperva Application Security",
+        "vendor": "Thales (Imperva)",
+        "sub": "Security Protection, Detection & Response",
+        "change": "Well-known WAF and application/API protection platform from Imperva (Thales) that is not in the catalogue."
+      },
+      {
+        "id": "09f77b062ef85af3",
+        "name": "Akamai App & API Protector",
+        "vendor": "Akamai Technologies",
+        "sub": "Security Protection, Detection & Response",
+        "change": "Widely used edge WAF and API protection product that is missing from the catalogue."
+      },
+      {
+        "id": "8ef8e91b73e30819",
+        "name": "KACE Systems Management Appliance",
+        "vendor": "Quest Software",
+        "sub": "IT Assets, Software & Configuration",
+        "change": "Widely used Quest endpoint and asset management appliance that was missing from the catalogue."
+      },
+      {
+        "id": "041844bf62354879",
+        "name": "OpenText Universal Discovery and CMDB (UD/UCMDB)",
+        "vendor": "OpenText",
+        "sub": "IT Assets, Software & Configuration",
+        "change": "Established discovery and CMDB product from OpenText (formerly Micro Focus) that was missing from the catalogue."
+      },
+      {
+        "id": "eb11b7833b2dca9b",
+        "name": "BMC Helix CMDB",
+        "vendor": "BMC",
+        "sub": "IT Assets, Software & Configuration",
+        "change": "BMC's core CMDB product was missing, although BMC Helix Discovery is already listed."
+      },
+      {
+        "id": "487a1c934a8f7987",
+        "name": "PDQ Connect",
+        "vendor": "PDQ",
+        "sub": "Endpoint Management & Employee Experience",
+        "change": "Widely used patching and software deployment tool for IT teams that is missing from the endpoint management list."
+      },
+      {
+        "id": "8c8e959f50d9987b",
+        "name": "Addigy",
+        "vendor": "Addigy",
+        "sub": "Endpoint Management & Employee Experience",
+        "change": "Recognised Apple-focused MDM platform that is not yet in the catalogue."
+      },
+      {
+        "id": "97c6d4ddf424d06a",
+        "name": "Patch My PC",
+        "vendor": "Patch My PC",
+        "sub": "Endpoint Management & Employee Experience",
+        "change": "Widely used third-party patching add-on for Intune and ConfigMgr that is not yet in the catalogue."
+      }
+    ],
+    "discontinued": [],
+    "errors": 0,
+    "searched": [
+      "Security Protection, Detection & Response",
+      "IT Assets, Software & Configuration",
+      "Endpoint Management & Employee Experience"
+    ],
+    "summary": "Checked 40 tools: 16 confirmed, 4 updated, 0 discontinued, 20 could not be verified. Searched Security Protection, Detection & Response, IT Assets, Software & Configuration, Endpoint Management & Employee Experience for missing products: 9 added."
+  },
+  {
     "date": "2026-12-05",
     "checked": 40,
     "confirmed": 30,
