@@ -134,7 +134,7 @@ collections:
         pattern: '\d{4}'
     fields:
       - { name: title, label: Title, widget: string }
-      - { name: date, label: Date, widget: datetime, time_format: false, date_format: 'YYYY-MM-DD', format: 'YYYY-MM-DD' }
+      - { name: date, label: Date, widget: datetime, time_format: 'HH:mm', date_format: 'YYYY-MM-DD', format: 'YYYY-MM-DDTHH:mm' }
       - name: categories
         label: Categories
         widget: relation

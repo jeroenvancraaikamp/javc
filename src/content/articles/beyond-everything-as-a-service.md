@@ -1,6 +1,6 @@
 ---
 title: 'Beyond Everything as a Service: What Should We Actually Be Paying For?'
-date: 2026-12-06
+date: 2026-12-06T14:03
 categories:
   - AI4IT
   - IT4ESM

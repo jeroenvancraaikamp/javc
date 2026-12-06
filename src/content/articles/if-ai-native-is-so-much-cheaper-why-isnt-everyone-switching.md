@@ -1,6 +1,6 @@
 ---
 title: "If AI-Native Service Management Is So Much Cheaper, Why Isn't Every Enterprise Switching?"
-date: 2026-12-06
+date: 2026-12-06T19:07
 categories:
   - AI4IT
   - IT4ESM
