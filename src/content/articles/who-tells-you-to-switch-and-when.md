@@ -10,7 +10,7 @@ readingTime: 7
 popular: false
 draft: false
 lang: en
-linkedin: ''
+linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7535776064237797376/
 ---
 
 **In short:** Moving to an AI-native platform is not a like-for-like swap: it is a chance to overhaul the way of working, and a pilot should test that as much as the tool. The large consultancies and implementation partners have little incentive to advise a switch, so ask how your partner is paid and get an independent view. The newcomers are still early in the hype cycle, so run a pilot now, limit the commitment and decide on the full move when the evidence is in. And treat your next ServiceNow renewal as the moment to ask what you still need ServiceNow for.
