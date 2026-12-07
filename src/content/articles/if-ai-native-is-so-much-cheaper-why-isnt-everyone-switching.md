@@ -10,7 +10,7 @@ readingTime: 6
 popular: false
 draft: false
 lang: en
-linkedin: ''
+linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7535776064237797376/
 ---
 
 **In short:** In my comparison, several AI-native platforms are a serious alternative to incumbent SaaS products, and most are significantly cheaper. By my estimate, newcomers still account for only about 10% of the market, but if their growth claims are even partly true, that growth has to come at the incumbents' expense. The real brakes on switching aren't the license price but migration effort, risk, and organizational change. Before you sign anything, agree on a ceiling for AI token consumption. A second article looks at the people side of the switch: working practices, partners, timing and the ServiceNow renewal.
