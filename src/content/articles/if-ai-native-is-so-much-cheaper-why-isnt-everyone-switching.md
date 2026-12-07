@@ -32,7 +32,7 @@ If all of this were true, you would expect every large enterprise to switch imme
 
 On this website I maintain, with the help of AI, an overview of around 2,000 IT4ESM products that are currently available. I took a number of them and did a deep dive to see whether the claims in the media hold up, and whether AI-native products can already compete with their predecessors in the broadest sense.
 
-The short answer is yes. Some vendors already offer AI-native products that are a serious alternative to incumbent SaaS products, and in my comparison, most indeed have a TCO that is three to four times cheaper. Vendor prices are rarely published, so treat these figures as indicative and test them in a pilot.
+The short answer is yes. Some vendors already offer AI-native products that are a serious alternative to incumbent SaaS products, and in my comparison, most have a TCO that is three to four times lower, including labor costs. Vendor prices are rarely published and differ per contract, so treat these figures as indicative and test them in a pilot.
 
 ## The numbers: what 10% of the market means
 
