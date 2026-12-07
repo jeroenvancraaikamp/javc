@@ -1,5 +1,88 @@
 [
   {
+    "date": "2026-12-07",
+    "checked": 40,
+    "confirmed": 27,
+    "unverified": 10,
+    "updated": [
+      {
+        "id": "f47e23802b5fe5c4",
+        "name": "Siemens Opcenter Execution",
+        "change": "Product page is live and matches; url narrowed from the Siemens homepage to the Opcenter Execution page."
+      },
+      {
+        "id": "08a914ff5079b08d",
+        "name": "HONO HCM Platform",
+        "change": "The description was too thin. HONO now presents an AI-native HCM suite covering core HR, payroll, recruitment and performance, so the description is expanded and a finance (payroll) category is added."
+      },
+      {
+        "id": "097affb20a234583",
+        "name": "IT Service Cloud (Agentforce IT Service)",
+        "was": "Agentforce IT Service",
+        "change": "Salesforce's page now brands the product 'IT Service Cloud', while the Agentforce name still appears in its datasheets and pricing notes. I updated the name and kept the description."
+      }
+    ],
+    "added": [
+      {
+        "id": "f2b75e4aa9c1d5be",
+        "name": "IcePanel",
+        "vendor": "IcePanel",
+        "sub": "Enterprise Architecture & Product Portfolio",
+        "change": "Widely recognised C4-based architecture modelling tool that is not yet in the catalogue."
+      },
+      {
+        "id": "1bab26c26fdc715e",
+        "name": "Rootly",
+        "vendor": "Rootly",
+        "sub": "IT Service Management & Support",
+        "change": "Widely used incident management platform missing from the ITSM list."
+      },
+      {
+        "id": "e7a7d2439d5e4586",
+        "name": "Syncro",
+        "vendor": "Syncro",
+        "sub": "IT Service Management & Support",
+        "change": "Well-known MSP PSA and ticketing platform not yet in the catalogue."
+      },
+      {
+        "id": "f2ed56bcc93bcda7",
+        "name": "Kaseya BMS",
+        "vendor": "Kaseya",
+        "sub": "IT Service Management & Support",
+        "change": "Kaseya's second PSA and service desk product, distinct from Autotask, was missing."
+      },
+      {
+        "id": "bc72d7138bd0f79c",
+        "name": "Celoxis",
+        "vendor": "Celoxis",
+        "sub": "Strategic Portfolio, Demand & Value Streams",
+        "change": "Widely used PPM tool missing from the catalogue."
+      },
+      {
+        "id": "cee23c7cf123670b",
+        "name": "Zoho Projects",
+        "vendor": "Zoho",
+        "sub": "Strategic Portfolio, Demand & Value Streams",
+        "change": "Well-known project and portfolio tool from Zoho missing from the catalogue."
+      },
+      {
+        "id": "6b3706826e2585ef",
+        "name": "Kantata",
+        "vendor": "Kantata",
+        "sub": "Strategic Portfolio, Demand & Value Streams",
+        "change": "Recognised PSA and portfolio management product missing from the catalogue."
+      }
+    ],
+    "discontinued": [],
+    "errors": 0,
+    "searched": [
+      "IT Service Management & Support",
+      "Enterprise Architecture & Product Portfolio",
+      "Strategic Portfolio, Demand & Value Streams"
+    ],
+    "summary": "Checked 40 tools: 27 confirmed, 3 updated, 0 discontinued, 10 could not be verified. Searched IT Service Management & Support, Enterprise Architecture & Product Portfolio, Strategic Portfolio, Demand & Value Streams for missing products: 7 added."
+  },
+  {
     "date": "2026-12-06",
     "checked": 40,
     "confirmed": 16,
