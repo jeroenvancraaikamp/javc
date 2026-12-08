@@ -1,5 +1,113 @@
 [
   {
+    "date": "2026-12-08",
+    "checked": 40,
+    "confirmed": 25,
+    "unverified": 10,
+    "updated": [
+      {
+        "id": "0eb79b5ee36bffb9",
+        "name": "SwissGRC Platform",
+        "was": "GRC Toolbox",
+        "change": "The producer's platform page now calls the product SwissGRC Platform, with no mention of the 'GRC Toolbox' name, and lists SaaS, private cloud and on-premise options."
+      },
+      {
+        "id": "0ed2f057702fdc71",
+        "name": "PeopleStrong",
+        "change": "The old description was marketing copy; replaced it with a factual summary from PeopleStrong's enterprise HCM page."
+      },
+      {
+        "id": "1385a50e4befa723",
+        "name": "Atlan",
+        "change": "Atlan now positions itself as a context layer for enterprise AI, so the description was reworded; catalog, lineage, governance, quality and glossary remain."
+      },
+      {
+        "id": "11e741356775ca70",
+        "name": "antaivo (formerly Cora PPM)",
+        "was": "Cora PPM",
+        "change": "Cora's PPM product is now branded antaivo; the page combines PPM and strategic portfolio management, with AI agents and scenario planning."
+      },
+      {
+        "id": "11f0b2f3f38574af",
+        "name": "dbt",
+        "change": "dbt Labs has merged with Fivetran, but the dbt brand, products and open-source community continue; vendor and note updated."
+      }
+    ],
+    "added": [
+      {
+        "id": "7a56e5e52bd93418",
+        "name": "Relevance AI",
+        "vendor": "Relevance AI",
+        "sub": "Agentic AI & Intelligent Automation",
+        "change": "Widely recognised agent-building platform that is missing from the catalogue."
+      },
+      {
+        "id": "745185ddbcbab935",
+        "name": "Microsoft Agent Framework",
+        "vendor": "Microsoft",
+        "sub": "Agentic AI & Intelligent Automation",
+        "change": "Microsoft's current agent SDK, which combines AutoGen and Semantic Kernel, is not in the catalogue."
+      },
+      {
+        "id": "baa91697efed289b",
+        "name": "Decagon",
+        "vendor": "Decagon AI",
+        "sub": "Agentic AI & Intelligent Automation",
+        "change": "Prominent AI customer-service agent platform not yet in the catalogue."
+      },
+      {
+        "id": "100c059550c9b1e0",
+        "name": "Claude Developer Platform",
+        "vendor": "Anthropic",
+        "sub": "AI Development & Model Platforms",
+        "change": "Major model API and developer platform from Anthropic that was missing; the catalogue only lists Claude Code and Claude Enterprise."
+      },
+      {
+        "id": "15d0cfa30f1500e0",
+        "name": "Mistral Studio",
+        "vendor": "Mistral AI",
+        "sub": "AI Development & Model Platforms",
+        "change": "Mistral's developer and enterprise AI platform was missing; only Mistral Vibe is listed."
+      },
+      {
+        "id": "edd482a2122a7e49",
+        "name": "Fireworks AI Platform",
+        "vendor": "Fireworks AI",
+        "sub": "AI Development & Model Platforms",
+        "change": "Widely used inference and fine-tuning platform, comparable to Together AI, which is already listed."
+      },
+      {
+        "id": "b07059287f95b30b",
+        "name": "Runway",
+        "vendor": "Runway AI, Inc.",
+        "sub": "Generative AI & Assistants",
+        "change": "Widely recognised generative video and image platform that was missing from the catalogue."
+      },
+      {
+        "id": "5d0552076e3fc2fb",
+        "name": "Grammarly",
+        "vendor": "Grammarly (Superhuman)",
+        "sub": "Generative AI & Assistants",
+        "change": "Widely used generative writing assistant for businesses that was missing from the catalogue."
+      },
+      {
+        "id": "87caf4607c4def58",
+        "name": "Replit Agent",
+        "vendor": "Replit, Inc.",
+        "sub": "Generative AI & Assistants",
+        "change": "Popular AI app-building agent (code generation) that was missing from the catalogue."
+      }
+    ],
+    "discontinued": [],
+    "errors": 0,
+    "searched": [
+      "Agentic AI & Intelligent Automation",
+      "AI Development & Model Platforms",
+      "Generative AI & Assistants"
+    ],
+    "summary": "Checked 40 tools: 25 confirmed, 5 updated, 0 discontinued, 10 could not be verified. Searched Agentic AI & Intelligent Automation, AI Development & Model Platforms, Generative AI & Assistants for missing products: 9 added."
+  },
+  {
     "date": "2026-12-07",
     "checked": 40,
     "confirmed": 27,
