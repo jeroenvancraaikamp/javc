@@ -1,5 +1,171 @@
 [
   {
+    "date": "2026-12-09",
+    "checked": 40,
+    "confirmed": 22,
+    "unverified": 1,
+    "updated": [
+      {
+        "id": "1746e38f1681b653",
+        "name": "Apica Observe",
+        "change": "Apica Observe is still offered. The page is now positioned as an AI observability platform for agents and applications and does not mention ITRS Group, so the vendor is corrected to Apica and the description refreshed."
+      },
+      {
+        "id": "175bd699a568ddfe",
+        "name": "CrowdStrike Falcon Platform (EPP/EDR)",
+        "change": "The description was a verbatim quote from a CrowdStrike article and has been replaced with a short paraphrase; the Falcon platform is still offered."
+      },
+      {
+        "id": "177a104d47b656c2",
+        "name": "Jedox",
+        "change": "The description was marketing-style wording and has been replaced with a factual paraphrase of the homepage; Jedox is still offered."
+      },
+      {
+        "id": "164467a4c2e8cbe4",
+        "name": "Oracle Container Engine for Kubernetes (OKE)",
+        "change": "Replaced the Gartner reviews page with Oracle's own OKE product page as the source."
+      },
+      {
+        "id": "16afa9533b100072",
+        "name": "SoftExpert Suite",
+        "change": "Description updated to SoftExpert Suite 3.0, an AI-assisted platform for BPM, quality, content, GRC, EHS and other management areas; added the content and process categories."
+      },
+      {
+        "id": "18cc55ece9ae4f52",
+        "name": "Veracode Application Risk Management",
+        "change": "Veracode's docs describe Application Risk Management as delivered by the Veracode Platform, with Risk Manager as a separate ASPM product; sourceUrl and description were refined."
+      },
+      {
+        "id": "1a2826f227407222",
+        "name": "Dell OpenManage / PowerFlex Manager",
+        "change": "Replaced the Azure Local KB source with Dell's PowerFlex Manager technical overview and clarified the description."
+      },
+      {
+        "id": "1a2b13ddfeb15ad3",
+        "name": "SAPIENCE HRMS",
+        "change": "Switched to a vendor directory listing that describes Sapience HCM/HRMS as an HR and payroll solution."
+      },
+      {
+        "id": "1a7e10476941c5a0",
+        "name": "ITRS",
+        "change": "Replaced the quoted text with a paraphrased description of ITRS Analytics and Geneos monitoring."
+      },
+      {
+        "id": "177d8753fef2d763",
+        "name": "Cortex",
+        "change": "Product and docs page confirmed. I rewrote the description as a paraphrase, and the entry now also lists the SOAR-style automation of analysis and response."
+      },
+      {
+        "id": "17ca395cc3b734e4",
+        "name": "DROPS",
+        "change": "ARCAD DROPS is a deployment and release management tool, so I added the deployment automation subcategory and replaced the quoted description with a paraphrase."
+      },
+      {
+        "id": "1ac24382db8c84ed",
+        "name": "Terraform (Community Edition)",
+        "change": "Description was a verbatim quote; replaced with a paraphrase from the Terraform Editions page, which describes Community Edition as free."
+      },
+      {
+        "id": "1b3883197d10dc3a",
+        "name": "Snipe-IT",
+        "change": "Replaced the third-party blog source with the producer's Snipe-IT company page."
+      },
+      {
+        "id": "1b8eecd0ba7696d4",
+        "name": "Mirantis Kubernetes Engine (k0rdent)",
+        "change": "Description made more specific: MKE is built on k0s with k0rdent Enterprise, and the product page was added as the source."
+      },
+      {
+        "id": "1bfa389961589743",
+        "name": "Postman API Platform",
+        "change": "Replaced the Gartner review page with Postman's own product page as the source."
+      },
+      {
+        "id": "1c314720c6ce80b8",
+        "name": "MISP",
+        "change": "Switched the source to the MISP project's own website, which describes the open-source threat intelligence sharing platform."
+      },
+      {
+        "id": "1c43e1653032b864",
+        "name": "Oracle Integration Cloud",
+        "change": "The product is now marketed as Oracle Integration (an iPaaS). I switched the source to Oracle's own documentation."
+      }
+    ],
+    "added": [
+      {
+        "id": "531f50361f20afa2",
+        "name": "ABBYY Vantage",
+        "vendor": "ABBYY",
+        "sub": "Conversational & Interpretive AI",
+        "change": "Widely recognised intelligent document processing platform; the catalogue has document understanding from AWS and Microsoft but not ABBYY."
+      },
+      {
+        "id": "2058fc9319d10555",
+        "name": "Google Cloud Document AI",
+        "vendor": "Google Cloud",
+        "sub": "Conversational & Interpretive AI",
+        "change": "Google's counterpart to the listed Amazon Textract and Azure AI Document Intelligence, which was missing."
+      },
+      {
+        "id": "ecc2756f12dd2071",
+        "name": "Amazon Comprehend",
+        "vendor": "Amazon Web Services (AWS)",
+        "sub": "Conversational & Interpretive AI",
+        "change": "Core AWS language-understanding service, missing next to Lex, Textract and Q."
+      },
+      {
+        "id": "76e099f91a6557b4",
+        "name": "DELMIA Quintiq",
+        "vendor": "Dassault Systèmes",
+        "sub": "Prescriptive AI & Optimization",
+        "change": "Widely used planning and scheduling optimization suite missing from the category."
+      },
+      {
+        "id": "acd17649cf9b7e10",
+        "name": "AMPL",
+        "vendor": "AMPL Optimization",
+        "sub": "Prescriptive AI & Optimization",
+        "change": "Well-known optimization modeling environment, complementary to the listed solvers."
+      },
+      {
+        "id": "2f3fe3a0963bad6f",
+        "name": "Aera Decision Cloud",
+        "vendor": "Aera Technology",
+        "sub": "Prescriptive AI & Optimization",
+        "change": "Recognised decision intelligence platform missing from the category."
+      },
+      {
+        "id": "c637400e13f2a20d",
+        "name": "Prophet",
+        "vendor": "Meta",
+        "sub": "Predictive AI",
+        "change": "Widely used open-source forecasting tool that was missing from the Predictive AI subcategory."
+      },
+      {
+        "id": "6ef448e816e6aea0",
+        "name": "Minitab Predictive Analytics",
+        "vendor": "Minitab",
+        "sub": "Predictive AI",
+        "change": "Recognised vendor's predictive modelling module that was not in the catalogue."
+      },
+      {
+        "id": "2813d23c409b3e51",
+        "name": "Oracle Machine Learning",
+        "vendor": "Oracle",
+        "sub": "Predictive AI",
+        "change": "Oracle's in-database ML capability for predictive modelling was missing from the catalogue."
+      }
+    ],
+    "discontinued": [],
+    "errors": 0,
+    "searched": [
+      "Conversational & Interpretive AI",
+      "Predictive AI",
+      "Prescriptive AI & Optimization"
+    ],
+    "summary": "Checked 40 tools: 22 confirmed, 17 updated, 0 discontinued, 1 could not be verified. Searched Conversational & Interpretive AI, Predictive AI, Prescriptive AI & Optimization for missing products: 9 added."
+  },
+  {
     "date": "2026-12-08",
     "checked": 40,
     "confirmed": 25,
