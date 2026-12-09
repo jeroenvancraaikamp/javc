@@ -167,6 +167,7 @@ const FLAGS = {
         lock?.setAttribute('aria-label', on ? 'Open the editor' : 'Sign in to the editor');
         lock?.setAttribute('title', on ? 'Open the editor' : 'Sign in to the editor');
         document.querySelector('.cms-stats')?.toggleAttribute('hidden', !on);
+        document.querySelectorAll('.cms-statsmenu').forEach((el) => el.toggleAttribute('hidden', !on));
       };
       showLogin();
       addEventListener('storage', (e) => { if (e.key === null || e.key === 'sveltia-cms.user') showLogin(); });
