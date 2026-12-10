@@ -3,6 +3,7 @@ title: 'ServiceNow Foundation, Advanced and Prime: what is included in each tier
 date: 2026-12-10
 categories:
   - ServiceNow
+  - ITIL
 excerpt: In April 2026 ServiceNow replaced its five legacy packages with Foundation, Advanced and Prime. This overview shows, product by product, which modules sit in which tier.
 image: /Three-tier ServiceNow licensing.png
 readingTime: 5
