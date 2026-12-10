@@ -1,35 +1,35 @@
 ---
-title: "ServiceNow Foundation, Advanced et Prime : le contenu de chaque niveau, produit par produit"
-excerpt: "En avril 2026, ServiceNow a remplacé ses cinq packages historiques par Foundation, Advanced et Prime. Cet aperçu montre, produit par produit, quels modules figurent dans quel niveau."
-source: "4d8a602107d1b776"
+title: "ServiceNow Foundation, Advanced et Prime : ce qui est inclus dans chaque niveau, produit par produit"
+excerpt: "En avril 2026, ServiceNow a remplacé ses cinq anciens packages par Foundation, Advanced et Prime. Ce panorama présente, produit par produit, les modules inclus dans chaque niveau."
+source: "1ec89407de9b7cee"
 ---
 
-Le 9 avril 2026, ServiceNow a remplacé ses cinq packages historiques (Standard, Pro, Pro Plus, Enterprise et Enterprise Plus) par trois niveaux nativement orientés IA : **Foundation**, **Advanced** et **Prime**. Les anciens SKU auraient été retirés de la vente le 1er juillet 2026 ; tous les renouvellements chiffrés depuis cette date sont donc établis sur les nouveaux niveaux. Les contrats encore en cours conservent leurs anciens SKU jusqu'au renouvellement.
+On 9 April **Foundation**, **Advanced** et **Prime**. Les anciens SKU auraient atteint leur fin de commercialisation le 1er juillet 2026 ; tous les renouvellements chiffrés depuis cette date reposent donc sur les nouveaux niveaux. Les contrats encore en cours conservent leurs anciens SKU jusqu'au renouvellement.
 
 ## Ce que tous les niveaux ont en commun
 
-- Now Assist, la couche Moveworks (EmployeeWorks), Workflow Data Fabric (version de base) et AI Control Tower sont inclus dans chaque niveau au lieu d'être vendus en option.
+- Now Assist, la couche Moveworks (EmployeeWorks), Workflow Data Fabric (version de base) et AI Control Tower sont intégrés à chaque niveau au lieu d'être vendus en option.
 - Les conversations Virtual Agent sont illimitées.
 - L'usage de l'IA est mesuré en « assists », et chaque niveau dispose de son propre quota d'assists.
 - RaptorDB Standard est inclus dans chaque niveau.
 
-## Les différences générales entre les niveaux
+## Comment les niveaux se distinguent en général
 
 | Niveau | Modèle d'IA | En bref |
-|---|---|---|
+| --- | --- | --- |
 | Foundation | Assisté | Compétences d'IA et agents d'IA de routine, configurés dès l'installation |
 | Advanced | Agentique | Workflows agentiques qui prennent en charge des étapes entières de workflow aux côtés de vos équipes |
 | Prime | Autonome | Spécialistes d'IA, ainsi que le droit de créer vos propres compétences et agents d'IA personnalisés |
 
-Tous les produits ne proposent pas les trois niveaux. ITOM, CSM, SPM, SAM et FSM n'ont pas de niveau Foundation : les clients qui étaient en Standard ou en Pro sur ces produits démarrent donc en Advanced.
+Tous les produits ne proposent pas les trois niveaux. ITOM, CSM, SPM, SAM et FSM n'ont pas de niveau Foundation : les clients qui étaient en Standard ou Pro sur ces produits démarrent donc à Advanced.
 
 ## Modules par produit et par niveau
 
-Chaque cellule indique uniquement ce que ce niveau **ajoute**. Chaque niveau inclut aussi tout ce qui figure dans le niveau situé à sa gauche. Un tiret signifie que le produit n'a pas ce niveau.
+Chaque cellule ne liste que ce que le niveau **ajoute**. Chaque niveau inclut aussi tout ce qui figure dans le niveau situé à sa gauche. Un tiret signifie que le produit n'a pas ce niveau.
 
 | Produit | Foundation | Advanced | Prime |
-|---|---|---|---|
-| **ITSM** | Incident Management Basic<br>Request Management<br>Asset and Cost Management<br>Virtual Agent<br>Predictive Intelligence<br>Workflow Data Fabric<br>AI Control Tower<br>Otto for ITSM Foundation<br>Moveworks Core | Major Incident and On-Call Management<br>Change Management<br>Problem Management<br>AI Voice Agents<br>Platform Analytics Advanced<br>Process Mining<br>Digital Portfolio Management<br>Walk-up (selon un article de la communauté) | L1 IT Service Desk AI Specialist<br>LEAP<br>AI Agent and Skill Creation<br>Digital Product Release<br>DevOps Change Velocity |
+| --- | --- | --- | --- |
+| **ITSM** | Incident Management Basic<br>Request Management<br>Asset and Cost Management<br>Virtual Agent<br>Predictive Intelligence<br>Workflow Data Fabric<br>AI Control Tower<br>Otto for ITSM Foundation<br>Moveworks Core | Major Incident and On-Call Management<br>Change Management<br>Problem Management<br>AI Voice Agents<br>Platform Analytics Advanced<br>Process Mining<br>Digital Portfolio Management<br>Walk-up (d'après un article de la communauté) | L1 IT Service Desk AI Specialist<br>LEAP<br>AI Agent and Skill Creation<br>Digital Product Release<br>DevOps Change Velocity |
 | **ITOM** | — | Discovery<br>Service Mapping<br>Certificate Inventory and Management<br>AI Agent Topology Mapping<br>Now Assist for ITOM (Advanced)<br>API Insights<br>LEAP<br>Cloud Account Management | AI Specialists<br>Event Management<br>Metric Intelligence<br>Health Log Analytics<br>Now Assist for ITOM (Prime)<br>Service Observability<br>Service Reliability Management<br>Synthetic Monitoring |
 | **CSM** | — | Agentic Workflows for Customer Service<br>Otto<br>Customer and Partner Portals<br>Case Management and Playbooks<br>CSM Configurable Workspace<br>Advanced Work Assignment<br>Partner and Outsourced Provider Management<br>CRM Foundation | AI Specialists<br>Workforce Optimization |
 | **HR Service Delivery** | Otto for HRSD<br>EmployeeWorks for HR<br>Super Intelligence Control Tower<br>Case and Knowledge Management<br>Employee Center Pro<br>Virtual Agent | Employee Journey Management<br>Voice Agents for HR<br>Process Mining<br>Platform Analytics Advanced<br>Mobile Publishing<br>Universal Request Pro | L1 HR AI Specialist<br>Productivity Assistants for HR<br>Custom Skills and Agents (Now Assist) |
@@ -41,18 +41,17 @@ Chaque cellule indique uniquement ce que ce niveau **ajoute**. Chaque niveau inc
 | **Hardware Asset Management** | Non confirmé | Non confirmé | Non confirmé (la page officielle liste des fonctionnalités sans indiquer de niveau) |
 | **Field Service Management** | — | AI Agents for Field Service<br>Intelligent Scheduling and Dispatch<br>Dispatcher Workspace<br>Mobile Technician and Manager Experiences<br>Planned Work Management<br>Smart Assessments<br>Parts and Inventory<br>Contractor Management | Schedule Optimization<br>Workforce Optimization |
 
-## À savoir
+## Ce qu'il faut savoir
 
-- **Clients ITSM Pro :** Problem, Change et Major Incident se trouvent désormais dans Advanced et non plus dans le niveau d'entrée. DevOps Change Velocity, qui faisait partie d'ITSM Pro, est désormais réservé à Prime.
-- **Seul Prime permet de créer des compétences et agents d'IA personnalisés.** Foundation et Advanced permettent de configurer les agents fournis par ServiceNow.
+- **Clients ITSM Pro :** Problem, Change et Major Incident se trouvent désormais dans Advanced et non plus dans le niveau d'entrée. DevOps Change Velocity, auparavant inclus dans ITSM Pro, est désormais réservé à Prime.
+- **Seul Prime permet de créer des compétences et des agents d'IA personnalisés.** Foundation et Advanced permettent de configurer les agents fournis par ServiceNow.
 - **SKU combinés :** ESM Foundation associe ITSM Foundation à une suite métier de base, licenciée par utilisateur. ServiceOps Advanced et Prime associent ITSM et ITOM sur un modèle de crédits partagé (1 crédit équivaut à 1 unité d'abonnement ITOM, et 10 crédits équivalent à 1 fulfiller ITSM). Des SKU ITSM et ITOM distincts restent disponibles.
 - **Option ITSM Prime :** les clients CSM Prime et Industry Prime peuvent ajouter l'IA ITSM de niveau Prime sans acheter une pile ITSM complète.
-- **Security Operations :** les niveaux de SIR et de VR sont des décisions indépendantes ; il est donc tout à fait valable de les combiner, par exemple SIR Prime avec VR Advanced.
-- **Tarification :** ServiceNow ne publie aucune grille tarifaire. Le cabinet de conseil Redress Compliance fait état de contrats comparés autour de 70 à 100 $ par utilisateur et par mois pour Foundation, et de 160 à 200 $ ou plus pour Prime. Il s'agit d'estimations de tiers.
+- **Security Operations :** les niveaux SIR et VR sont des décisions indépendantes ; il est donc tout à fait valable de les combiner, par exemple SIR Prime avec VR Advanced.
 
 ## Réserves
 
-Les listes de modules proviennent des pages de tarification de ServiceNow, à l'exception de Vulnerability Response, qui provient d'un article de la communauté ServiceNow. Hardware Asset Management n'a pas de répartition par niveau confirmée. Je n'ai pas trouvé de listes par niveau pour TPRM, Workplace Service Delivery, Legal Service Delivery ou Telecom. Vos droits dépendent de votre bon de commande : vérifiez donc tout élément sur lequel vous vous appuyez auprès de votre équipe commerciale ServiceNow. Les niveaux d'IRM ont en outre été étendus au T3 2026 ; vérifiez donc les droits en vigueur.
+Les listes de modules proviennent des pages tarifaires de ServiceNow, à l'exception de Vulnerability Response, qui provient d'un article de la communauté ServiceNow. Hardware Asset Management n'a pas de répartition par niveau confirmée. Il n'existe pas de listes par niveau pour TPRM, Workplace Service Delivery, Legal Service Delivery ni Telecom. Les droits dépendent de votre bon de commande ; confirmez donc tout élément sur lequel vous vous appuyez auprès de votre équipe ServiceNow. Les niveaux IRM ont par ailleurs été étendus au troisième trimestre 2026 : vérifiez donc vos droits actuels.
 
 ## Sources
 
@@ -70,4 +69,3 @@ Les listes de modules proviennent des pages de tarification de ServiceNow, à l'
 - [April 2026 ITOM licensing model (ServiceNow Community)](https://www.servicenow.com/community/architect-articles/navigating-the-april-2026-servicenow-itom-licensing-model/ta-p/3555121)
 - [April 2026 CSM packaging redesign (ServiceNow Community)](https://www.servicenow.com/community/architect-articles/april-2026-servicenow-csm-license-packaging-redesign-what/ta-p/3562359)
 - [SecOps 2026 packaging guide (ServiceNow Community)](https://www.servicenow.com/community/secops-articles/servicenow-secops-2026-packaging-guide-for-cisos/ta-p/3568678)
-- [ServiceNow ITSM pricing in 2026 (Redress Compliance)](https://redresscompliance.com/servicenow-itsm-pricing-2026)

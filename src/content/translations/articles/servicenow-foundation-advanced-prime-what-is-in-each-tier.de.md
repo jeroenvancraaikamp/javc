@@ -1,14 +1,14 @@
 ---
-title: "ServiceNow Foundation, Advanced und Prime: Was in welcher Stufe enthalten ist, pro Produkt"
+title: "ServiceNow Foundation, Advanced und Prime: Was jede Stufe enthält, pro Produkt"
 excerpt: "Im April 2026 hat ServiceNow seine fünf bisherigen Pakete durch Foundation, Advanced und Prime ersetzt. Diese Übersicht zeigt Produkt für Produkt, welche Module in welcher Stufe enthalten sind."
-source: "4d8a602107d1b776"
+source: "1ec89407de9b7cee"
 ---
 
-Am 9. April 2026 hat ServiceNow seine fünf bisherigen Pakete (Standard, Pro, Pro Plus, Enterprise und Enterprise Plus) durch drei KI-native Stufen ersetzt: **Foundation**, **Advanced** und **Prime**. Die alten SKUs wurden Berichten zufolge zum 1. Juli 2026 aus dem Verkauf genommen, sodass alle seitdem angebotenen Verlängerungen auf den neuen Stufen basieren. Laufende Verträge behalten ihre bisherigen SKUs bis zur Verlängerung.
+Am 9. April **Foundation**, **Advanced** und **Prime**. Die bisherigen SKUs wurden Berichten zufolge zum 1. Juli 2026 aus dem Verkauf genommen, sodass jede seitdem angebotene Verlängerung auf den neuen Stufen basiert. Laufende Verträge behalten ihre bisherigen SKUs bis zur Verlängerung.
 
 ## Was alle Stufen gemeinsam haben
 
-- Now Assist, die Moveworks-Ebene (EmployeeWorks), Workflow Data Fabric (Basisversion) und AI Control Tower sind in jeder Stufe enthalten und werden nicht mehr als Add-ons verkauft.
+- Now Assist, die Moveworks-Ebene (EmployeeWorks), Workflow Data Fabric (Basis) und AI Control Tower sind in jeder Stufe enthalten, statt als Add-ons verkauft zu werden.
 - Virtual-Agent-Konversationen sind unbegrenzt.
 - Die KI-Nutzung wird in „Assists“ gemessen, und jede Stufe hat ein eigenes Assist-Kontingent.
 - RaptorDB Standard ist in jeder Stufe enthalten.
@@ -16,19 +16,19 @@ Am 9. April 2026 hat ServiceNow seine fünf bisherigen Pakete (Standard, Pro, Pr
 ## Wie sich die Stufen allgemein unterscheiden
 
 | Stufe | KI-Modell | Kurz gesagt |
-|---|---|---|
+| --- | --- | --- |
 | Foundation | Assistiert | KI-Skills und Routine-KI-Agenten, sofort einsatzbereit konfiguriert |
 | Advanced | Agentisch | Agentische Workflows, die ganze Workflow-Schritte an der Seite Ihrer Mitarbeitenden übernehmen |
 | Prime | Autonom | KI-Spezialisten sowie das Recht, eigene KI-Skills und Agenten zu entwickeln |
 
-Nicht jedes Produkt hat alle drei Stufen. ITOM, CSM, SPM, SAM und FSM haben keine Foundation-Stufe, sodass Kunden, die für diese Produkte bisher Standard oder Pro nutzten, mit Advanced beginnen.
+Nicht jedes Produkt hat alle drei Stufen. ITOM, CSM, SPM, SAM und FSM haben keine Foundation-Stufe, sodass Kunden, die für diese Produkte bisher Standard oder Pro nutzten, bei Advanced einsteigen.
 
 ## Module pro Produkt und Stufe
 
-Jede Zelle listet nur, was die jeweilige Stufe **zusätzlich** enthält. Jede Stufe umfasst außerdem alles aus der Stufe links davon. Ein Strich bedeutet, dass es für das Produkt keine solche Stufe gibt.
+Jede Zelle listet nur auf, was die jeweilige Stufe **zusätzlich** enthält. Jede Stufe umfasst außerdem alles aus der Stufe links davon. Ein Strich bedeutet, dass das Produkt diese Stufe nicht hat.
 
 | Produkt | Foundation | Advanced | Prime |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **ITSM** | Incident Management Basic<br>Request Management<br>Asset and Cost Management<br>Virtual Agent<br>Predictive Intelligence<br>Workflow Data Fabric<br>AI Control Tower<br>Otto for ITSM Foundation<br>Moveworks Core | Major Incident and On-Call Management<br>Change Management<br>Problem Management<br>AI Voice Agents<br>Platform Analytics Advanced<br>Process Mining<br>Digital Portfolio Management<br>Walk-up (laut Community-Artikel) | L1 IT Service Desk AI Specialist<br>LEAP<br>AI Agent and Skill Creation<br>Digital Product Release<br>DevOps Change Velocity |
 | **ITOM** | — | Discovery<br>Service Mapping<br>Certificate Inventory and Management<br>AI Agent Topology Mapping<br>Now Assist for ITOM (Advanced)<br>API Insights<br>LEAP<br>Cloud Account Management | AI Specialists<br>Event Management<br>Metric Intelligence<br>Health Log Analytics<br>Now Assist for ITOM (Prime)<br>Service Observability<br>Service Reliability Management<br>Synthetic Monitoring |
 | **CSM** | — | Agentic Workflows for Customer Service<br>Otto<br>Customer and Partner Portals<br>Case Management and Playbooks<br>CSM Configurable Workspace<br>Advanced Work Assignment<br>Partner and Outsourced Provider Management<br>CRM Foundation | AI Specialists<br>Workforce Optimization |
@@ -43,16 +43,15 @@ Jede Zelle listet nur, was die jeweilige Stufe **zusätzlich** enthält. Jede St
 
 ## Wissenswertes
 
-- **ITSM-Pro-Kunden:** Problem, Change und Major Incident gehören nun zu Advanced und nicht mehr zur Einstiegsstufe. DevOps Change Velocity, früher Teil von ITSM Pro, ist jetzt exklusiv in Prime enthalten.
-- **Nur Prime erlaubt eigene KI-Skills und Agenten.** In Foundation und Advanced können Sie die von ServiceNow bereitgestellten Agenten konfigurieren.
-- **Kombinierte SKUs:** ESM Foundation kombiniert ITSM Foundation mit einer zentralen Business-Suite, lizenziert pro Benutzer. ServiceOps Advanced und Prime kombinieren ITSM und ITOM auf Basis eines gemeinsamen Credit-Modells (1 Credit entspricht 1 ITOM-Subscription-Unit, 10 Credits entsprechen 1 ITSM-Fulfiller). Separate ITSM- und ITOM-SKUs bleiben weiterhin erhältlich.
+- **ITSM-Pro-Kunden:** Problem, Change und Major Incident gehören jetzt zu Advanced und nicht mehr zur Einstiegsstufe. DevOps Change Velocity, zuvor Teil von ITSM Pro, ist jetzt Prime vorbehalten.
+- **Nur mit Prime können Sie eigene KI-Skills und Agenten entwickeln.** In Foundation und Advanced konfigurieren Sie die von ServiceNow bereitgestellten Agenten.
+- **Kombinierte SKUs:** ESM Foundation kombiniert ITSM Foundation mit einer zentralen Business-Suite, lizenziert pro Nutzer. ServiceOps Advanced und Prime kombinieren ITSM und ITOM in einem gemeinsamen Credit-Modell (1 Credit entspricht 1 ITOM-Subscription-Einheit, 10 Credits entsprechen 1 ITSM-Fulfiller). Separate ITSM- und ITOM-SKUs bleiben weiterhin erhältlich.
 - **ITSM-Prime-Add-on:** Kunden von CSM Prime und Industry Prime können KI auf ITSM-Prime-Niveau hinzubuchen, ohne einen vollständigen ITSM-Stack zu kaufen.
-- **Security Operations:** Die Stufen von SIR und VR sind voneinander unabhängige Entscheidungen. Eine Kombination, etwa SIR Prime mit VR Advanced, ist daher zulässig.
-- **Preise:** ServiceNow veröffentlicht keine Preisliste. Der Berater Redress Compliance nennt verglichene Abschlüsse von etwa 70 bis 100 US-Dollar pro Benutzer und Monat für Foundation und 160 bis 200 US-Dollar oder mehr für Prime. Dabei handelt es sich um Schätzungen Dritter.
+- **Security Operations:** Die Stufen von SIR und VR sind voneinander unabhängige Entscheidungen, daher ist eine Kombination, zum Beispiel SIR Prime mit VR Advanced, zulässig.
 
-## Hinweise
+## Einschränkungen
 
-Die Modullisten stammen von den eigenen Preisseiten von ServiceNow, mit Ausnahme von Vulnerability Response, das aus einem ServiceNow-Community-Artikel stammt. Für Hardware Asset Management gibt es keine bestätigte Aufschlüsselung nach Stufen. Für TPRM, Workplace Service Delivery, Legal Service Delivery und Telecom habe ich keine Stufenlisten gefunden. Welche Leistungen Ihnen zustehen, hängt von Ihrem Order Form ab. Lassen Sie daher alles, worauf Sie sich stützen, mit Ihrem ServiceNow-Account-Team bestätigen. Die IRM-Stufen wurden außerdem im dritten Quartal 2026 erweitert, prüfen Sie also den aktuellen Leistungsumfang.
+Die Modullisten stammen von den Preisseiten von ServiceNow selbst, mit Ausnahme von Vulnerability Response, das aus einem ServiceNow-Community-Artikel stammt. Für Hardware Asset Management gibt es keine bestätigte Aufschlüsselung nach Stufen. Für TPRM, Workplace Service Delivery, Legal Service Delivery und Telecom liegen keine Stufenlisten vor. Die Berechtigungen hängen von Ihrem Order Form ab; bestätigen Sie daher alles, worauf Sie sich verlassen, mit Ihrem ServiceNow-Account-Team. Die IRM-Stufen wurden zudem im dritten Quartal 2026 erweitert, prüfen Sie daher die aktuelle Berechtigung.
 
 ## Quellen
 
@@ -70,4 +69,3 @@ Die Modullisten stammen von den eigenen Preisseiten von ServiceNow, mit Ausnahme
 - [April 2026 ITOM licensing model (ServiceNow Community)](https://www.servicenow.com/community/architect-articles/navigating-the-april-2026-servicenow-itom-licensing-model/ta-p/3555121)
 - [April 2026 CSM packaging redesign (ServiceNow Community)](https://www.servicenow.com/community/architect-articles/april-2026-servicenow-csm-license-packaging-redesign-what/ta-p/3562359)
 - [SecOps 2026 packaging guide (ServiceNow Community)](https://www.servicenow.com/community/secops-articles/servicenow-secops-2026-packaging-guide-for-cisos/ta-p/3568678)
-- [ServiceNow ITSM pricing in 2026 (Redress Compliance)](https://redresscompliance.com/servicenow-itsm-pricing-2026)
