@@ -1,5 +1,147 @@
 [
   {
+    "date": "2026-12-10",
+    "checked": 40,
+    "confirmed": 23,
+    "unverified": 5,
+    "updated": [
+      {
+        "id": "20cc3e3811a8a996",
+        "name": "Bee360",
+        "change": "Replaced the LinkedIn source with the producer's own site, which describes IT strategy, enterprise architecture and financial management in one platform."
+      },
+      {
+        "id": "20ea9f312ab9a763",
+        "name": "Splunk IT Service Intelligence (ITSI)",
+        "change": "The product is still offered on splunk.com, so the vendor URL now points to Splunk's own site instead of the Cisco home page."
+      },
+      {
+        "id": "1e30043977436516",
+        "name": "boost.ai",
+        "change": "Switched the source to the producer's site; boost.ai is now being acquired by Automation Anywhere, with the deal expected to close in Q4 2026."
+      },
+      {
+        "id": "1ec002f94e8a516d",
+        "name": "Varonis Data Security Platform",
+        "change": "Replaced the FedRAMP marketplace source with Varonis's own platform page and added security and governance categories."
+      },
+      {
+        "id": "1d2d15d76632315c",
+        "name": "Mend AppSec",
+        "was": "Mend AppSec Platform",
+        "change": "Product is now branded 'Mend AppSec'; page confirms SAST, SCA and container scanning with shared policy and reachability-based prioritization."
+      },
+      {
+        "id": "1d3c429cfed6f447",
+        "name": "Luminance",
+        "change": "The cited legal-ai-software page now redirects to the homepage, which describes a Contract Intelligence Platform; description and source adjusted."
+      },
+      {
+        "id": "1d6a54cf5a71d06d",
+        "name": "Phoenix Security Platform",
+        "change": "Description reworded to match the producer page, which stresses aggregating AppSec and cloud findings and prioritizing by threat intelligence, business context and network location."
+      },
+      {
+        "id": "20f966c3aa53edec",
+        "name": "Apache Superset",
+        "change": "Product is active and the description matches the project site; url now points to the Superset site instead of the generic Apache foundation page."
+      },
+      {
+        "id": "3fd72e9338c70aca",
+        "name": "Desigo CC",
+        "change": "Rewrote the description to match Siemens' wording, which does not mention data analysis or scaling, and added the property and facility subcategory because this is a building management system."
+      },
+      {
+        "id": "4a7dff13d9822f27",
+        "name": "Vertice",
+        "change": "Vertice now presents itself as an AI-driven indirect procurement platform; the old SaaS procurement URL redirects to the indirect procurement page, so I updated the description and source."
+      },
+      {
+        "id": "bed0f5044a7753ad",
+        "name": "Arista CloudVision",
+        "change": "Switched the source to Arista's own CloudVision white paper, which supports the description, replacing a Gartner reviews page."
+      },
+      {
+        "id": "c33e6deebf65a263",
+        "name": "Cisco Meraki Dashboard",
+        "change": "Replaced the third-party source with Meraki's own site, which describes the dashboard."
+      }
+    ],
+    "added": [
+      {
+        "id": "cf4ef9f8c33f05a9",
+        "name": "SAP BusinessObjects Business Intelligence",
+        "vendor": "SAP",
+        "sub": "Business Intelligence & Analytics",
+        "change": "Widely used enterprise BI suite from SAP that is missing from the catalogue."
+      },
+      {
+        "id": "519fd7a799301a20",
+        "name": "ibi WebFOCUS Data & Analytics Platform",
+        "vendor": "Cloud Software Group (ibi)",
+        "sub": "Business Intelligence & Analytics",
+        "change": "Long-established BI and reporting product (WebFOCUS) that is not in the catalogue."
+      },
+      {
+        "id": "f90eb5bed4813993",
+        "name": "Yellowfin BI",
+        "vendor": "Yellowfin",
+        "sub": "Business Intelligence & Analytics",
+        "change": "Recognised embedded BI and dashboard product that is missing from the catalogue."
+      },
+      {
+        "id": "d67d1ab98082884d",
+        "name": "TensorFlow",
+        "vendor": "Google (TensorFlow open source project)",
+        "sub": "Data Science & Machine Learning Platforms",
+        "change": "Widely used ML framework and ecosystem missing from the data science platform subcategory."
+      },
+      {
+        "id": "9587ebab81754da1",
+        "name": "Comet",
+        "vendor": "Comet ML",
+        "sub": "Data Science & Machine Learning Platforms",
+        "change": "Recognised ML experiment tracking and model management platform missing from the catalogue."
+      },
+      {
+        "id": "e3eac7d006030e4e",
+        "name": "Lightning AI",
+        "vendor": "Lightning AI",
+        "sub": "Data Science & Machine Learning Platforms",
+        "change": "Popular ML development platform behind PyTorch Lightning missing from the catalogue."
+      },
+      {
+        "id": "d7237dcf4060d1bb",
+        "name": "ClickHouse Cloud",
+        "vendor": "ClickHouse, Inc.",
+        "sub": "Data Platforms & Governance",
+        "change": "Widely used columnar analytics warehouse engine and cloud service that was missing from the catalogue."
+      },
+      {
+        "id": "26c43b652e523a8e",
+        "name": "OpenText Analytics Database (Vertica)",
+        "vendor": "OpenText",
+        "sub": "Data Platforms & Governance",
+        "change": "Established analytical data warehouse (Vertica) not yet listed."
+      },
+      {
+        "id": "bc437292e081e786",
+        "name": "Pentaho Data Integration",
+        "vendor": "Hitachi Vantara",
+        "sub": "Data Platforms & Governance",
+        "change": "Well-known ETL/data integration product missing from the catalogue."
+      }
+    ],
+    "discontinued": [],
+    "errors": 0,
+    "searched": [
+      "Business Intelligence & Analytics",
+      "Data Platforms & Governance",
+      "Data Science & Machine Learning Platforms"
+    ],
+    "summary": "Checked 40 tools: 23 confirmed, 12 updated, 0 discontinued, 5 could not be verified. Searched Business Intelligence & Analytics, Data Platforms & Governance, Data Science & Machine Learning Platforms for missing products: 9 added."
+  },
+  {
     "date": "2026-12-09",
     "checked": 40,
     "confirmed": 22,
