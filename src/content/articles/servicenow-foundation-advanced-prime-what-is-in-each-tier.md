@@ -1,15 +1,18 @@
 ---
-title: "ServiceNow Foundation, Advanced and Prime: what is in each tier, per product"
+title: 'ServiceNow Foundation, Advanced and Prime: what is included in each tier, per product'
 date: 2026-12-10
 categories:
   - ServiceNow
-excerpt: "In April 2026 ServiceNow replaced its five legacy packages with Foundation, Advanced and Prime. This overview shows, product by product, which modules sit in which tier."
+excerpt: In April 2026 ServiceNow replaced its five legacy packages with Foundation, Advanced and Prime. This overview shows, product by product, which modules sit in which tier.
+image: ''
 readingTime: 5
 popular: false
 draft: false
+lang: en
+linkedin: ''
 ---
 
-On 9 April 2026 ServiceNow replaced its five legacy packages (Standard, Pro, Pro Plus, Enterprise and Enterprise Plus) with three AI-native tiers: **Foundation**, **Advanced** and **Prime**. Legacy SKUs reportedly went end-of-sale on 1 July 2026, so every renewal quoted since then is written on the new tiers. Contracts that are still mid-term keep their legacy SKUs until renewal.
+On 9 April **Foundation**, **Advanced** and **Prime**. Legacy SKUs reportedly went end-of-sale on 1 July 2026, so every renewal quoted since then is written on the new tiers. Contracts that are still mid-term keep their legacy SKUs until renewal.
 
 ## What every tier has in common
 
@@ -21,7 +24,7 @@ On 9 April 2026 ServiceNow replaced its five legacy packages (Standard, Pro, Pro
 ## How the tiers differ in general
 
 | Tier | AI model | In short |
-|---|---|---|
+| --- | --- | --- |
 | Foundation | Assisted | AI skills and routine AI agents, configured out of the box |
 | Advanced | Agentic | Agentic workflows that take over whole workflow steps next to your people |
 | Prime | Autonomous | AI specialists, plus the right to build your own custom AI skills and agents |
@@ -33,7 +36,7 @@ Not every product has all three tiers. ITOM, CSM, SPM, SAM and FSM have no Found
 Each cell lists only what that tier **adds**. Every tier also includes everything in the tier to its left. A dash means the product has no such tier.
 
 | Product | Foundation | Advanced | Prime |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **ITSM** | Incident Management Basic<br>Request Management<br>Asset and Cost Management<br>Virtual Agent<br>Predictive Intelligence<br>Workflow Data Fabric<br>AI Control Tower<br>Otto for ITSM Foundation<br>Moveworks Core | Major Incident and On-Call Management<br>Change Management<br>Problem Management<br>AI Voice Agents<br>Platform Analytics Advanced<br>Process Mining<br>Digital Portfolio Management<br>Walk-up (per community article) | L1 IT Service Desk AI Specialist<br>LEAP<br>AI Agent and Skill Creation<br>Digital Product Release<br>DevOps Change Velocity |
 | **ITOM** | — | Discovery<br>Service Mapping<br>Certificate Inventory and Management<br>AI Agent Topology Mapping<br>Now Assist for ITOM (Advanced)<br>API Insights<br>LEAP<br>Cloud Account Management | AI Specialists<br>Event Management<br>Metric Intelligence<br>Health Log Analytics<br>Now Assist for ITOM (Prime)<br>Service Observability<br>Service Reliability Management<br>Synthetic Monitoring |
 | **CSM** | — | Agentic Workflows for Customer Service<br>Otto<br>Customer and Partner Portals<br>Case Management and Playbooks<br>CSM Configurable Workspace<br>Advanced Work Assignment<br>Partner and Outsourced Provider Management<br>CRM Foundation | AI Specialists<br>Workforce Optimization |
@@ -48,16 +51,15 @@ Each cell lists only what that tier **adds**. Every tier also includes everythin
 
 ## Things worth knowing
 
-- **ITSM Pro customers:** Problem, Change and Major Incident now sit in Advanced rather than in the entry tier. DevOps Change Velocity, which used to be part of ITSM Pro, is now exclusive to Prime.
+- **ITSM Pro customers:** Problem, Change and Major Incident now sit in Advanced rather than in the entry tier. DevOps Change Velocity, previously part of ITSM Pro, is now exclusive to Prime.
 - **Only Prime lets you build custom AI skills and agents.** Foundation and Advanced let you configure the agents ServiceNow supplies.
 - **Combined SKUs:** ESM Foundation combines ITSM Foundation with a core business suite, licensed per user. ServiceOps Advanced and Prime combine ITSM and ITOM on a shared credit model (1 credit equals 1 ITOM subscription unit, and 10 credits equal 1 ITSM fulfiller). Separate ITSM and ITOM SKUs remain available.
 - **ITSM Prime add-on:** CSM Prime and Industry Prime customers can add Prime-level ITSM AI without buying a full ITSM stack.
 - **Security Operations:** SIR and VR tiers are independent decisions, so mixing, for example SIR Prime with VR Advanced, is valid.
-- **Pricing:** ServiceNow publishes no price list. Advisor Redress Compliance reports benchmarked deals of roughly $70 to $100 per user per month for Foundation and $160 to $200 or more for Prime. These are third-party estimates.
 
 ## Caveats
 
-The module lists come from ServiceNow's own pricing pages, except Vulnerability Response, which comes from a ServiceNow community article. Hardware Asset Management has no confirmed tier breakdown. I did not find tier lists for TPRM, Workplace Service Delivery, Legal Service Delivery or Telecom. What you are entitled to depends on your order form, so confirm anything you rely on with your ServiceNow account team. The IRM tiers were also expanded in Q3 2026, so check the current entitlement.
+The module lists come from ServiceNow's own pricing pages, except Vulnerability Response, which comes from a ServiceNow community article. Hardware Asset Management has no confirmed tier breakdown. There are no tier lists for TPRM, Workplace Service Delivery, Legal Service Delivery or Telecom. Entitlements depend on your order form, so confirm anything you rely on with your ServiceNow account team. The IRM tiers were also expanded in Q3 2026, so check the current entitlement.
 
 ## Sources
 
@@ -75,4 +77,3 @@ The module lists come from ServiceNow's own pricing pages, except Vulnerability 
 - [April 2026 ITOM licensing model (ServiceNow Community)](https://www.servicenow.com/community/architect-articles/navigating-the-april-2026-servicenow-itom-licensing-model/ta-p/3555121)
 - [April 2026 CSM packaging redesign (ServiceNow Community)](https://www.servicenow.com/community/architect-articles/april-2026-servicenow-csm-license-packaging-redesign-what/ta-p/3562359)
 - [SecOps 2026 packaging guide (ServiceNow Community)](https://www.servicenow.com/community/secops-articles/servicenow-secops-2026-packaging-guide-for-cisos/ta-p/3568678)
-- [ServiceNow ITSM pricing in 2026 (Redress Compliance)](https://redresscompliance.com/servicenow-itsm-pricing-2026)
