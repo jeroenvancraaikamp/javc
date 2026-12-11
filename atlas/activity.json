@@ -1,5 +1,132 @@
 [
   {
+    "date": "2026-12-11",
+    "checked": 40,
+    "confirmed": 26,
+    "unverified": 5,
+    "updated": [
+      {
+        "id": "236a37e4c9852697",
+        "name": "Dragon1",
+        "change": "Platform page is live; replaced the quoted marketing sentence with a short paraphrase."
+      },
+      {
+        "id": "0e351632487e584f",
+        "name": "AWS Backup",
+        "change": "AWS now describes Backup as covering on-premises and self-managed workloads as well as AWS services, so the description was broadened."
+      },
+      {
+        "id": "18c40fb949906701",
+        "name": "JumpCloud Open Directory Platform",
+        "change": "Replaced the third-party source with JumpCloud's own Open Directory Platform page, which describes a unified directory for identity, access and device management."
+      },
+      {
+        "id": "2506f6ee246caee5",
+        "name": "Continuous Delivery Director",
+        "change": "Replaced the quoted description with a paraphrase and pointed the source to Broadcom's TechDocs page."
+      },
+      {
+        "id": "257ae701c3d56342",
+        "name": "Asset Vision Suite",
+        "change": "Replaced the truncated quote with a paraphrase and used a source page I found in search results."
+      },
+      {
+        "id": "24b1893bb8b2e48e",
+        "name": "BoostSecurity",
+        "change": "Switched the source to the producer's supply chain security page; BoostSecurity is still offered and now also covers AI-native ASPM."
+      },
+      {
+        "id": "24df530e319695f0",
+        "name": "AWS CloudFormation",
+        "change": "Replaced the quoted whitepaper text with a paraphrase based on the product page and added the operations automation category."
+      },
+      {
+        "id": "25f549e191ebd0f9",
+        "name": "Vena",
+        "change": "Replaced the verbatim marketing tagline with a factual description of Vena as an Excel-based planning and close platform."
+      }
+    ],
+    "added": [
+      {
+        "id": "583036884a14d8c4",
+        "name": "Linkerd",
+        "vendor": "Linkerd project (Cloud Native Computing Foundation; originated by Buoyant)",
+        "sub": "API Gateways & Service Connectivity",
+        "change": "Widely used CNCF service mesh that is missing, even though Istio and Envoy are already listed."
+      },
+      {
+        "id": "240085f019481564",
+        "name": "HashiCorp Consul",
+        "vendor": "HashiCorp (IBM)",
+        "sub": "API Gateways & Service Connectivity",
+        "change": "Well-known service connectivity and mesh product that is missing from the subcategory."
+      },
+      {
+        "id": "651807969de715ae",
+        "name": "KrakenD",
+        "vendor": "KrakenD (Lura Project / KrakenD.io)",
+        "sub": "API Gateways & Service Connectivity",
+        "change": "Recognised open-source API gateway that is missing from the catalogue."
+      },
+      {
+        "id": "ce0f6c371b84d9e7",
+        "name": "Micronaut Framework",
+        "vendor": "Micronaut project (Object Computing / Micronaut Foundation)",
+        "sub": "Application Servers & Runtimes",
+        "change": "Widely used JVM microservice framework and runtime, missing from the catalogue (Quarkus and Spring Boot are already listed)."
+      },
+      {
+        "id": "891f71c077d598ef",
+        "name": "Deno",
+        "vendor": "Deno Land Inc",
+        "sub": "Application Servers & Runtimes",
+        "change": "Recognised server-side JavaScript/TypeScript runtime and alternative to Node.js, which is already listed."
+      },
+      {
+        "id": "e5aca6605d38d4cd",
+        "name": "Eclipse Vert.x",
+        "vendor": "Eclipse Foundation (Vert.x project)",
+        "sub": "Application Servers & Runtimes",
+        "change": "Well-known reactive JVM application runtime that is missing from the catalogue."
+      },
+      {
+        "id": "e99c6f52a3fc0e05",
+        "name": "VMware Tanzu GemFire",
+        "vendor": "Broadcom (VMware Tanzu)",
+        "sub": "Caches & In-memory Data Stores",
+        "change": "Widely used enterprise in-memory data grid (Apache Geode-based) missing from the cache category."
+      },
+      {
+        "id": "b87f44bd9d5e8568",
+        "name": "Infinispan",
+        "vendor": "Infinispan community (Red Hat sponsored)",
+        "sub": "Caches & In-memory Data Stores",
+        "change": "Well-known open source data grid and cache, also the basis of Red Hat Data Grid, missing from the catalogue."
+      },
+      {
+        "id": "dcf44b7708c49329",
+        "name": "Garnet",
+        "vendor": "Microsoft Research",
+        "sub": "Caches & In-memory Data Stores",
+        "change": "Notable Redis-compatible open source cache store from Microsoft not yet listed."
+      }
+    ],
+    "discontinued": [
+      {
+        "id": "25ba3f843f272c2e",
+        "name": "Tanzu Observability",
+        "change": "Broadcom announced end of life for Tanzu Observability (Wavefront), with the service no longer provided after 31 October 2025."
+      }
+    ],
+    "errors": 0,
+    "searched": [
+      "API Gateways & Service Connectivity",
+      "Application Servers & Runtimes",
+      "Caches & In-memory Data Stores"
+    ],
+    "summary": "Checked 40 tools: 26 confirmed, 8 updated, 1 discontinued, 5 could not be verified. Searched API Gateways & Service Connectivity, Application Servers & Runtimes, Caches & In-memory Data Stores for missing products: 9 added."
+  },
+  {
     "date": "2026-12-10",
     "checked": 40,
     "confirmed": 23,

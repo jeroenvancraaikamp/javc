@@ -119,73 +119,73 @@
       "year": 2026,
       "publishedAt": "2026-11-12",
       "url": "https://www.gartner.com/en/documents/8625433",
-      "checkedAt": "2026-12-06"
+      "checkedAt": "2026-12-11"
     },
     "Data Integration Tools": {
       "year": 2026,
       "publishedAt": "2026-11-02",
       "url": "https://www.informatica.com/blogs/2026-gartner-magic-quadrant-for-data-integration-tools-salesforce-informatica-is-recognized-as-a-leader-for-the-21st-consecutive-time.html",
-      "checkedAt": "2026-12-06"
+      "checkedAt": "2026-12-11"
     },
     "Master Data Management Solutions": {
       "year": 2026,
       "publishedAt": "2026-04-06",
       "url": "https://www.reltio.com/resources/blog/2026-gartner-magic-quadrant-mdm/",
-      "checkedAt": "2026-12-06"
+      "checkedAt": "2026-12-11"
     },
     "Cloud Operational Database Management Systems": {
       "year": 2026,
       "publishedAt": "2026-11-12",
       "url": "https://cloud.google.com/blog/products/databases/2026-gartner-mq-cloud-operational-databases-management-systems",
-      "checkedAt": "2026-12-06"
+      "checkedAt": "2026-12-11"
     },
     "Strategic Cloud Platform Services": {
       "year": 2026,
       "publishedAt": "2026-09-01",
       "url": "https://www.oracle.com/cloud/gartner-mq-strategic-cloud-platform-services-leader/",
-      "checkedAt": "2026-12-06"
+      "checkedAt": "2026-12-11"
     },
     "Container Management": {
       "year": 2026,
       "publishedAt": "2026-09-02",
       "url": "https://aws.amazon.com/blogs/containers/aws-named-a-leader-in-the-2026-gartner-magic-quadrant-for-container-management/",
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-11"
     },
     "Distributed Hybrid Infrastructure": {
       "year": 2026,
       "publishedAt": "2026-09-07",
       "url": "https://azure.microsoft.com/en-us/blog/microsoft-recognized-as-a-leader-in-the-2026-gartner-magic-quadrant-for-distributed-hybrid-infrastructure/",
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-11"
     },
     "Enterprise Storage Platforms": {
       "year": 2026,
       "publishedAt": "2026-08-19",
       "url": "https://www.gartner.com/en/documents/8278621",
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-11"
     },
     "Backup and Data Protection Platforms": {
       "year": 2026,
       "publishedAt": "2026-06-29",
       "url": "https://www.gartner.com/en/documents/8068265",
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-11"
     },
     "Enterprise Wired and Wireless LAN": {
       "year": 2026,
       "publishedAt": "2026-05-18",
       "url": "https://www.gartner.com/en/documents/7860081",
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-11"
     },
     "Managed Network Services": {
       "year": 2026,
       "publishedAt": "2026-04-13",
       "url": "https://systaltech.com/insights/2026-gartner-magic-quadrant-for-managed-network-services/",
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-11"
     },
     "Endpoint Protection": {
       "year": 2026,
       "publishedAt": "2026-05-26",
       "url": "https://www.gartner.com/en/documents/7913209",
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-11"
     },
     "Network Detection and Response": {
       "year": 2026,
