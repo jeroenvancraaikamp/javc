@@ -13,7 +13,8 @@ legal: false
 
 **2025-2027, Stater Amersfoort (Mortgage Services)**
 
--   ServiceNow Expert for the implementation of CMDB/CSDM, ITOM. SOC2 Certification
+- Policy Enforcer for Stater's Asset & Configuration Management Policy
+- ServiceNow Expert for the implementation of CMDB/CSDM, ITOM. 
 
 **2024-2025, Brenntag Amsterdam (Global Chemical Company)**
 
