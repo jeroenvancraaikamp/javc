@@ -67,6 +67,10 @@ Onderaan iedere mailing vindt u de mogelijkheid om uw gegevens aan te passen of 
 
 Als u uw gegevens aan wilt passen of uzelf uit onze bestanden wilt laten halen, kunt u contact met ons op nemen. Zie onderstaande contactgegevens.
 
+#### Taalvoorkeur
+
+Bij uw eerste bezoek kiezen wij de taal van de website (Nederlands, Duits, Frans of Engels) aan de hand van de taal van uw browser en het land van waaruit u de website bezoekt. Kiest u zelf een taal met de vlaggetjes bovenaan, dan bewaren wij die keuze in het cookie *javc_lang* (een jaar geldig), zodat de website daarna in die taal blijft. Dit cookie bevat alleen de taalcode en wordt niet voor iets anders gebruikt.
+
 #### Cookies uitzetten
 
 De meeste browsers zijn standaard ingesteld om cookies te accepteren, maar u kunt uw browser opnieuw instellen om alle cookies te weigeren of om aan te geven wanneer een cookie wordt verzonden. Het is echter mogelijk dat sommige functies en ““services, op onze en andere websites, niet correct functioneren als cookies zijn uitgeschakeld in uw browser.
