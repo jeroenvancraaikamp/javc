@@ -1,14 +1,15 @@
 ---
 title: "Projecten/Opdrachten"
 menu: "Projecten/Opdrachten"
-source: "7f6134de0ea5df1a"
+source: "f83559fc4a12344b"
 ---
 
 ## Projecten/Opdrachten:
 
 **2025-2027, Stater Amersfoort (hypotheekdienstverlener)**
 
--   ServiceNow-expert voor de implementatie van CMDB/CSDM en ITOM. SOC2-certificering
+- Policy Enforcer voor Staters Asset & Configuration Management Policy
+- ServiceNow-expert voor de implementatie van CMDB/CSDM en ITOM. 
 
 **2024-2025, Brenntag Amsterdam (wereldwijd chemiebedrijf)**
 
@@ -22,9 +23,9 @@ source: "7f6134de0ea5df1a"
 
 -   Programmamanager ServiceNow (IT Asset Management en IT Operations Management)
 
-**2021-2022, Inter IKEA Group (houdstermaatschappij van IKEA)**
+**2021-2022, Inter IKEA Group (holdingmaatschappij van IKEA)**
 
--   Platform Manager ServiceNow
+-   Platformmanager ServiceNow
 
 **2019-2021, Digital Realty / Interxion (wereldwijd datacenteraanbieder)**
 
@@ -41,8 +42,8 @@ source: "7f6134de0ea5df1a"
 -   Chief Product Owner ServiceNow (Shared/Group Services)
 -   Product owner ServiceNow Agile/Backlog Mngt (Retail Banking, IT)
 -   Product owner ServiceNow voor Private Cloud (IT Infra Services)
--   Manager van het expertteam IT4IT (Retail Banking, IT)
--   Programmamanager implementatie van HP's uCMDB (Proc. Auth.)
+-   Manager Expertteam IT4IT (Retail Banking, IT)
+-   Programmamanager, implementatie van HP's uCMDB (Proc. Auth.)
 -   Enterprise Process Owner voor ITIL Configuration Mngt (Proc. Auth.)
 -   Managementconsultant ITIL Configuration Mngt (Retail Banking, IT)
 
@@ -57,7 +58,7 @@ source: "7f6134de0ea5df1a"
 -   Manager Customer Services EMEA
 -   Service Marketing Manager EMEA
 -   Programmamanager Voice over IP voor diverse klanten in EMEA
--   Programmamanager uitrol kabelnetwerk in Frankrijk en Ierland
+-   Programmamanager, uitrol kabelnetwerk in Frankrijk en Ierland
 
 **1997-1998, Intercai/StrICT (adviesbureau)**
 
@@ -72,7 +73,7 @@ source: "7f6134de0ea5df1a"
 
 -   Businessconsultant voor KPN's Corporate Account Group
 -   Manager Operations, Voice Response & Operator Services
--   Projectmanager Operator & Credit Card Calling Services
+-   Projectmanager, Operator & Credit Card Calling Services
 -   Software engineer, Ericsson openbare telefooncentrale
 
 **MEER DETAILS VIND JE OP** [**MIJN LINKEDIN-PROFIEL**](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwj8rtCpvPb6AhU4_7sIHTimBKwQFnoECAkQAQ&url=https%3A%2F%2Fnl.linkedin.com%2Fin%2Fjeroenvancraaikamp&usg=AOvVaw3_ZDpR5u9OUD93fTYea_cN)
