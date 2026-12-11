@@ -1,0 +1,184 @@
+---
+// Submitting vendor websites to the IT4ESM Atlas (/it4esm-atlas/add/ and its translations), only for the editor who is
+// signed in to the CMS (its GitHub token in localStorage, as for the bin on the Atlas cards). The page commits
+// atlas/submissions/<UTC time>-<random>.json to main through the GitHub API; that starts the GitHub Action
+// "Add vendors to the IT4ESM Atlas" (scripts/atlas-add-vendors.mjs), which adds the vendors' products straight away.
+// The page follows that run and then shows the result from atlas/submissions-log.json. The submission being followed
+// is kept in sessionStorage, because the page reloads itself when a new version of the site goes live
+// (src/scripts/publish-status.ts).
+import Base from '../layouts/Base.astro';
+import { url, langOf } from '../i18n';
+import { ATLAS_TEXT, ADD_TEXT } from '../data/atlas-text';
+
+const lang = langOf(Astro.url.pathname);
+const TEXT = ADD_TEXT[lang];
+const config = { text: TEXT, atlas: url(lang, '/it4esm-atlas/') };
+---
+<Base title={`${TEXT.title} · IT4ESM Atlas`} pageTitle={TEXT.title} crumbs={[{ label: 'IT4ESM Atlas', href: url(lang, '/it4esm-atlas/') }, { label: TEXT.title }]} noindex translated chat={false}>
+  <div class="wrap page-body atlas-add">
+    <h1>IT4ESM Atlas · {TEXT.title}</h1>
+    <p id="add-signin" class="muted" set:html={TEXT.signIn} />
+    <div id="add-box" hidden>
+      <p>{TEXT.intro}</p>
+      <form id="add-form">
+        <label for="add-urls">{TEXT.label}</label>
+        <textarea id="add-urls" rows="6" spellcheck="false" placeholder="https://www.example.com"></textarea>
+        <button type="submit" id="add-submit">{TEXT.submit}</button>
+      </form>
+      <div id="add-status" class="add-status" role="status" aria-live="polite"></div>
+    </div>
+    <p><a class="atlas-back" href={url(lang, '/it4esm-atlas/')}>← {ATLAS_TEXT[lang].backToAtlas}</a> · <a href={url(lang, '/it4esm-atlas/changes/')}>{TEXT.changes}</a></p>
+  </div>
+  <script type="application/json" id="add-config" is:inline set:html={JSON.stringify(config)}></script>
+</Base>
+
+<script>
+  const REPO = 'jeroenvancraaikamp/javc';
+  const WORKFLOW = 'atlas-submissions.yml';
+  const KEY = 'atlas-add'; // the submission being followed, in sessionStorage
+  const POLL = 10_000;
+  const cfg = JSON.parse(document.getElementById('add-config')!.textContent!);
+  const T = cfg.text;
+  const $ = (id: string) => document.getElementById(id) as any;
+  const esc = (s: string) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const ghToken = () => { try { return JSON.parse(localStorage.getItem('sveltia-cms.user') || '{}').token || ''; } catch { return ''; } };
+
+  type Result = { url: string; added?: { id: string; name: string; vendor: string }[]; skipped?: string[]; error?: string };
+  type Entry = { id: string; urls: string[]; results: Result[]; error?: string };
+  type Pending = { id: string; sha: string; at: number; result?: Entry; done?: number };
+  const load = (): Pending | null => { try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch { return null; } };
+  const save = (p: Pending | null) => (p ? sessionStorage.setItem(KEY, JSON.stringify(p)) : sessionStorage.removeItem(KEY));
+
+  async function api(path: string, init: RequestInit = {}, accept = 'application/vnd.github+json') {
+    const res = await fetch(`https://api.github.com/${path}`, { cache: 'no-store', ...init, headers: { authorization: 'Bearer ' + ghToken(), accept, ...init.headers } });
+    if (!res.ok) {
+      let msg = `${res.status}`;
+      try { msg += ' ' + ((await res.json()).message ?? ''); } catch { /* no JSON */ }
+      const err = new Error(msg.trim()) as Error & { status?: number };
+      err.status = res.status;
+      throw err;
+    }
+    return accept.includes('raw') ? res.text() : res.json();
+  }
+
+  const status = (html: string, state: '' | 'busy' | 'error' | 'done' = '') => { const s = $('add-status'); s.innerHTML = html; s.dataset.state = state; };
+  const busy = (on: boolean) => { $('add-submit').disabled = on; $('add-urls').disabled = on; };
+
+  // The URLs in the textarea: https only, without duplicates, at most 10.
+  function parse(): string[] {
+    const lines = ($('add-urls').value as string).split('\n').map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) throw new Error(T.empty);
+    const bad = lines.filter((l) => { try { const u = new URL(l); return u.protocol !== 'https:' || !u.hostname.includes('.') || !!u.username || !!u.password; } catch { return true; } });
+    if (bad.length) throw new Error(`${T.notHttps} ${bad.join(', ')}`);
+    const urls = [...new Set(lines.map((l) => new URL(l).href))];
+    if (urls.length > 10) throw new Error(T.tooMany);
+    return urls;
+  }
+
+  async function submit(e: Event) {
+    e.preventDefault();
+    let urls: string[];
+    try { urls = parse(); } catch (err: any) { status(esc(err.message), 'error'); return; }
+    busy(true);
+    status(esc(T.saving), 'busy');
+    try {
+      const login = (await api('user')).login;
+      const now = new Date();
+      const rand = Array.from(crypto.getRandomValues(new Uint8Array(3)), (b) => b.toString(16).padStart(2, '0')).join('');
+      const id = `${now.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z')}-${rand}`;
+      const body = JSON.stringify({ urls, submittedAt: now.toISOString(), submittedBy: login }, null, 2) + '\n';
+      const content = btoa(String.fromCharCode(...new TextEncoder().encode(body)));
+      const res = await api(`repos/${REPO}/contents/atlas/submissions/${id}.json`, {
+        method: 'PUT',
+        body: JSON.stringify({ message: `IT4ESM Atlas: submit ${urls.length} vendor website${urls.length === 1 ? '' : 's'}`, content, branch: 'main' }),
+      });
+      save({ id, sha: res.commit.sha, at: Date.now() });
+      $('add-urls').value = '';
+      follow();
+    } catch (err: any) {
+      busy(false);
+      status(`${esc(T.failed)} ${esc(err.message)}`, 'error');
+    }
+  }
+
+  function showResult(entry: Entry) {
+    const atlas = (name: string) => `${cfg.atlas}?q=${encodeURIComponent(name)}`;
+    const parts = (entry.results ?? []).map((r) => {
+      const added = r.added ?? [];
+      return `<li><b>${esc(r.url)}</b>` +
+        (r.error ? `<div class="add-error">${esc(T.error)} ${esc(r.error)}</div>` : '') +
+        (added.length ? `<div>${esc(T.added)}: ${added.map((t) => `<a href="${esc(atlas(t.name))}">${esc(t.name)}</a>`).join(', ')}</div>` : r.error ? '' : `<div class="muted">${esc(T.nothing)}</div>`) +
+        (r.skipped?.length ? `<div class="muted">${esc(T.skipped)} ${r.skipped.map(esc).join(', ')}</div>` : '') +
+        '</li>';
+    });
+    const any = (entry.results ?? []).some((r) => r.added?.length);
+    status(`<p><b>${esc(T.done)}</b></p>` + (entry.error ? `<p class="add-error">${esc(entry.error)}</p>` : '') +
+      `<ul>${parts.join('')}</ul>` + (any ? `<p class="muted">${esc(T.live)}</p>` : '') +
+      `<p><button type="button" id="add-again">${esc(T.again)}</button></p>`, 'done');
+    $('add-again').addEventListener('click', () => { save(null); status(''); busy(false); $('add-urls').focus(); });
+  }
+
+  // Follows the submission: the result in atlas/submissions-log.json once it is there, until then the state of the run.
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  async function follow() {
+    clearTimeout(timer);
+    const p = load();
+    if (!p) { busy(false); return; }
+    busy(true);
+    if (p.result) { showResult(p.result); return; }
+    const runLink = (run: any) => (run ? ` <a href="${esc(run.html_url)}" target="_blank" rel="noopener">${esc(T.viewRun)}</a>` : '');
+    let run: any;
+    try {
+      const log: Entry[] = JSON.parse(await api(`repos/${REPO}/contents/atlas/submissions-log.json?ref=main`, {}, 'application/vnd.github.raw+json').catch((err) => { if (err.status === 404) return '[]'; throw err; }));
+      const entry = log.find((x) => x.id === p.id);
+      if (entry) { save({ ...p, result: entry }); showResult(entry); return; }
+      run = (await api(`repos/${REPO}/actions/workflows/${WORKFLOW}/runs?head_sha=${p.sha}&per_page=1`)).workflow_runs?.[0];
+    } catch (err: any) {
+      // A network or API hiccup: say so and keep trying.
+      status(`${esc(T.failed)} ${esc(err.message)}`, 'error');
+      timer = setTimeout(follow, POLL * 3);
+      return;
+    }
+    if (Date.now() - p.at > 60 * 60_000) { status(esc(T.timeout) + runLink(run), 'error'); save(null); busy(false); return; }
+    if (!run) status(esc(T.waiting), 'busy');
+    else if (run.status === 'in_progress') status(esc(T.running) + runLink(run), 'busy');
+    else if (run.status !== 'completed') status(esc(Date.now() - Date.parse(run.created_at) > 60_000 ? T.queued : T.waiting) + runLink(run), 'busy');
+    else if (run.conclusion === 'cancelled') status(esc(T.cancelled) + runLink(run), 'busy');
+    else if (run.conclusion !== 'success') { status(esc(T.runFailed) + runLink(run), 'error'); save(null); busy(false); return; }
+    else {
+      // The run finished but its result is not on main yet (its commit may still be on its way): wait up to 3 minutes.
+      const done = p.done ?? Date.now();
+      if (!p.done) save({ ...p, done });
+      if (Date.now() - done > 3 * 60_000) { status(esc(T.timeout) + runLink(run), 'error'); save(null); busy(false); return; }
+      status(esc(T.running) + runLink(run), 'busy');
+    }
+    timer = setTimeout(follow, POLL);
+  }
+
+  function init() {
+    const on = !!ghToken();
+    $('add-signin').hidden = on;
+    $('add-box').hidden = !on;
+    if (on) follow();
+  }
+  $('add-form').addEventListener('submit', submit);
+  addEventListener('storage', (e) => { if (e.key === null || e.key === 'sveltia-cms.user') init(); });
+  init();
+</script>
+
+<style is:global>
+  .atlas-add h1 { margin: 0 0 8px; font-size: 30px; }
+  .atlas-add form { display: grid; gap: 8px; max-width: 720px; margin: 16px 0; }
+  .atlas-add label { font-weight: 600; }
+  .atlas-add textarea { font: 15px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 10px; border: 1px solid var(--line); border-radius: 4px; resize: vertical; }
+  .atlas-add button { justify-self: start; padding: 8px 18px; border: 0; border-radius: 4px; background: var(--accent); color: #fff; font-weight: 600; cursor: pointer; }
+  .atlas-add button:disabled { opacity: .6; cursor: default; }
+  .atlas-add .add-status { max-width: 720px; font-size: 15px; line-height: 1.6; }
+  .atlas-add .add-status:not(:empty) { border: 1px solid var(--line); border-radius: 4px; padding: 12px 16px; margin-bottom: 20px; }
+  .atlas-add .add-status[data-state='error'], .atlas-add .add-error { color: #b32d2e; }
+  .atlas-add .add-status ul { margin: 0; padding-left: 18px; }
+  .atlas-add .add-status li { margin-bottom: 8px; }
+  .atlas-add .add-status p { margin: 0 0 8px; }
+  .atlas-add .muted { color: var(--muted); }
+  .atlas-add .atlas-back { font-weight: 600; }
+</style>

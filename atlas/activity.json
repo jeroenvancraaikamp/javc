@@ -109,6 +109,76 @@
         "vendor": "Microsoft Research",
         "sub": "Caches & In-memory Data Stores",
         "change": "Notable Redis-compatible open source cache store from Microsoft not yet listed."
+      },
+      {
+        "id": "09a3bec4730a4437",
+        "name": "Serval",
+        "vendor": "Serval",
+        "sub": "IT Service Management & Support",
+        "change": "AI-native ITSM platform with agents that resolve employee requests, missing from the IT service management subcategory."
+      },
+      {
+        "id": "e4c81bf4c67659ea",
+        "name": "Atomicwork",
+        "vendor": "Atomicwork",
+        "sub": "IT Service Management & Support",
+        "change": "AI-native ITSM and ESM platform built around a conversational assistant, missing from the IT service management subcategory."
+      },
+      {
+        "id": "a705caa774176b00",
+        "name": "Leena AI",
+        "vendor": "Leena AI",
+        "sub": "IT Service Management & Support",
+        "change": "Widely used agentic AI employee assistant for IT, HR and finance that was missing."
+      },
+      {
+        "id": "5f42b076f74963e1",
+        "name": "Ravenna",
+        "vendor": "Ravenna",
+        "sub": "IT Service Management & Support",
+        "change": "Slack-native internal help desk with AI agents, missing from the IT service management subcategory."
+      },
+      {
+        "id": "539fda3209a9cfac",
+        "name": "DevRev",
+        "vendor": "DevRev",
+        "sub": "Customer Service",
+        "change": "AI-native support and product platform, missing from the customer service subcategory."
+      },
+      {
+        "id": "77dfa090d4a4ea60",
+        "name": "Siit",
+        "vendor": "Siit",
+        "sub": "IT Service Management & Support",
+        "change": "AI service desk for internal teams in Slack and Teams, missing from the IT service management subcategory."
+      },
+      {
+        "id": "44929873538cfbf3",
+        "name": "Rezolve.ai",
+        "vendor": "Rezolve.ai",
+        "sub": "IT Service Management & Support",
+        "change": "Vendor named in the 2026 Gartner Magic Quadrant for AI Applications in ITSM that was missing from the catalogue."
+      },
+      {
+        "id": "d1781171b59df2f5",
+        "name": "Console",
+        "vendor": "Console",
+        "sub": "IT Service Management & Support",
+        "change": "AI agent for IT requests and access management, missing from the IT service management subcategory."
+      },
+      {
+        "id": "1a7447e48d4f5d57",
+        "name": "Unthread",
+        "vendor": "Unthread",
+        "sub": "IT Service Management & Support",
+        "change": "Slack-native AI help desk for internal and customer support, missing from the catalogue."
+      },
+      {
+        "id": "bca7df79f63654c7",
+        "name": "Thena",
+        "vendor": "Thena",
+        "sub": "Customer Service",
+        "change": "Slack-native B2B customer support platform, missing from the customer service subcategory."
       }
     ],
     "discontinued": [
@@ -124,7 +194,7 @@
       "Application Servers & Runtimes",
       "Caches & In-memory Data Stores"
     ],
-    "summary": "Checked 40 tools: 26 confirmed, 8 updated, 1 discontinued, 5 could not be verified. Searched API Gateways & Service Connectivity, Application Servers & Runtimes, Caches & In-memory Data Stores for missing products: 9 added."
+    "summary": "Checked 40 tools: 26 confirmed, 8 updated, 1 discontinued, 5 could not be verified. Searched API Gateways & Service Connectivity, Application Servers & Runtimes, Caches & In-memory Data Stores for missing products: 9 added. Added by hand: 10 AI service management tools."
   },
   {
     "date": "2026-12-10",

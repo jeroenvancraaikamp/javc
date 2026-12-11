@@ -105,3 +105,40 @@ export const ARCHIVE_TEXT = {
   fr: { title: 'Retirer de l’Atlas', confirm: 'Retirer « {name} » de l’IT4ESM Atlas ? Il est archivé et ne sera pas rajouté par la mise à jour quotidienne.', failed: 'Le produit n’a pas pu être retiré. Reconnectez-vous et réessayez.' },
   de: { title: 'Aus dem Atlas entfernen', confirm: '„{name}“ aus dem IT4ESM Atlas entfernen? Es wird archiviert und vom täglichen Update nicht erneut hinzugefügt.', failed: 'Das Produkt konnte nicht entfernt werden. Bitte melden Sie sich erneut an und versuchen Sie es noch einmal.' },
 };
+
+// The page where the signed-in editor submits vendor websites (/it4esm-atlas/add/, src/views/AtlasAdd.astro); the
+// GitHub Action "Add vendors to the IT4ESM Atlas" (scripts/atlas-add-vendors.mjs) adds their products.
+export const ADD_TEXT = {
+  en: {
+    title: 'Add vendors', intro: 'Paste the websites of one or more vendors, one per line. Claude reads each site and adds the products that belong in the Atlas and are not in it yet. They go live straight away; remove unwanted ones with the bin on their card.',
+    signIn: 'Only for the editor: <a href="/admin/">sign in</a>, then open this page again.', label: 'Vendor websites (https, one per line, at most 10)', submit: 'Submit',
+    empty: 'Enter at least one website.', notHttps: 'Not a valid https address:', tooMany: 'At most 10 websites at a time.', failed: 'Submitting failed:',
+    saving: 'Submitting…', waiting: 'Submitted. Waiting for the update to start…', queued: 'Waiting for another Atlas update to finish…', running: 'Reading the vendor websites… This usually takes a few minutes.',
+    cancelled: 'This run was replaced by a newer one, which also processes this submission…', runFailed: 'The update failed. See the run on GitHub:', timeout: 'No result yet after an hour. Check the run on GitHub:', viewRun: 'view run',
+    done: 'Done.', added: 'Added', nothing: 'Nothing new found.', skipped: 'Already in the Atlas:', error: 'Could not be read:', live: 'New products appear on the site after the next deploy, in a few minutes.', again: 'Submit more websites', changes: 'Daily updates',
+  },
+  nl: {
+    title: 'Leveranciers toevoegen', intro: 'Plak de websites van een of meer leveranciers, één per regel. Claude leest elke site en voegt de producten toe die in de Atlas horen en er nog niet in staan. Ze staan direct online; verwijder ongewenste producten met de prullenbak op hun kaart.',
+    signIn: 'Alleen voor de redacteur: <a href="/admin/">log in</a> en open deze pagina daarna opnieuw.', label: 'Websites van leveranciers (https, één per regel, maximaal 10)', submit: 'Versturen',
+    empty: 'Vul minstens één website in.', notHttps: 'Geen geldig https-adres:', tooMany: 'Maximaal 10 websites tegelijk.', failed: 'Versturen mislukt:',
+    saving: 'Versturen…', waiting: 'Verstuurd. Wachten tot de update start…', queued: 'Wachten tot een andere Atlas-update klaar is…', running: 'De websites van de leveranciers worden gelezen… Dit duurt meestal een paar minuten.',
+    cancelled: 'Deze run is vervangen door een nieuwere, die deze inzending ook verwerkt…', runFailed: 'De update is mislukt. Bekijk de run op GitHub:', timeout: 'Na een uur nog geen resultaat. Bekijk de run op GitHub:', viewRun: 'run bekijken',
+    done: 'Klaar.', added: 'Toegevoegd', nothing: 'Niets nieuws gevonden.', skipped: 'Al in de Atlas:', error: 'Kon niet worden gelezen:', live: 'Nieuwe producten verschijnen op de site na de volgende publicatie, binnen enkele minuten.', again: 'Meer websites insturen', changes: 'Dagelijkse updates',
+  },
+  fr: {
+    title: 'Ajouter des éditeurs', intro: 'Collez les sites web d’un ou plusieurs éditeurs, un par ligne. Claude lit chaque site et ajoute les produits qui ont leur place dans l’Atlas et n’y figurent pas encore. Ils sont publiés immédiatement ; retirez ceux qui ne conviennent pas avec la corbeille de leur fiche.',
+    signIn: 'Réservé à l’éditeur : <a href="/admin/">connectez-vous</a>, puis rouvrez cette page.', label: 'Sites web des éditeurs (https, un par ligne, 10 au maximum)', submit: 'Envoyer',
+    empty: 'Saisissez au moins un site web.', notHttps: 'Adresse https non valide :', tooMany: '10 sites web au maximum à la fois.', failed: 'L’envoi a échoué :',
+    saving: 'Envoi…', waiting: 'Envoyé. En attente du démarrage de la mise à jour…', queued: 'En attente de la fin d’une autre mise à jour de l’Atlas…', running: 'Lecture des sites des éditeurs… Cela prend généralement quelques minutes.',
+    cancelled: 'Cette exécution a été remplacée par une plus récente, qui traite aussi cet envoi…', runFailed: 'La mise à jour a échoué. Voir l’exécution sur GitHub :', timeout: 'Toujours pas de résultat après une heure. Voir l’exécution sur GitHub :', viewRun: 'voir l’exécution',
+    done: 'Terminé.', added: 'Ajoutés', nothing: 'Rien de nouveau trouvé.', skipped: 'Déjà dans l’Atlas :', error: 'Lecture impossible :', live: 'Les nouveaux produits apparaissent sur le site après la prochaine publication, d’ici quelques minutes.', again: 'Envoyer d’autres sites', changes: 'Mises à jour quotidiennes',
+  },
+  de: {
+    title: 'Anbieter hinzufügen', intro: 'Fügen Sie die Websites eines oder mehrerer Anbieter ein, eine pro Zeile. Claude liest jede Website und fügt die Produkte hinzu, die in den Atlas gehören und dort noch fehlen. Sie sind sofort online; entfernen Sie unerwünschte mit dem Papierkorb auf ihrer Karte.',
+    signIn: 'Nur für den Redakteur: <a href="/admin/">melden Sie sich an</a> und öffnen Sie diese Seite dann erneut.', label: 'Websites der Anbieter (https, eine pro Zeile, höchstens 10)', submit: 'Absenden',
+    empty: 'Geben Sie mindestens eine Website ein.', notHttps: 'Keine gültige https-Adresse:', tooMany: 'Höchstens 10 Websites auf einmal.', failed: 'Senden fehlgeschlagen:',
+    saving: 'Wird gesendet…', waiting: 'Gesendet. Warten auf den Start des Updates…', queued: 'Warten, bis ein anderes Atlas-Update fertig ist…', running: 'Die Websites der Anbieter werden gelesen… Das dauert meist einige Minuten.',
+    cancelled: 'Dieser Lauf wurde durch einen neueren ersetzt, der diese Einsendung ebenfalls verarbeitet…', runFailed: 'Das Update ist fehlgeschlagen. Siehe den Lauf auf GitHub:', timeout: 'Nach einer Stunde noch kein Ergebnis. Siehe den Lauf auf GitHub:', viewRun: 'Lauf ansehen',
+    done: 'Fertig.', added: 'Hinzugefügt', nothing: 'Nichts Neues gefunden.', skipped: 'Bereits im Atlas:', error: 'Konnte nicht gelesen werden:', live: 'Neue Produkte erscheinen nach der nächsten Veröffentlichung auf der Website, in wenigen Minuten.', again: 'Weitere Websites einsenden', changes: 'Tägliche Updates',
+  },
+};
