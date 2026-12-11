@@ -58,6 +58,35 @@ function browserLang(request) {
   return m ? m[1].toLowerCase() : '';
 }
 
+// Chinese visitors are not counted (Jeroen, 2026-12-11: the statistics were polluted by fake visits from bots):
+// visitors from China, browsers with Chinese anywhere in their language list, and chat questions in Chinese.
+// Visitors whose first browser language is Chinese are already turned away by worker/index.js (blockedLanguage).
+const CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
+export function chineseVisitor(request) {
+  return request.cf?.country === 'CN' || /(^|,)\s*zh\b/i.test(request.headers.get('accept-language') || '');
+}
+
+// Once: delete everything already logged for Chinese visitors (called by the cron trigger; atlas_state key 'purged_cn' marks it done).
+// Page views: from China, with Chinese as browser language, or on the former Chinese pages under /cn/,
+// plus all other page views of those visitors on the same day (a visitor is one IP address + browser + day).
+const PURGE_KEY = 'purged_cn_1';
+export async function purgeChinese(env) {
+  const d = await db(env);
+  if (!d) return;
+  await d.prepare('CREATE TABLE IF NOT EXISTS atlas_state (key TEXT PRIMARY KEY, value TEXT)').run();
+  if (await d.prepare('SELECT 1 FROM atlas_state WHERE key = ?').bind(PURGE_KEY).first()) return;
+  const hitCn = "country = 'CN' OR blang = 'zh' OR path = '/cn' OR path LIKE '/cn/%'";
+  const res = await d.batch([
+    d.prepare(`DELETE FROM hits WHERE ${hitCn} OR visitor IN (SELECT visitor FROM hits WHERE ${hitCn})`),
+    d.prepare("DELETE FROM chats WHERE country = 'CN' OR question GLOB '*[㐀-鿿]*'"),
+    d.prepare("DELETE FROM exports WHERE country = 'CN'"),
+    d.prepare("DELETE FROM probes WHERE country = 'CN'"),
+  ]);
+  const n = res.map((r) => r.meta?.changes ?? 0);
+  await d.prepare('INSERT INTO atlas_state (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value')
+    .bind(PURGE_KEY, JSON.stringify({ at: new Date().toISOString(), hits: n[0], chats: n[1], exports: n[2], probes: n[3] })).run();
+}
+
 // Site language from the path: Dutch under /nl/, French under /fr/, German under /de/, English everywhere else.
 // (Old visits to the former Chinese pages under /cn/ count as English.)
 const SITE_LANGS = ['en', 'nl', 'fr', 'de'];
@@ -70,7 +99,7 @@ export async function logHit(request, env) {
   const host = new URL(request.url).host;
   // Ignore bots, other sites, and Jeroen himself (cookie set when /stats is opened).
   if (request.method !== 'POST' || BOT.test(ua) || !origin || new URL(origin).host !== host
-    || /(^|;\s*)javc_me=1/.test(request.headers.get('cookie') || '')) return new Response(null, { status: 204 });
+    || /(^|;\s*)javc_me=1/.test(request.headers.get('cookie') || '') || chineseVisitor(request)) return new Response(null, { status: 204 });
   const d = await db(env);
   if (!d) return new Response(null, { status: 204 });
   let b = {};
@@ -92,7 +121,7 @@ export async function logExport(request, env) {
   const ua = request.headers.get('user-agent') || '';
   const origin = request.headers.get('origin');
   if (request.method !== 'POST' || BOT.test(ua) || !origin || new URL(origin).host !== new URL(request.url).host
-    || /(^|;\s*)javc_me=1/.test(request.headers.get('cookie') || '')) return new Response(null, { status: 204 });
+    || /(^|;\s*)javc_me=1/.test(request.headers.get('cookie') || '') || chineseVisitor(request)) return new Response(null, { status: 204 });
   const d = await db(env);
   if (!d) return new Response(null, { status: 204 });
   let b = {};
@@ -126,6 +155,7 @@ export function isSuspicious(path) {
 
 export async function logProbe(env, request, status) {
   if (/(^|;\s*)javc_me=1/.test(request.headers.get('cookie') || '')) return; // Jeroen himself
+  if (chineseVisitor(request)) return; // not counted, see chineseVisitor
   const url = new URL(request.url);
   const path = (url.pathname + url.search).slice(0, 300);
   const kind = isSuspicious(path) || !['GET', 'HEAD'].includes(request.method) ? 'probe' : 'notfound';
@@ -170,6 +200,7 @@ export async function logContact(env, request, { name, email, phone, message, la
 // The answer, page language, earlier messages in the conversation, place and IP address are kept for the "Chat conversations"
 // page, to spot misuse such as prompt injection; the IP address is wiped after PROBE_DAYS days (see cleanProbes).
 export async function logChat(env, request, { question, answer = '', lang = '', turns = 0, model, sources, ms, ok }) {
+  if (chineseVisitor(request) || CJK.test(question)) return; // not counted, see chineseVisitor
   const d = await db(env).catch((err) => console.error('stats db', err));
   if (!d) return;
   await d.prepare('INSERT INTO chats (ts, day, question, model, sources, ms, ok, country, answer, lang, turns, city, ip) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')

@@ -10,7 +10,7 @@ import KNOWLEDGE from './knowledge.json';
 import WP_IDS from './wp-ids.json';
 // Large PNG pictures that were turned into much smaller JPGs (old path -> new path), so old links keep working.
 import IMAGE_RENAMES from './image-renames.json';
-import { logHit, logExport, logChat, logContact, logProbe, cleanProbes, statsData } from './stats.js';
+import { logHit, logExport, logChat, logContact, logProbe, cleanProbes, purgeChinese, statsData } from './stats.js';
 import { turnstileConfig, humanCheck, tooFast } from './turnstile.js';
 import { contactMail } from '../scripts/atlas-mail.mjs';
 import { subscribe, confirm, unsubscribe, sendUpdates } from './atlas-subscribers.js';
@@ -394,5 +394,7 @@ export default {
     ctx.waitUntil(notifyMqUpdates(env).catch((err) => console.error('mq updates', err)));
     // Once an hour: delete logged hack attempts older than 30 days.
     if (new Date(event.scheduledTime).getUTCMinutes() === 0) ctx.waitUntil(cleanProbes(env).catch((err) => console.error('clean probes', err)));
+    // Once: delete the statistics of Chinese visitors logged before they were left out (see purgeChinese in worker/stats.js).
+    ctx.waitUntil(purgeChinese(env).catch((err) => console.error('purge cn', err)));
   },
 };
