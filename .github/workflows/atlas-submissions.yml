@@ -1,0 +1,57 @@
+name: Add vendors to the IT4ESM Atlas
+
+# When the editor submits vendor websites on /it4esm-atlas/add/, the page commits atlas/submissions/<time>-<random>.json
+# to main. This reads each website with Claude and web search (scripts/atlas-add-vendors.mjs), adds the products that
+# belong in the Atlas and are not in it yet, records them in today's report (atlas/activity.json) and the result per
+# submission (atlas/submissions-log.json, shown on the page), deletes the submission and commits to main, which
+# publishes the new tools. Same concurrency group as the nightly "Update IT4ESM Atlas", so they never write at the
+# same time; a submission made while that runs waits for it. Needs the repository secret ANTHROPIC_API_KEY.
+on:
+  push:
+    branches: [main]
+    paths: ['atlas/submissions/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atlas-update
+  cancel-in-progress: false
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Add the products of the submitted vendor websites
+        run: node scripts/atlas-add-vendors.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Check that the site still builds
+        run: node scripts/build-atlas.mjs
+      - name: Commit the update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Same loop as "Update IT4ESM Atlas": tools removed on the site while this ran (the bin on a card) stay
+          # removed; on a clash with such a change the version of this run wins, which already contains it.
+          git add -A atlas/
+          git diff --cached --quiet && echo "Nothing to commit" && exit 0
+          git commit -m "IT4ESM Atlas: add products of submitted vendor websites"
+          for i in 1 2 3; do
+            git fetch origin main
+            git show origin/main:atlas/tools.json > "$RUNNER_TEMP/main-tools.json"
+            node scripts/atlas-keep-removed.mjs "$RUNNER_TEMP/main-tools.json" && git commit -q --amend --no-edit -a
+            git pull --rebase -X theirs origin main && git push && exit 0
+            git rebase --abort 2>/dev/null || true; sleep 5
+          done
+          exit 1
