@@ -59,28 +59,30 @@ function browserLang(request) {
 }
 
 // Chinese visitors are not counted (Jeroen, 2026-12-11: the statistics were polluted by fake visits from bots):
-// visitors from China, browsers with Chinese anywhere in their language list, and chat questions in Chinese.
+// visitors from China (incl. Hong Kong and Macau), browsers with Chinese anywhere in their language list, and chat questions in Chinese.
 // Visitors whose first browser language is Chinese are already turned away by worker/index.js (blockedLanguage).
+const CHINA = ['CN', 'HK', 'MO'];
 const CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
 export function chineseVisitor(request) {
-  return request.cf?.country === 'CN' || /(^|,)\s*zh\b/i.test(request.headers.get('accept-language') || '');
+  return CHINA.includes(request.cf?.country) || /(^|,)\s*zh\b/i.test(request.headers.get('accept-language') || '');
 }
 
 // Once: delete everything already logged for Chinese visitors (called by the cron trigger; atlas_state key 'purged_cn' marks it done).
 // Page views: from China, with Chinese as browser language, or on the former Chinese pages under /cn/,
 // plus all other page views of those visitors on the same day (a visitor is one IP address + browser + day).
-const PURGE_KEY = 'purged_cn_1';
+const PURGE_KEY = 'purged_cn_2'; // _2: Hong Kong and Macau added
 export async function purgeChinese(env) {
   const d = await db(env);
   if (!d) return;
   await d.prepare('CREATE TABLE IF NOT EXISTS atlas_state (key TEXT PRIMARY KEY, value TEXT)').run();
   if (await d.prepare('SELECT 1 FROM atlas_state WHERE key = ?').bind(PURGE_KEY).first()) return;
-  const hitCn = "country = 'CN' OR blang = 'zh' OR path = '/cn' OR path LIKE '/cn/%'";
+  const cn = "country IN ('CN', 'HK', 'MO')";
+  const hitCn = `${cn} OR blang = 'zh' OR path = '/cn' OR path LIKE '/cn/%'`;
   const res = await d.batch([
     d.prepare(`DELETE FROM hits WHERE ${hitCn} OR visitor IN (SELECT visitor FROM hits WHERE ${hitCn})`),
-    d.prepare("DELETE FROM chats WHERE country = 'CN' OR question GLOB '*[㐀-鿿]*'"),
-    d.prepare("DELETE FROM exports WHERE country = 'CN'"),
-    d.prepare("DELETE FROM probes WHERE country = 'CN'"),
+    d.prepare(`DELETE FROM chats WHERE ${cn} OR question GLOB '*[㐀-鿿]*'`),
+    d.prepare(`DELETE FROM exports WHERE ${cn}`),
+    d.prepare(`DELETE FROM probes WHERE ${cn}`),
   ]);
   const n = res.map((r) => r.meta?.changes ?? 0);
   await d.prepare('INSERT INTO atlas_state (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value')
