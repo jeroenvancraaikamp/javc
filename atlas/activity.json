@@ -1,5 +1,163 @@
 [
   {
+    "date": "2026-12-12",
+    "checked": 40,
+    "confirmed": 25,
+    "unverified": 0,
+    "updated": [
+      {
+        "id": "268b0495d16d6301",
+        "name": "Buildkite",
+        "was": "BuildKite",
+        "change": "Corrected the product name spelling to Buildkite; the description still matches the product."
+      },
+      {
+        "id": "278e7d7b3563372a",
+        "name": "Smartsheet",
+        "change": "Replaced the verbatim marketing quote with a short paraphrase based on the current Smartsheet platform page."
+      },
+      {
+        "id": "2814a648fce1376b",
+        "name": "Opsera",
+        "change": "Opsera now sits on opsera.ai and is positioned as an AI-driven governed software delivery (software factory) platform rather than a Unified DevOps platform."
+      },
+      {
+        "id": "2826fc38d41a10a6",
+        "name": "Gemini Enterprise Agent Platform (formerly Vertex AI)",
+        "was": "Vertex AI",
+        "change": "Google rebranded Vertex AI as Gemini Enterprise Agent Platform in April 2026, and the old docs URL now redirects to the Gemini platform docs."
+      },
+      {
+        "id": "283e75f1447f3699",
+        "name": "IBM Maximo IT (formerly IBM Control Desk)",
+        "change": "Control Desk 7.6.1 base support ended 30 Sep 2025, with dual-support entitlement ending 30 Dec 2026; the sourceUrl and note are refined."
+      },
+      {
+        "id": "2875669fe3d2008c",
+        "name": "Censys Attack Surface Management",
+        "change": "Replaced the marketing-style description with a factual one and a more specific source page from the Censys documentation."
+      },
+      {
+        "id": "2889100945f07abe",
+        "name": "OneSource Virtual (OSV)",
+        "change": "Rewrote the description in neutral, factual wording. OSV is a Workday-focused services and technology provider, not a standalone software product."
+      },
+      {
+        "id": "28b926d9f17de2a5",
+        "name": "BambooHR",
+        "change": "Replaced the promotional description with a factual one; BambooHR is still offered as an HR platform that now includes payroll, benefits and AI features."
+      },
+      {
+        "id": "28c2cb6cefe6878c",
+        "name": "Sauce Labs",
+        "change": "Moved the source to Sauce Labs' own product page; the platform is still offered, with real and virtual device clouds, AI test authoring and visual testing."
+      },
+      {
+        "id": "2c8a1d9ccbc29769",
+        "name": "Infor Human Resources",
+        "change": "The Infor page now redirects to a new Human Resources URL and describes AI-powered cloud HR software, so I updated the URLs and description."
+      },
+      {
+        "id": "2c8d877ee261edae",
+        "name": "USU SAM for SAP Software",
+        "change": "The description was a verbatim quote, so I replaced it with a paraphrase based on USU's announcement of SAP clean-core certification."
+      },
+      {
+        "id": "2927017be1d62296",
+        "name": "DeskCenter Management Suite",
+        "change": "mosaic IT GmbH acquired the Deskcenter brand and products from Deskcenter AG in an asset purchase and now develops them, so vendor, url and source were updated."
+      },
+      {
+        "id": "2dcd9247451844cf",
+        "name": "Ivanti License Optimizer (Legacy)",
+        "change": "Description was a verbatim quote; rewrote it as a paraphrase and used an Ivanti page that describes the product. The Ivanti pages I found still describe it as a current product."
+      },
+      {
+        "id": "2e05598947fb76f9",
+        "name": "Pingdom",
+        "change": "Replaced the quoted description with a paraphrase and pointed the source to the Pingdom product page, which describes the SolarWinds Pingdom service."
+      },
+      {
+        "id": "2e5afbac680a3dc5",
+        "name": "Firstup",
+        "change": "Rewrote the marketing-style description as a factual paraphrase based on Firstup's company page."
+      }
+    ],
+    "added": [
+      {
+        "id": "b8227140fcfb15d8",
+        "name": "Amazon SNS (Simple Notification Service)",
+        "vendor": "Amazon Web Services",
+        "sub": "Communication & Messaging Servers",
+        "change": "Widely used AWS pub/sub messaging service that is missing next to Amazon SQS."
+      },
+      {
+        "id": "917057f9d31fc198",
+        "name": "Eclipse Mosquitto",
+        "vendor": "Eclipse Foundation",
+        "sub": "Communication & Messaging Servers",
+        "change": "Widely used open-source MQTT broker; no MQTT broker is in the category yet."
+      },
+      {
+        "id": "6c140e9d45b85a32",
+        "name": "Apache RocketMQ",
+        "vendor": "Apache Software Foundation",
+        "sub": "Communication & Messaging Servers",
+        "change": "Major Apache message broker and streaming platform not yet listed alongside Kafka, Pulsar and Artemis."
+      },
+      {
+        "id": "2fbbce41c1baacc3",
+        "name": "Elasticsearch",
+        "vendor": "Elastic",
+        "sub": "NoSQL & Document Databases",
+        "change": "Widely used document-oriented search and data engine that is missing from the NoSQL subcategory."
+      },
+      {
+        "id": "83b865c5c7b51c33",
+        "name": "Aerospike Database",
+        "vendor": "Aerospike",
+        "sub": "NoSQL & Document Databases",
+        "change": "Recognised key-value/multi-model NoSQL engine that is not yet in the catalogue."
+      },
+      {
+        "id": "d766d2dbcc710725",
+        "name": "Google Cloud Bigtable",
+        "vendor": "Google",
+        "sub": "NoSQL & Document Databases",
+        "change": "Major managed wide-column NoSQL service from Google Cloud that is missing from the catalogue."
+      },
+      {
+        "id": "9c14b5235c97f812",
+        "name": "Google Cloud SQL",
+        "vendor": "Google",
+        "sub": "Relational Database Management Systems",
+        "change": "Widely used managed relational database service from Google, missing from the catalogue (Spanner is listed, Cloud SQL is not)."
+      },
+      {
+        "id": "ac3694d21ba7358d",
+        "name": "TiDB",
+        "vendor": "PingCAP",
+        "sub": "Relational Database Management Systems",
+        "change": "Well-known open-source distributed SQL (NewSQL) database, a peer of the listed CockroachCB and YugabyteDB."
+      },
+      {
+        "id": "cb6edec28c7530ed",
+        "name": "Azure SQL Database",
+        "vendor": "Microsoft",
+        "sub": "Relational Database Management Systems",
+        "change": "Major managed relational database service from Microsoft, distinct from the listed on-premises SQL Server."
+      }
+    ],
+    "discontinued": [],
+    "errors": 0,
+    "searched": [
+      "Communication & Messaging Servers",
+      "NoSQL & Document Databases",
+      "Relational Database Management Systems"
+    ],
+    "summary": "Checked 40 tools: 25 confirmed, 15 updated, 0 discontinued, 0 could not be verified. Searched Communication & Messaging Servers, NoSQL & Document Databases, Relational Database Management Systems for missing products: 9 added."
+  },
+  {
     "date": "2026-12-11",
     "checked": 40,
     "confirmed": 26,
