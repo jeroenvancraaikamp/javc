@@ -47,43 +47,43 @@
       "year": 2026,
       "publishedAt": "2026-09-28",
       "url": "https://www.gartner.com/en/documents/8421913",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-14"
     },
     "API Management": {
       "year": 2026,
       "publishedAt": "2026-09-28",
       "url": "https://www.gartner.com/en/documents/8428713",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-14"
     },
     "Integration Platform as a Service": {
       "year": 2026,
       "publishedAt": "2026-03-16",
       "url": "https://www.gartner.com/en/documents/7591233",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-14"
     },
     "DevSecOps Platforms": {
       "year": 2026,
       "publishedAt": "2026-06-15",
       "url": "https://www.gartner.com/en/documents/7995637",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-14"
     },
     "Developer Productivity Insight Platforms": {
       "year": 2026,
       "publishedAt": "2026-05-05",
       "url": "https://www.gartner.com/en/documents/7804517",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-14"
     },
     "AI Application Development Platforms": {
       "year": 2026,
       "publishedAt": "2026-11-03",
       "url": "https://www.ibm.com/new/announcements/ibm-named-a-leader-in-the-2026-gartner-magic-quadrant-for-ai-application-development-platforms",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-14"
     },
     "Cloud-Native Application Platforms": {
       "year": 2026,
       "publishedAt": "2026-08-03",
       "url": "https://azure.microsoft.com/en-us/blog/microsoft-named-a-leader-in-the-2026-gartner-magic-quadrant-for-cloud-native-application-platforms/",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-14"
     },
     "AI Platforms for Data Science and Machine Learning": {
       "year": 2026,
@@ -293,31 +293,31 @@
       "year": 2026,
       "publishedAt": "2026-08-06",
       "url": "https://www.gartner.com/en/documents/8230961",
-      "checkedAt": "2026-12-09"
+      "checkedAt": "2026-12-14"
     },
     "Sales Performance Management": {
       "year": 2026,
       "publishedAt": "2026-07-06",
       "url": "https://www.gartner.com/en/documents/8100297",
-      "checkedAt": "2026-12-09"
+      "checkedAt": "2026-12-14"
     },
     "Financial Close and Consolidation Solutions": {
       "year": 2026,
       "publishedAt": "2026-03-09",
       "url": "https://www.gartner.com/en/documents/7561521",
-      "checkedAt": "2026-12-09"
+      "checkedAt": "2026-12-14"
     },
     "HCM Suites for 1,000+ Employee Enterprises": {
       "year": 2026,
       "publishedAt": "2026-08-31",
       "url": "https://www.gartner.com/en/documents/8319653",
-      "checkedAt": "2026-12-09"
+      "checkedAt": "2026-12-14"
     },
     "Source-to-Pay Suites": {
       "year": 2026,
       "publishedAt": "2026-01-21",
       "url": "https://www.gartner.com/en/documents/7337530",
-      "checkedAt": "2026-12-09"
+      "checkedAt": "2026-12-14"
     }
   },
   "updates": [
