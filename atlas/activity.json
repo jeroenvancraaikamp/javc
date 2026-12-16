@@ -1,5 +1,151 @@
 [
   {
+    "date": "2026-12-16",
+    "checked": 40,
+    "confirmed": 16,
+    "unverified": 11,
+    "updated": [
+      {
+        "id": "3ec6a6c463d0fe62",
+        "name": "ARIS",
+        "change": "Replaced the forum post with the Software AG ARIS platform page; the description now covers process analysis, automation, risk and compliance, and process mining."
+      },
+      {
+        "id": "3d0fa2d286d998b2",
+        "name": "IBM App Connect",
+        "change": "The description was a verbatim quote from the iPaaS docs and covered only the SaaS edition. I replaced it with a paraphrase of IBM's App Connect product page."
+      },
+      {
+        "id": "3f202a936d5d6117",
+        "name": "Ekara",
+        "change": "Product is still offered; replaced the quoted marketing text with a short paraphrase and added digital experience monitoring details."
+      },
+      {
+        "id": "3f639e2830cac837",
+        "name": "Chronosphere Platform",
+        "change": "Chronosphere is being acquired by or has been acquired by Palo Alto Networks, and its platform is now positioned as XCOR; the vendor field and note were updated."
+      },
+      {
+        "id": "3f6ca97d046ce1b9",
+        "name": "Arize AX",
+        "change": "Switched the source to the producer's own documentation and updated the description to the current agent engineering focus."
+      },
+      {
+        "id": "3ff5c780b12484f0",
+        "name": "Google Dialogflow CX",
+        "change": "Switched to Google's Dialogflow CX documentation as source; it now describes a platform with generative playbooks and flows, also handling voice input."
+      },
+      {
+        "id": "4034d73e6a62e0b7",
+        "name": "Tempus Resource",
+        "change": "Replaced the LinkedIn source with ProSymmetry's own site, which now presents Tempus as resource management plus strategic portfolio planning."
+      },
+      {
+        "id": "40b0e1f17ffe4272",
+        "name": "PeoplesHR",
+        "change": "Switched to the producer's own PeoplesHR site (peopleshr.com) as URL and source, and rewrote the description from it."
+      },
+      {
+        "id": "40e8a9b03c273034",
+        "name": "XM Cyber Exposure Management Platform",
+        "change": "Replaced the slogan with a factual description and moved the source to XM Cyber's own solution brief."
+      },
+      {
+        "id": "4118db95d8c00994",
+        "name": "Amazon CloudWatch",
+        "change": "Rewrote the description as a paraphrase instead of a verbatim quote and updated the source URL to the canonical features page."
+      },
+      {
+        "id": "411fda9d5f5fc704",
+        "name": "BrightHR",
+        "change": "Replaced the LinkedIn source with BrightHR's own site. The product is confirmed as HR, payroll and health & safety software."
+      },
+      {
+        "id": "416c867ae0750dad",
+        "name": "Optro (formerly AuditBoard)",
+        "change": "auditboard.com now redirects to optro.ai, where Optro is described as a GRC Intelligence Platform, so I updated the URL and source."
+      },
+      {
+        "id": "4d9730ef67651701",
+        "name": "Adobe Firefly",
+        "change": "Firefly's product page now covers image, audio and video creation, plus partner models from Google, OpenAI and others, so I broadened the description."
+      }
+    ],
+    "added": [
+      {
+        "id": "1867a2c51c120c81",
+        "name": "SAP Environment, Health, and Safety Management",
+        "vendor": "SAP",
+        "sub": "Health, Safety, and Environmental",
+        "change": "Widely used EHS suite from SAP that was missing from the catalogue."
+      },
+      {
+        "id": "6080ea505a608e6e",
+        "name": "Protex AI",
+        "vendor": "Protex AI",
+        "sub": "Health, Safety, and Environmental",
+        "change": "Recognised AI-based workplace safety product that was missing from the catalogue."
+      },
+      {
+        "id": "9e0e23282f67b7c7",
+        "name": "Alcumus SafeContractor",
+        "vendor": "Alcumus",
+        "sub": "Health, Safety, and Environmental",
+        "change": "Widely used contractor safety compliance service that was missing from the catalogue."
+      },
+      {
+        "id": "9565c8507feccd20",
+        "name": "iManage Work",
+        "vendor": "iManage",
+        "sub": "Legal",
+        "change": "Widely used legal document and email management system that is missing from the Legal subcategory."
+      },
+      {
+        "id": "cacef67a405d65d9",
+        "name": "Smokeball",
+        "vendor": "Smokeball",
+        "sub": "Legal",
+        "change": "Well-known law-firm practice management product that is missing from the catalogue."
+      },
+      {
+        "id": "7fc46ecf4b23c9b7",
+        "name": "Lex Machina",
+        "vendor": "LexisNexis (RELX)",
+        "sub": "Legal",
+        "change": "Recognised litigation analytics product that is missing from the Legal subcategory."
+      },
+      {
+        "id": "55055aefe44843f2",
+        "name": "Verkada Command (Access Control & Video Security)",
+        "vendor": "Verkada",
+        "sub": "Property & Facility",
+        "change": "Widely used cloud physical security and access control platform, not yet in the catalogue."
+      },
+      {
+        "id": "a2be871624661687",
+        "name": "AppFolio Property Manager",
+        "vendor": "AppFolio",
+        "sub": "Property & Facility",
+        "change": "Widely used property management product, not yet in the catalogue."
+      },
+      {
+        "id": "9dfcb3631e068335",
+        "name": "Robin",
+        "vendor": "Robin Powered",
+        "sub": "Property & Facility",
+        "change": "Recognised workplace and space management product, not yet in the catalogue."
+      }
+    ],
+    "discontinued": [],
+    "errors": 0,
+    "searched": [
+      "Health, Safety, and Environmental",
+      "Legal",
+      "Property & Facility"
+    ],
+    "summary": "Checked 40 tools: 16 confirmed, 13 updated, 0 discontinued, 11 could not be verified. Searched Health, Safety, and Environmental, Legal, Property & Facility for missing products: 9 added."
+  },
+  {
     "date": "2026-12-15",
     "checked": 40,
     "confirmed": 20,
@@ -10171,62 +10317,5 @@
       "Power & Cooling Management"
     ],
     "summary": "Checked 40 tools: 6 confirmed, 34 updated, 0 discontinued, 0 could not be verified. Searched Data Center Infrastructure Management, Network & Storage Management, Power & Cooling Management for missing products: 8 added."
-  },
-  {
-    "date": "2026-10-29",
-    "checked": 10,
-    "confirmed": 6,
-    "unverified": 0,
-    "updated": [
-      {
-        "id": "164467a4c2e8cbe4",
-        "name": "Oracle Container Engine for Kubernetes (OKE)",
-        "change": "OKE is a managed Kubernetes platform, so I moved it from DevOps tooling to compute, cloud and container platforms."
-      },
-      {
-        "id": "16834c93b1a44a43",
-        "name": "Cherwell Asset Management (Legacy)",
-        "change": "Ivanti has announced end of life for Cherwell Asset Management on 31 December 2026, but the product is still supported until then, so it is not yet discontinued. I replaced the unrelated Express Software Manager source."
-      },
-      {
-        "id": "16c4d02723ddb688",
-        "name": "Cortex XDR",
-        "change": "The description was a truncated quote, so I replaced it with a short paraphrase."
-      },
-      {
-        "id": "16f80b47305ce565",
-        "name": "Shibumi",
-        "change": "The description was a truncated quote, so I replaced it with a paraphrase. Shibumi now positions itself around AI and strategic program portfolios."
-      }
-    ],
-    "added": [
-      {
-        "id": "9be6ac093e5a3bb2",
-        "name": "Productiv SaaS Management Platform",
-        "vendor": "Productiv",
-        "sub": "Technology Vendor & Contract Management",
-        "change": "Widely recognised SaaS management platform covering contracts, renewals and spend that was missing from the catalogue."
-      },
-      {
-        "id": "0fdbc2b7bc18e551",
-        "name": "Tropic",
-        "vendor": "Tropic",
-        "sub": "Technology Vendor & Contract Management",
-        "change": "Dedicated SaaS procurement and renewals platform that was missing from the catalogue."
-      },
-      {
-        "id": "4a7dff13d9822f27",
-        "name": "Vertice",
-        "vendor": "Vertice",
-        "sub": "Technology Vendor & Contract Management",
-        "change": "Recognised SaaS purchasing and renewal platform that was missing from the catalogue."
-      }
-    ],
-    "discontinued": [],
-    "errors": 0,
-    "searched": [
-      "Technology Vendor & Contract Management"
-    ],
-    "summary": "Checked 10 tools: 6 confirmed, 4 updated, 0 discontinued, 0 could not be verified. Searched Technology Vendor & Contract Management for missing products: 3 added."
   }
 ]
