@@ -5,6 +5,7 @@ categories:
   - AI4IT
   - IT4ESM
 excerpt: Buying an AI platform is the easy part. Turning AI into a lower operating budget is a different story. In my experience the problem is rarely the technology itself, but the way organizations buy, implement, govern and pay for it.
+image: /Enterprise AI Cost Challenge.png
 readingTime: 8
 popular: false
 draft: false
