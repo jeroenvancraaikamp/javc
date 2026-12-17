@@ -26,6 +26,10 @@ const intro = sections.length && !item.body.trimStart().startsWith('## ') ? sect
 const related = kind === 'article'
   ? all.filter((a: any) => a.id !== item.id && a.data.categories.some((c: string) => d.categories.includes(c))).slice(0, 3)
   : [];
+// Previous/next article: the list is newest first, so "previous" is the older one and "next" the newer one.
+const idx = kind === 'article' ? all.findIndex((a: any) => a.id === item.id) : -1;
+const prev = idx >= 0 ? all[idx + 1] : undefined;
+const next = idx > 0 ? all[idx - 1] : undefined;
 const note = !item.translated ? null : d.legal
   ? { text: T.legalNote, link: T.legalOriginal }
   : { text: T.translatedFrom(d.lang), link: T.readOriginal };
@@ -58,6 +62,12 @@ const note = !item.translated ? null : d.legal
   <Base title={d.title} edit={edit} description={d.excerpt} type="article" image={`/og/articles/${item.id}.jpg`} pageTitle={d.title} crumbs={[{ label: T.articles, href: url(lang, '/articles/') }, { label: d.title }]}>
     <div class="wrap layout">
       <article class="primary single">
+        {(prev || next) && (
+          <nav class="prevnext top" aria-label={T.articles}>
+            {prev ? <a class="prev" href={url(lang, `/${prev.id}/`)} rel="prev"><small>‹ {T.prev}</small><span>{prev.data.title}</span></a> : <span />}
+            {next ? <a class="next" href={url(lang, `/${next.id}/`)} rel="next"><small>{T.next} ›</small><span>{next.data.title}</span></a> : <span />}
+          </nav>
+        )}
         <h1 class="post-title">{d.title}</h1>
         <img class="featured" src={d.image || `/images/${item.id}.svg`} alt="" width="1200" height="675" />
         <div class="meta">
@@ -73,6 +83,12 @@ const note = !item.translated ? null : d.legal
               {T.discuss}
             </a>
           </p>
+        )}
+        {(prev || next) && (
+          <nav class="prevnext bottom" aria-label={T.articles}>
+            {prev ? <a class="prev" href={url(lang, `/${prev.id}/`)} rel="prev"><small>‹ {T.prev}</small><span>{prev.data.title}</span></a> : <span />}
+            {next ? <a class="next" href={url(lang, `/${next.id}/`)} rel="next"><small>{T.next} ›</small><span>{next.data.title}</span></a> : <span />}
+          </nav>
         )}
         {related.length > 0 && (
           <section class="related">
