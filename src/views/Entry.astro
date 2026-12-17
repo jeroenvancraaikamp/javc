@@ -64,8 +64,8 @@ const note = !item.translated ? null : d.legal
       <article class="primary single">
         {(prev || next) && (
           <nav class="prevnext top" aria-label={T.articles}>
-            {prev ? <a class="prev" href={url(lang, `/${prev.id}/`)} rel="prev"><small>‹ {T.prev}</small><span>{prev.data.title}</span></a> : <span />}
-            {next ? <a class="next" href={url(lang, `/${next.id}/`)} rel="next"><small>{T.next} ›</small><span>{next.data.title}</span></a> : <span />}
+            {prev ? <a class="prev" href={url(lang, `/${prev.id}/`)} rel="prev">‹ {T.prev}</a> : <span />}
+            {next ? <a class="next" href={url(lang, `/${next.id}/`)} rel="next">{T.next} ›</a> : <span />}
           </nav>
         )}
         <h1 class="post-title">{d.title}</h1>
@@ -86,8 +86,8 @@ const note = !item.translated ? null : d.legal
         )}
         {(prev || next) && (
           <nav class="prevnext bottom" aria-label={T.articles}>
-            {prev ? <a class="prev" href={url(lang, `/${prev.id}/`)} rel="prev"><small>‹ {T.prev}</small><span>{prev.data.title}</span></a> : <span />}
-            {next ? <a class="next" href={url(lang, `/${next.id}/`)} rel="next"><small>{T.next} ›</small><span>{next.data.title}</span></a> : <span />}
+            {prev ? <a class="prev" href={url(lang, `/${prev.id}/`)} rel="prev">‹ {T.prev}</a> : <span />}
+            {next ? <a class="next" href={url(lang, `/${next.id}/`)} rel="next">{T.next} ›</a> : <span />}
           </nav>
         )}
         {related.length > 0 && (
