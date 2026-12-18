@@ -1,6 +1,6 @@
 ---
 title: "Privacy Policy"
-source: "050d557a7466281b"
+source: "5a9802837ec3da04"
 ---
 
 # Privacy Policy *JAVC Management & Consultancy*
@@ -11,35 +11,35 @@ source: "050d557a7466281b"
 This page was last updated on *2 November 2026*.
 
   
-We are aware that you place your trust in us, and we see it as our responsibility to protect your privacy. On this page we explain what data we collect when you use our website, why we collect it, and how it helps us improve your user experience. This way you will understand exactly how we work. This privacy policy applies to the services of *JAVC Management & Consultancy*. Please be aware that *JAVC Management & Consultancy* is not responsible for the privacy policies of other websites and sources. By using this website, you accept this privacy policy.  
+We are aware that you place your trust in us, and we see it as our responsibility to protect your privacy. On this page we explain what data we collect when you use our website, why we collect it, and how it helps us improve your user experience. That way you will understand exactly how we work. This privacy policy applies to the services of *JAVC Management & Consultancy*. Please be aware that *JAVC Management & Consultancy* is not responsible for the privacy policies of other sites and sources. By using this website, you accept this privacy policy.  
 *JAVC Management & Consultancy* respects the privacy of all users of its website and ensures that the personal information you provide to us is treated confidentially.
 
 ### How we use the data we collect
 
 #### Use of our services
 
-When you sign up for one of our services, we ask you to provide personal data. This data is used to carry out the service. The data is stored on the secure servers of *JAVC Management & Consultancy* or on those of a third party. We will not combine this data with other personal data that we hold.
+When you sign up for one of our services, we ask you to provide personal data. This data is used to carry out the service. The data is stored on the secured servers of *JAVC Management & Consultancy* or those of a third party. We will not combine this data with other personal data that we hold.
 
 #### Communication
 
-When you send us e-mails or other messages, we may retain those messages. Messages you send via the contact form are retained together with your name, e-mail address, telephone number, and the IP address, country and city from which you sent the message, for a maximum of 400 days. Sometimes we ask you for personal data that is relevant to the situation in question. This makes it possible for us to process your questions and respond to your requests. The data is stored on the secure servers of *JAVC Management & Consultancy* or on those of a third party. We will not combine this data with other personal data that we hold.
+When you send us e-mail or other messages, we may retain those messages. Messages you send via the contact form are kept for a maximum of 400 days, together with your name, e-mail address, telephone number, and the IP address, country and place from which you sent the message. Sometimes we ask you for personal details that are relevant to the situation at hand. This allows us to process your questions and respond to your requests. The data is stored on the secured servers of *JAVC Management & Consultancy* or those of a third party. We will not combine this data with other personal data that we hold.
 
 #### Daily update of the IT4ESM Atlas
 
-When you sign up for the daily e-mail with updates from the IT4ESM Atlas, we store your name, your e-mail address, the language of the page on which you signed up, the date of sign-up, and the IP address, country and city from which you signed up. We use your name and e-mail address solely to send you this e-mail; we use the IP address, country and city only to detect misuse of the sign-up form. You confirm your sign-up via a link in an e-mail; an unconfirmed sign-up is deleted after one week. The e-mails are sent via our e-mail service provider SMTP2GO. At the bottom of each e-mail you can unsubscribe; your data will then be deleted immediately.
+When you sign up for the daily e-mail with the IT4ESM Atlas updates, we store your name, your e-mail address, the language of the page on which you signed up, the date of sign-up, and the IP address, country and place from which you signed up. We use your name and e-mail address solely to send you this e-mail; we use the IP address, country and place only to detect misuse of the sign-up form. You confirm your sign-up via a link in an e-mail; an unconfirmed sign-up is deleted after one week. The e-mails are sent via our e-mail service provider SMTP2GO. At the bottom of every e-mail you can unsubscribe; your data will then be deleted immediately.
 
 #### Visitor statistics, chatbot and security
 
-To see how the website is used, we keep track of which pages are viewed, in which order and at what time, the website you came from, your country and city, the type of device, and the language of your browser. We do not use cookies for this and we do not store IP addresses: visitors are recognised by a code that changes every day and cannot be traced back to you. We retain this data for a maximum of 400 days.
+To see how the website is used, we record which pages are viewed, in which order and at what time, the website you came from, your country and place, the type of device and the language of your browser. We use no cookies for this and do not store any IP address: visitors are recognised by a code that changes every day and cannot be traced back to you. We keep this data for a maximum of 400 days.
 
-Questions you ask the chatbot are stored together with the answer, the language of the page, the country, the city and the IP address, in order to improve the chatbot and detect misuse. The IP address is erased after 30 days, the rest after a maximum of 400 days.
+Questions you ask the chatbot are stored together with the answer, the language of the page, the country, the place and the IP address, in order to improve the chatbot and detect misuse. The IP address is erased after 30 days, the rest after a maximum of 400 days.
 
-To secure the website, we record requests for addresses that do not exist and that look like an attack (for example, attempts to log in to an administration environment), together with the IP address, the country, the city, the internet provider, and the browser or program that was used. We use this data only to secure the website, and it is deleted after 30 days.
+To secure the website, we log requests for addresses that do not exist and that look like an attack (for example, attempts to log in to an administration environment), together with the IP address, the country, the place, the internet provider and the browser or program that was used. We use this data only for the security of the website, and it is deleted after 30 days.
 
 #### Cookies
 
 We collect data for research in order to gain a better understanding of our customers, so that we can tailor our services accordingly.  
-This website uses "cookies" (small text files placed on your computer) to help analyse how users use the site. The information generated by the cookie about your use of the website may be transferred to the secure servers of *JAVC Management & Consultancy* or to those of a third party. We use this information to keep track of how you use the website, to compile reports on website activity, and to provide other services relating to website activity and internet usage.
+This website uses “cookies” (text files placed on your computer) to help analyse how users use the site. The information generated by the cookie about your use of the website may be transferred to the secured servers of *JAVC Management & Consultancy* or those of a third party. We use this information to keep track of how you use the website, to compile reports on website activity, and to offer other services relating to website activity and internet use.
 
 ### Purposes
 
@@ -51,11 +51,11 @@ The information is not shared with third parties. In some cases, the information
 
 ### Changes
 
-This privacy statement is tailored to the use of, and the possibilities offered by, this website. Any adjustments and/or changes to this website may lead to changes in this privacy statement. It is therefore advisable to consult this privacy statement regularly.
+This privacy statement is tailored to the use and the features of this site. Any adjustments and/or changes to this site may lead to changes in this privacy statement. We therefore recommend that you consult this privacy statement regularly.
 
 ### Choices regarding personal data
 
-We offer all visitors the option to view, change or delete all personal information that has been provided to us to date.
+We offer all visitors the option to view, change or delete any personal information that has been provided to us.
 
 #### Changing/unsubscribing from the newsletter service
 
@@ -63,11 +63,15 @@ At the bottom of every mailing you will find the option to change your details o
 
 #### Changing/unsubscribing from communication
 
-If you wish to change your details or have yourself removed from our files, you can contact us. See the contact details below.
+If you want to change your details or have yourself removed from our files, you can contact us. See the contact details below.
+
+#### Language preference
+
+On your first visit, we choose the language of the website (Dutch, German, French or English) based on your browser's language and the country from which you visit the website. If you choose a language yourself using the flags at the top, we store that choice in the cookie *javc_lang* (valid for one year), so that the website stays in that language afterwards. This cookie contains only the language code and is not used for anything else.
 
 #### Disabling cookies
 
-Most browsers are set by default to accept cookies, but you can reset your browser to refuse all cookies or to indicate when a cookie is being sent. However, some features and ""services, on our website and on other websites, may not function properly if cookies are disabled in your browser.
+Most browsers are set by default to accept cookies, but you can reset your browser to refuse all cookies or to indicate when a cookie is being sent. However, some features and ““services, on our and other websites, may not function correctly if cookies are disabled in your browser.
 
 ### Questions and feedback
 
