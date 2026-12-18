@@ -363,6 +363,42 @@ function blockedLanguage(request) {
   return /^zh\b/i.test((request.headers.get('accept-language') || '').trim());
 }
 
+// Pick the site language for a new visitor (Jeroen, 2026-12-11): someone whose browser's first language is Dutch,
+// German or French, or (with another or no browser language) who visits from the Netherlands, Germany or France,
+// is sent from an English address to the same page in their language (/nl/..., /de/..., /fr/...). Everyone else stays on English.
+// A flag click stores the visitor's own choice in the javc_lang cookie (src/layouts/Base.astro); from then on that choice is followed
+// and nobody is redirected again. Search engines and link previews (bots) always get the address they asked for.
+const SITE_LANGS = ['nl', 'de', 'fr'];
+const COUNTRY_LANG = { NL: 'nl', DE: 'de', FR: 'fr' };
+const BOT_UA = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|whatsapp|telegram|skype|curl|wget|python|headless|lighthouse/i;
+
+function preferredLanguage(request) {
+  const cookie = request.headers.get('cookie') || '';
+  const chosen = cookie.match(/(?:^|;\s*)javc_lang=(en|nl|de|fr)\b/);
+  if (chosen) return chosen[1];
+  // First language in the browser's list (Accept-Language is sorted by preference, e.g. "nl-NL,nl;q=0.9,en;q=0.8").
+  const first = (request.headers.get('accept-language') || '').split(',')[0].trim().slice(0, 2).toLowerCase();
+  if (first === 'en') return 'en';
+  if (SITE_LANGS.includes(first)) return first;
+  return COUNTRY_LANG[request.cf?.country] || 'en';
+}
+
+async function languageRedirect(request, env, url) {
+  if (request.method !== 'GET') return null;
+  const p = url.pathname;
+  // Only English addresses of pages: not /nl/... etc., not the API, the editor or files such as /robots.txt.
+  if (/^\/(nl|de|fr)(\/|$)/.test(p) || /^\/(api|cms|admin)(\/|$)/.test(p) || /\.[a-z0-9]+$/i.test(p)) return null;
+  if (!(request.headers.get('accept') || '').includes('text/html')) return null;
+  if (BOT_UA.test(request.headers.get('user-agent') || '')) return null;
+  const lang = preferredLanguage(request);
+  if (lang === 'en') return null;
+  const target = new URL(`/${lang}${p}${url.search}`, url);
+  // Only when that page exists in the visitor's language.
+  const check = await env.ASSETS.fetch(new Request(target, { method: 'HEAD' }));
+  if (check.status !== 200) return null;
+  return new Response(null, { status: 302, headers: { location: target.toString(), 'cache-control': 'no-store', vary: 'Accept-Language, Cookie' } });
+}
+
 export default {
   async fetch(request, env, ctx) {
     if (blockedLanguage(request)) {
@@ -373,6 +409,8 @@ export default {
     // Visits to the old WordPress login are almost always bots trying passwords: log them for the "Hack attempts" page.
     if (to && /^\/(wp-admin|wp-login\.php)/.test(url.pathname)) ctx.waitUntil(logProbe(env, request, 301).catch((err) => console.error('probe', err)));
     if (to) return Response.redirect(new URL(to, url).toString(), 301);
+    const switchTo = await languageRedirect(request, env, url).catch((err) => { console.error('lang', err); return null; });
+    if (switchTo) return switchTo;
     if (url.pathname === '/api/chat') return chat(request, env, ctx);
     if (url.pathname === '/api/hit') return logHit(request, env).catch((err) => { console.error('hit', err); return new Response(null, { status: 204 }); });
     if (url.pathname === '/api/export') return logExport(request, env).catch((err) => { console.error('export', err); return new Response(null, { status: 204 }); });

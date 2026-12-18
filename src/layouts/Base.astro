@@ -101,7 +101,7 @@ const FLAGS = {
       <div class="wrap">
         <nav class="lang-switch" aria-label="Language / Taal / 语言 / Langue / Sprache">
           {LANGS.map((l) => (
-            <a href={flagHref(l)} hreflang={hreflang(l)} lang={hreflang(l)} title={LANG_LABEL[l]} aria-label={LANG_LABEL[l]} aria-current={l === lang ? 'page' : undefined} set:html={FLAGS[l]} />
+            <a href={flagHref(l)} data-lang={l} hreflang={hreflang(l)} lang={hreflang(l)} title={LANG_LABEL[l]} aria-label={LANG_LABEL[l]} aria-current={l === lang ? 'page' : undefined} set:html={FLAGS[l]} />
           ))}
         </nav>
         <a href={SITE.linkedin} aria-label="LinkedIn" class="social" target="_blank" rel="noopener">
@@ -150,6 +150,12 @@ const FLAGS = {
       <a id="cms-edit" href={`/cms/#/collections/${edit}`} hidden
         style="position:fixed;left:16px;bottom:16px;z-index:50;padding:8px 14px;border-radius:999px;background:#111;color:#fff;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">✎ Edit</a>
     )}
+    <script is:inline>
+      // A flag click remembers the visitor's language choice; the Worker then stops picking a language by country or browser (worker/index.js).
+      document.querySelectorAll('.lang-switch a[data-lang]').forEach((a) => a.addEventListener('click', () => {
+        document.cookie = `javc_lang=${a.dataset.lang}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`;
+      }));
+    </script>
     <script>
       // Signed in to this site's CMS? (Sveltia keeps its login, with the GitHub token, in localStorage.)
       const signedIn = () => {
