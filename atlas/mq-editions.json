@@ -5,319 +5,319 @@
       "year": 2026,
       "publishedAt": "2026-07-27",
       "url": "https://www.gartner.com/en/documents/8168829",
-      "checkedAt": "2026-12-09"
+      "checkedAt": "2026-12-17"
     },
     "AI Applications in IT Service Management": {
       "year": 2026,
       "publishedAt": "2026-08-17",
       "url": "https://www.gartner.com/en/documents/8270821",
-      "checkedAt": "2026-12-09"
+      "checkedAt": "2026-12-17"
     },
     "AI Agent Management Platforms": {
       "year": 2026,
       "publishedAt": "2026-10-27",
       "url": "https://www.microsoft.com/en-us/security/blog/2026/11/03/microsoft-named-a-leader-in-the-2026-gartner-magic-quadrant-for-ai-agent-management-platforms/",
-      "checkedAt": "2026-12-09"
+      "checkedAt": "2026-12-17"
     },
     "Observability Platforms": {
       "year": 2026,
       "publishedAt": "2026-07-13",
       "url": "https://www.gartner.com/en/documents/8114397",
-      "checkedAt": "2026-12-09"
+      "checkedAt": "2026-12-17"
     },
     "Service Orchestration and Automation Platforms": {
       "year": 2026,
       "publishedAt": "2026-08-05",
       "url": "https://www.gartner.com/en/documents/8229761",
-      "checkedAt": "2026-12-09"
+      "checkedAt": "2026-12-17"
     },
     "Enterprise Architecture Tools": {
       "year": 2026,
       "publishedAt": "2026-10-13",
       "url": "https://www.gartner.com/en/documents/8502677",
-      "checkedAt": "2026-12-09"
+      "checkedAt": "2026-12-17"
     },
     "SaaS Management Platforms": {
       "year": 2026,
       "publishedAt": "2026-06-18",
       "url": "https://www.gartner.com/en/documents/8014669",
-      "checkedAt": "2026-12-09"
+      "checkedAt": "2026-12-17"
     },
     "AI-Augmented Low-Code Application Platforms": {
       "year": 2026,
       "publishedAt": "2026-09-28",
       "url": "https://www.gartner.com/en/documents/8421913",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-18"
     },
     "API Management": {
       "year": 2026,
       "publishedAt": "2026-09-28",
       "url": "https://www.gartner.com/en/documents/8428713",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-18"
     },
     "Integration Platform as a Service": {
       "year": 2026,
       "publishedAt": "2026-03-16",
       "url": "https://www.gartner.com/en/documents/7591233",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-18"
     },
     "DevSecOps Platforms": {
       "year": 2026,
       "publishedAt": "2026-06-15",
       "url": "https://www.gartner.com/en/documents/7995637",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-18"
     },
     "Developer Productivity Insight Platforms": {
       "year": 2026,
       "publishedAt": "2026-05-05",
       "url": "https://www.gartner.com/en/documents/7804517",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-18"
     },
     "AI Application Development Platforms": {
       "year": 2026,
       "publishedAt": "2026-11-03",
       "url": "https://www.ibm.com/new/announcements/ibm-named-a-leader-in-the-2026-gartner-magic-quadrant-for-ai-application-development-platforms",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-18"
     },
     "Cloud-Native Application Platforms": {
       "year": 2026,
       "publishedAt": "2026-08-03",
       "url": "https://azure.microsoft.com/en-us/blog/microsoft-named-a-leader-in-the-2026-gartner-magic-quadrant-for-cloud-native-application-platforms/",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-18"
     },
     "AI Platforms for Data Science and Machine Learning": {
       "year": 2026,
       "publishedAt": "2026-06-22",
       "url": "https://www.gartner.com/en/documents/8001969",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-15"
     },
     "Conversational AI Platforms": {
       "year": 2026,
       "publishedAt": "2026-07-07",
       "url": "https://www.gartner.com/en/documents/8098097",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-15"
     },
     "Robotic Process Automation": {
       "year": 2026,
       "publishedAt": "2026-06-24",
       "url": "https://www.gartner.com/en/documents/8049333",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-15"
     },
     "Analytics and Business Intelligence Platforms": {
       "year": 2026,
       "publishedAt": "2026-06-29",
       "url": "https://www.gartner.com/en/documents/8062933",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-15"
     },
     "Augmented Data Quality Solutions": {
       "year": 2026,
       "publishedAt": "2026-02-11",
       "url": "https://www.gartner.com/en/documents/7429962",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-15"
     },
     "Data and Analytics Governance Platforms": {
       "year": 2026,
       "publishedAt": "2026-11-12",
       "url": "https://www.gartner.com/en/documents/8625433",
-      "checkedAt": "2026-12-11"
+      "checkedAt": "2026-12-15"
     },
     "Data Integration Tools": {
       "year": 2026,
       "publishedAt": "2026-11-02",
       "url": "https://www.informatica.com/blogs/2026-gartner-magic-quadrant-for-data-integration-tools-salesforce-informatica-is-recognized-as-a-leader-for-the-21st-consecutive-time.html",
-      "checkedAt": "2026-12-11"
+      "checkedAt": "2026-12-15"
     },
     "Master Data Management Solutions": {
       "year": 2026,
       "publishedAt": "2026-04-06",
       "url": "https://www.reltio.com/resources/blog/2026-gartner-magic-quadrant-mdm/",
-      "checkedAt": "2026-12-11"
+      "checkedAt": "2026-12-15"
     },
     "Cloud Operational Database Management Systems": {
       "year": 2026,
       "publishedAt": "2026-11-12",
       "url": "https://cloud.google.com/blog/products/databases/2026-gartner-mq-cloud-operational-databases-management-systems",
-      "checkedAt": "2026-12-11"
+      "checkedAt": "2026-12-15"
     },
     "Strategic Cloud Platform Services": {
       "year": 2026,
       "publishedAt": "2026-09-01",
       "url": "https://www.oracle.com/cloud/gartner-mq-strategic-cloud-platform-services-leader/",
-      "checkedAt": "2026-12-11"
+      "checkedAt": "2026-12-15"
     },
     "Container Management": {
       "year": 2026,
       "publishedAt": "2026-09-02",
       "url": "https://aws.amazon.com/blogs/containers/aws-named-a-leader-in-the-2026-gartner-magic-quadrant-for-container-management/",
-      "checkedAt": "2026-12-11"
+      "checkedAt": "2026-12-15"
     },
     "Distributed Hybrid Infrastructure": {
       "year": 2026,
       "publishedAt": "2026-09-07",
       "url": "https://azure.microsoft.com/en-us/blog/microsoft-recognized-as-a-leader-in-the-2026-gartner-magic-quadrant-for-distributed-hybrid-infrastructure/",
-      "checkedAt": "2026-12-11"
+      "checkedAt": "2026-12-15"
     },
     "Enterprise Storage Platforms": {
       "year": 2026,
       "publishedAt": "2026-08-19",
       "url": "https://www.gartner.com/en/documents/8278621",
-      "checkedAt": "2026-12-11"
+      "checkedAt": "2026-12-16"
     },
     "Backup and Data Protection Platforms": {
       "year": 2026,
       "publishedAt": "2026-06-29",
       "url": "https://www.gartner.com/en/documents/8068265",
-      "checkedAt": "2026-12-11"
+      "checkedAt": "2026-12-16"
     },
     "Enterprise Wired and Wireless LAN": {
       "year": 2026,
       "publishedAt": "2026-05-18",
       "url": "https://www.gartner.com/en/documents/7860081",
-      "checkedAt": "2026-12-11"
+      "checkedAt": "2026-12-16"
     },
     "Managed Network Services": {
       "year": 2026,
       "publishedAt": "2026-04-13",
       "url": "https://systaltech.com/insights/2026-gartner-magic-quadrant-for-managed-network-services/",
-      "checkedAt": "2026-12-11"
+      "checkedAt": "2026-12-16"
     },
     "Endpoint Protection": {
       "year": 2026,
       "publishedAt": "2026-05-26",
       "url": "https://www.gartner.com/en/documents/7913209",
-      "checkedAt": "2026-12-11"
+      "checkedAt": "2026-12-16"
     },
     "Network Detection and Response": {
       "year": 2026,
       "publishedAt": "2026-05-18",
       "url": "https://www.gartner.com/en/documents/7865681",
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-16"
     },
     "SASE Platforms": {
       "year": 2026,
       "publishedAt": "2026-07-28",
       "url": "https://www.gartner.com/en/documents/8183329",
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-16"
     },
     "Security Service Edge": {
       "year": 2026,
       "publishedAt": "2026-07-29",
       "url": "https://www.gartner.com/en/documents/8192429",
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-16"
     },
     "Security Information and Event Management": {
       "year": 2026,
       "publishedAt": "2026-11-18",
       "url": "https://cloud.google.com/blog/products/identity-security/google-is-named-a-leader-in-the-2026-gartner-magic-quadrant-for-siem",
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-16"
     },
     "Integrated Security Operations Center Systems": {
       "year": 2026,
       "publishedAt": "2026-11-24",
       "url": "https://www.gartner.com/en/documents/8663461",
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-16"
     },
     "Privileged Access Management": {
       "year": 2026,
       "publishedAt": "2026-10-21",
       "url": "https://www.paloaltonetworks.com/blog/2026/10/palo-alto-networks-named-a-leader-in-the-2026-gartner-magic-quadrant-for-privileged-access-management/",
-      "checkedAt": "2026-12-08"
+      "checkedAt": "2026-12-16"
     },
     "Hybrid Mesh Firewall": {
       "year": 2026,
       "publishedAt": "2026-09-07",
       "url": "https://www.paloaltonetworks.com/blog/2026/09/palo-alto-networks-named-a-leader-in-the-2026-gartner-magic-quadrant-for-hybrid-mesh-firewall-securing-every-environment-at-the-speed-of-frontier-ai/",
-      "checkedAt": "2026-12-08"
+      "checkedAt": "2026-12-16"
     },
     "Email Security": {
       "year": 2026,
       "publishedAt": "2026-11-23",
       "url": null,
-      "checkedAt": "2026-12-08"
+      "checkedAt": "2026-12-17"
     },
     "Cyberthreat Intelligence Technologies": {
       "year": 2026,
       "publishedAt": "2026-05-04",
       "url": "https://www.group-ib.com/resources/research-hub/gartner-magic-quadrant-2026-ti/",
-      "checkedAt": "2026-12-08"
+      "checkedAt": "2026-12-17"
     },
     "Software Supply Chain Security": {
       "year": 2026,
       "publishedAt": "2026-06-17",
       "url": "https://www.gartner.com/en/documents/8014069",
-      "checkedAt": "2026-12-08"
+      "checkedAt": "2026-12-17"
     },
     "Third-Party Risk Management Tools for Assurance Leaders": {
       "year": 2026,
       "publishedAt": "2026-04-06",
       "url": "https://www.gartner.com/en/documents/7674561",
-      "checkedAt": "2026-12-08"
+      "checkedAt": "2026-12-17"
     },
     "Digital Employee Experience Management Tools": {
       "year": 2026,
       "publishedAt": "2026-06-08",
       "url": "https://www.gartner.com/en/documents/7940273",
-      "checkedAt": "2026-12-08"
+      "checkedAt": "2026-12-17"
     },
     "Endpoint Management Tools": {
       "year": 2026,
       "publishedAt": "2026-01-05",
       "url": "https://www.gartner.com/en/documents/7298830",
-      "checkedAt": "2026-12-08"
+      "checkedAt": "2026-12-18"
     },
     "Desktop as a Service": {
       "year": 2026,
       "publishedAt": "2026-08-05",
       "url": "https://aws.amazon.com/blogs/desktop-and-application-streaming/aws-and-amazon-workspaces-recognized-as-a-leader-in-the-2026-gartner-magic-quadrant-for-desktop-as-a-service/",
-      "checkedAt": "2026-12-08"
+      "checkedAt": "2026-12-18"
     },
     "Unified Communications as a Service": {
       "year": 2026,
       "publishedAt": "2026-07-28",
       "url": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/microsoft-named-a-leader-in-2026-gartner%C2%AE-magic-quadrant%E2%84%A2-for-unified-communicat/4544411",
-      "checkedAt": "2026-12-08"
+      "checkedAt": "2026-12-18"
     },
     "Collaborative Work Management": {
       "year": 2026,
       "publishedAt": "2026-10-05",
       "url": "https://monday.com/blog/project-management/blog-project-management-2026-gartner-magic-quadrant-cwm/",
-      "checkedAt": "2026-12-08"
+      "checkedAt": "2026-12-18"
     },
     "Document Management": {
       "year": 2026,
       "publishedAt": "2026-04-28",
       "url": "https://www.gartner.com/en/documents/7773353",
-      "checkedAt": "2026-12-08"
+      "checkedAt": "2026-12-18"
     },
     "CRM Sales Platforms": {
       "year": 2026,
       "publishedAt": "2026-08-06",
       "url": "https://www.gartner.com/en/documents/8230961",
-      "checkedAt": "2026-12-09"
+      "checkedAt": "2026-12-14"
     },
     "Sales Performance Management": {
       "year": 2026,
       "publishedAt": "2026-07-06",
       "url": "https://www.gartner.com/en/documents/8100297",
-      "checkedAt": "2026-12-09"
+      "checkedAt": "2026-12-14"
     },
     "Financial Close and Consolidation Solutions": {
       "year": 2026,
       "publishedAt": "2026-03-09",
       "url": "https://www.gartner.com/en/documents/7561521",
-      "checkedAt": "2026-12-09"
+      "checkedAt": "2026-12-14"
     },
     "HCM Suites for 1,000+ Employee Enterprises": {
       "year": 2026,
       "publishedAt": "2026-08-31",
       "url": "https://www.gartner.com/en/documents/8319653",
-      "checkedAt": "2026-12-09"
+      "checkedAt": "2026-12-14"
     },
     "Source-to-Pay Suites": {
       "year": 2026,
       "publishedAt": "2026-01-21",
       "url": "https://www.gartner.com/en/documents/7337530",
-      "checkedAt": "2026-12-09"
+      "checkedAt": "2026-12-14"
     }
   },
   "updates": [

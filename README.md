@@ -48,6 +48,17 @@ SMTP2GO_API_KEY the report is also e-mailed to Info@JAVC.nl. Run it by hand unde
 Run workflow (with other numbers if you like). An Excel export of the original Atlas app can still replace the
 catalogue: `node scripts/build-atlas.mjs --import export.xlsx`.
 
+**Adding vendors.** Signed in to the CMS, open /it4esm-atlas/add/ (also linked at the top of the Atlas for the
+editor), paste one or more vendor websites (https, one per line, at most 10) and click Submit. The page commits
+`atlas/submissions/<UTC time>-<random>.json` to main with the CMS GitHub token; that starts the GitHub Action
+"Add vendors to the IT4ESM Atlas" (`.github/workflows/atlas-submissions.yml`, same concurrency group as the nightly
+update, so it waits if that is running). `scripts/atlas-add-vendors.mjs` lets Claude read each site with the same
+source policy and taxonomy as the nightly update (shared code in `scripts/atlas-shared.mjs`), adds up to 15 products
+per site that are not in the catalogue yet (by name, any status, so removed tools stay out), records them in today's
+report in `atlas/activity.json` and the result per submission in `atlas/submissions-log.json`, deletes the submission
+and commits. New tools go live with the next deploy; remove unwanted ones with the bin on their card. The page follows
+the run and shows what was added. `node scripts/atlas-add-vendors.mjs --dry` lists pending submissions.
+
 ## Running locally
 
 ```sh
