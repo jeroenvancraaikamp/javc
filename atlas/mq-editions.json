@@ -47,43 +47,43 @@
       "year": 2026,
       "publishedAt": "2026-09-28",
       "url": "https://www.gartner.com/en/documents/8421913",
-      "checkedAt": "2026-12-14"
+      "checkedAt": "2026-12-18"
     },
     "API Management": {
       "year": 2026,
       "publishedAt": "2026-09-28",
       "url": "https://www.gartner.com/en/documents/8428713",
-      "checkedAt": "2026-12-14"
+      "checkedAt": "2026-12-18"
     },
     "Integration Platform as a Service": {
       "year": 2026,
       "publishedAt": "2026-03-16",
       "url": "https://www.gartner.com/en/documents/7591233",
-      "checkedAt": "2026-12-14"
+      "checkedAt": "2026-12-18"
     },
     "DevSecOps Platforms": {
       "year": 2026,
       "publishedAt": "2026-06-15",
       "url": "https://www.gartner.com/en/documents/7995637",
-      "checkedAt": "2026-12-14"
+      "checkedAt": "2026-12-18"
     },
     "Developer Productivity Insight Platforms": {
       "year": 2026,
       "publishedAt": "2026-05-05",
       "url": "https://www.gartner.com/en/documents/7804517",
-      "checkedAt": "2026-12-14"
+      "checkedAt": "2026-12-18"
     },
     "AI Application Development Platforms": {
       "year": 2026,
       "publishedAt": "2026-11-03",
       "url": "https://www.ibm.com/new/announcements/ibm-named-a-leader-in-the-2026-gartner-magic-quadrant-for-ai-application-development-platforms",
-      "checkedAt": "2026-12-14"
+      "checkedAt": "2026-12-18"
     },
     "Cloud-Native Application Platforms": {
       "year": 2026,
       "publishedAt": "2026-08-03",
       "url": "https://azure.microsoft.com/en-us/blog/microsoft-named-a-leader-in-the-2026-gartner-magic-quadrant-for-cloud-native-application-platforms/",
-      "checkedAt": "2026-12-14"
+      "checkedAt": "2026-12-18"
     },
     "AI Platforms for Data Science and Machine Learning": {
       "year": 2026,
@@ -263,31 +263,31 @@
       "year": 2026,
       "publishedAt": "2026-01-05",
       "url": "https://www.gartner.com/en/documents/7298830",
-      "checkedAt": "2026-12-13"
+      "checkedAt": "2026-12-18"
     },
     "Desktop as a Service": {
       "year": 2026,
       "publishedAt": "2026-08-05",
       "url": "https://aws.amazon.com/blogs/desktop-and-application-streaming/aws-and-amazon-workspaces-recognized-as-a-leader-in-the-2026-gartner-magic-quadrant-for-desktop-as-a-service/",
-      "checkedAt": "2026-12-13"
+      "checkedAt": "2026-12-18"
     },
     "Unified Communications as a Service": {
       "year": 2026,
       "publishedAt": "2026-07-28",
       "url": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/microsoft-named-a-leader-in-2026-gartner%C2%AE-magic-quadrant%E2%84%A2-for-unified-communicat/4544411",
-      "checkedAt": "2026-12-13"
+      "checkedAt": "2026-12-18"
     },
     "Collaborative Work Management": {
       "year": 2026,
       "publishedAt": "2026-10-05",
       "url": "https://monday.com/blog/project-management/blog-project-management-2026-gartner-magic-quadrant-cwm/",
-      "checkedAt": "2026-12-13"
+      "checkedAt": "2026-12-18"
     },
     "Document Management": {
       "year": 2026,
       "publishedAt": "2026-04-28",
       "url": "https://www.gartner.com/en/documents/7773353",
-      "checkedAt": "2026-12-13"
+      "checkedAt": "2026-12-18"
     },
     "CRM Sales Platforms": {
       "year": 2026,

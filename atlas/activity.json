@@ -1,5 +1,148 @@
 [
   {
+    "date": "2026-12-18",
+    "checked": 40,
+    "confirmed": 28,
+    "unverified": 0,
+    "updated": [
+      {
+        "id": "4950b3e95b8ca770",
+        "name": "BMC Remedy Service Management Suite (Legacy)",
+        "change": "The BMC page says Helix ITSM is the next generation of Remedy, so I switched the source to BMC's own Remedy page."
+      },
+      {
+        "id": "476c3b59394d0be6",
+        "name": "BMC Helix Discovery",
+        "change": "Switched the source to BMC's own Helix Discovery documentation, which shows the product is current (on-premises 25.2, SaaS offering)."
+      },
+      {
+        "id": "48fda66028d35662",
+        "name": "AssetExplorer",
+        "change": "Replaced the marketing-style description with a factual one. The product is still offered on ManageEngine's site."
+      },
+      {
+        "id": "495c0da8896ec10b",
+        "name": "Vigilent",
+        "change": "Vigilent is still offered; I reworded the description to match the current homepage, which no longer names 'Vigilent Insights'."
+      },
+      {
+        "id": "4a0150cad6f63c62",
+        "name": "Devtron",
+        "change": "Devtron is still offered; the description is now a paraphrase from the producer's homepage, which also describes Kubernetes management beyond CI/CD."
+      },
+      {
+        "id": "4a818fc203348031",
+        "name": "Connected Risk",
+        "change": "Product is still offered; the description is now a paraphrase of the producer page and lists the GRC modules."
+      },
+      {
+        "id": "4af688cd0e45da8a",
+        "name": "OutSystems",
+        "change": "Replaced the AWS Marketplace source with the producer's homepage, which supports the description (apps and agents, legacy modernization, governance)."
+      },
+      {
+        "id": "4c960d4711ae4be6",
+        "name": "SYNERGi GRC Platform",
+        "was": "iRM Enterprise Risk Management",
+        "change": "The entry used the services tagline of the IRM homepage. The product is IRM's SYNERGi GRC platform, and IRM is Information Risk Management, now part of Capgemini."
+      },
+      {
+        "id": "4cc7522103388082",
+        "name": "Brinqa Exposure Management Platform",
+        "was": "Brinqa Attack Surface Intelligence Platform",
+        "change": "Brinqa now positions its product as an exposure management platform with AI layers, so I renamed the entry and refreshed the description."
+      },
+      {
+        "id": "4d7fe5fc84e261b0",
+        "name": "Fexa CMMS",
+        "change": "Replaced the third-party directory source with the producer's own Fexa CMMS page; the product is still offered."
+      },
+      {
+        "id": "4e1084c3f3fc84ff",
+        "name": "Software License Management",
+        "change": "Replaced the legacy documentation source with the current OpenLM product page; the product was formerly named OpenLM Cloud."
+      },
+      {
+        "id": "4e1af72ef4b0b08c",
+        "name": "Barracuda Email Protection",
+        "change": "The cited page covers only the MSP edition, so I changed the source and description to the general product page."
+      }
+    ],
+    "added": [
+      {
+        "id": "9a55589526659ae9",
+        "name": "Autodesk Fusion Manage",
+        "vendor": "Autodesk",
+        "sub": "Product Management",
+        "change": "Widely used cloud PLM from Autodesk that is missing from the Product Management subcategory."
+      },
+      {
+        "id": "1a646f7f82d5d953",
+        "name": "Mixpanel",
+        "vendor": "Mixpanel",
+        "sub": "Product Management",
+        "change": "Widely used product analytics tool for product managers, comparable to Pendo, which is already listed."
+      },
+      {
+        "id": "82bc25dbb0356d32",
+        "name": "Amplitude Digital Analytics Platform",
+        "vendor": "Amplitude",
+        "sub": "Product Management",
+        "change": "Recognised product analytics platform used to steer product development, missing from the catalogue."
+      },
+      {
+        "id": "cb7b439b8bc77b29",
+        "name": "Gong",
+        "vendor": "Gong",
+        "sub": "Sales & Marketing",
+        "change": "Widely used revenue intelligence platform for sales teams that is missing from the catalogue."
+      },
+      {
+        "id": "e92416cf8e93ab9e",
+        "name": "ActiveCampaign",
+        "vendor": "ActiveCampaign",
+        "sub": "Sales & Marketing",
+        "change": "Well-known marketing automation and CRM suite that is missing from the catalogue."
+      },
+      {
+        "id": "46e04c554dab7c59",
+        "name": "Mailchimp",
+        "vendor": "Intuit Mailchimp",
+        "sub": "Sales & Marketing",
+        "change": "Widely recognised email and marketing automation product that is missing from the catalogue."
+      },
+      {
+        "id": "b885639fde3ed02a",
+        "name": "Lever",
+        "vendor": "Employ Inc. (Lever)",
+        "sub": "Workforce",
+        "change": "Widely used ATS/recruiting CRM for recruitment that was missing from Workforce."
+      },
+      {
+        "id": "4ef14ffe027047c6",
+        "name": "15Five",
+        "vendor": "15Five",
+        "sub": "Workforce",
+        "change": "Recognised performance management product, not yet in the Workforce subcategory."
+      },
+      {
+        "id": "9151678366e4f547",
+        "name": "Workhuman Cloud",
+        "vendor": "Workhuman",
+        "sub": "Workforce",
+        "change": "Well-known employee recognition suite for workforce relations that was missing from the catalogue."
+      }
+    ],
+    "discontinued": [],
+    "errors": 0,
+    "searched": [
+      "Product Management",
+      "Workforce",
+      "Sales & Marketing"
+    ],
+    "summary": "Checked 40 tools: 28 confirmed, 12 updated, 0 discontinued, 0 could not be verified. Searched Product Management, Workforce, Sales & Marketing for missing products: 9 added."
+  },
+  {
     "date": "2026-12-17",
     "checked": 40,
     "confirmed": 11,
@@ -9979,244 +10122,5 @@
       "Security Protection, Detection & Response"
     ],
     "summary": "Checked 40 tools: 8 confirmed, 32 updated, 0 discontinued, 0 could not be verified. Searched Vulnerability & Exposure Management, Identity, Access & Secrets Management, Security Protection, Detection & Response for missing products: 9 added."
-  },
-  {
-    "date": "2026-10-30",
-    "checked": 40,
-    "confirmed": 4,
-    "unverified": 5,
-    "updated": [
-      {
-        "id": "24436b614bf434e3",
-        "name": "Nlyte DCIM",
-        "change": "Nlyte was acquired by Carrier Global. I replaced the Gartner listing with a news source and wrote a fuller description."
-      },
-      {
-        "id": "24665ef0ebca280c",
-        "name": "TheHive",
-        "change": "TheHive is now distributed commercially by StrangeBee as an incident response platform. I rewrote the description and added the case management subcategory."
-      },
-      {
-        "id": "21458caf01ef88be",
-        "name": "Nagios Core",
-        "change": "Description was a marketing quote; replaced with a factual paraphrase and pointed to the Nagios Core page. The project site is nagios.org."
-      },
-      {
-        "id": "2185ff267adbaf8b",
-        "name": "OPNsense",
-        "change": "Description described only the central-management plugin; rewritten to describe OPNsense as an open source firewall and routing platform from Deciso."
-      },
-      {
-        "id": "21943aa0ad8346ea",
-        "name": "IBM Storage Protect Plus",
-        "was": "IBM Storage Protect",
-        "change": "Entry named IBM Storage Protect but the description and source covered Storage Protect Plus, a related but separate product. Renamed to match the source and corrected the description."
-      },
-      {
-        "id": "21bd52e814832470",
-        "name": "Teradata VantageCloud",
-        "change": "The source was a Gartner data-science market page; replaced with the AWS Marketplace listing from Teradata. Description made more specific."
-      },
-      {
-        "id": "21cff9dfa49a278f",
-        "name": "Strategy One (MicroStrategy)",
-        "change": "Replaced the Azure Marketplace source with the producer's Strategy One page. Description now matches the producer's AI+BI positioning."
-      },
-      {
-        "id": "21f39692d45987e3",
-        "name": "Dataminr Pulse for Corporate Security",
-        "change": "Description was a verbatim marketing quote, so I replaced it with a paraphrase. I also added the physical-security subcategory."
-      },
-      {
-        "id": "223d40bb8098c6c8",
-        "name": "HR System (HRMS)",
-        "change": "Switched to Kingdee's own Cloud HCM product page as the source and rewrote the description. The product is still offered, and the Gartner listing calls it HR System (HRMS)."
-      },
-      {
-        "id": "22661cc16e200c87",
-        "name": "Axiom",
-        "change": "Description was a verbatim quote, so I replaced it with a paraphrase. Axiom is still active as an observability and event data platform."
-      },
-      {
-        "id": "22c3948bd69ce7bf",
-        "name": "Unit4 Human Capital Management (HCM)",
-        "change": "Switched to Unit4's own HCM page as the source. The product is still offered, now with talent management as well as payroll and core HR."
-      },
-      {
-        "id": "22e9067aadff4cae",
-        "name": "ISOMS",
-        "change": "The vendor site is cits.com.tr, not citsonline.com. I also rewrote the description around ISO management on one platform."
-      },
-      {
-        "id": "2485de1c777a6f1c",
-        "name": "Alibaba Cloud IDaaS",
-        "change": "Description was a quote about design philosophy; replaced with a factual paraphrase from the IDaaS EIAM overview, and the product page now points to the producer's IDaaS documentation."
-      },
-      {
-        "id": "24b1893bb8b2e48e",
-        "name": "BoostSecurity",
-        "change": "Description was marketing copy; replaced with a neutral paraphrase of an application and software supply chain security product, and the vendor name was corrected."
-      },
-      {
-        "id": "24b28e3f156a3c0a",
-        "name": "OpenDCIM",
-        "change": "Description only described the foundation; replaced with a description of the product itself, an open-source web-based DCIM application."
-      },
-      {
-        "id": "24ba61b08959c4cd",
-        "name": "AWS CodeDeploy",
-        "change": "Description was truncated; replaced with a complete paraphrase from the AWS CodeDeploy documentation, and the subcategory changed to deployment automation."
-      },
-      {
-        "id": "24c9be7a667c8ef5",
-        "name": "Determine (Corcentric)",
-        "change": "Corcentric acquired Determine in 2019 and now sells it as part of its source-to-pay platform; the description was rewritten and the source URL changed."
-      },
-      {
-        "id": "25ba3f843f272c2e",
-        "name": "Tanzu Observability",
-        "change": "Description was a customer quote; replaced with a factual description from Broadcom's datasheet. Product is still offered as VMware Tanzu Observability (Wavefront)."
-      },
-      {
-        "id": "25c39e5d0bbe58ff",
-        "name": "Global Relay Archive",
-        "change": "Switched to the producer's product page as source and wrote a more specific description."
-      },
-      {
-        "id": "25e41d337d54202e",
-        "name": "Sumo Logic SaaS Log Analytics Platform",
-        "change": "Replaced a slogan quote with a factual description from Sumo Logic's log analytics page. The product is now marketed as the Sumo Logic Intelligent Operations Platform."
-      },
-      {
-        "id": "2583265d5986b9aa",
-        "name": "Onspring",
-        "change": "Replaced the truncated marketing quote with a factual paraphrase from Onspring's platform overview page."
-      },
-      {
-        "id": "258895d30d41c111",
-        "name": "Cloudera Data Platform",
-        "change": "Replaced the Gartner reviews source with Cloudera's own documentation, and reclassified the product as a data platform in addition to data science."
-      },
-      {
-        "id": "25942bf5762ed12b",
-        "name": "Strobes PTaaS",
-        "change": "Replaced the truncated quote with a factual paraphrase; the page also lists red team and social engineering services."
-      },
-      {
-        "id": "25a81c84ccb6b827",
-        "name": "CGI Advantage",
-        "change": "Switched to CGI's own product page. The suite covers finance, HR, budgeting and procurement, so the workforce-only classification was too narrow."
-      },
-      {
-        "id": "25ad204052a92ceb",
-        "name": "Wrike",
-        "change": "Replaced the slogan quote with a factual paraphrase; Wrike's site shows it as an active work management platform with AI features."
-      },
-      {
-        "id": "2672dc9763ab8baa",
-        "name": "Localazy",
-        "change": "Product is current; replaced the quoted description with a short paraphrase and added localization/TMS wording."
-      },
-      {
-        "id": "268303d6163faf52",
-        "name": "SecureWatch (RiskWatch Physical Security Management)",
-        "was": "SecureWatch",
-        "change": "SecureWatch is now RiskWatch Physical Security Management; the description is reworded and a facility-security category added."
-      },
-      {
-        "id": "268b0495d16d6301",
-        "name": "BuildKite",
-        "change": "Product is current; replaced the quoted marketing text with a factual paraphrase."
-      },
-      {
-        "id": "26bc59b8442c4a80",
-        "name": "Snowflake AI Data Cloud",
-        "change": "Product is current; wording is now a paraphrase and analytics is added as a second category."
-      },
-      {
-        "id": "26bec0f46693eab7",
-        "name": "Axio360",
-        "change": "Product is current; description paraphrased and technology risk governance added as a category."
-      }
-    ],
-    "added": [
-      {
-        "id": "a4ca040870b55874",
-        "name": "Control-M",
-        "vendor": "BMC Software",
-        "sub": "Deployment, Configuration & Workload Automation",
-        "change": "Widely used enterprise workload automation product that was missing from the subcategory."
-      },
-      {
-        "id": "5d69f529aaa6bedb",
-        "name": "Pulumi",
-        "vendor": "Pulumi",
-        "sub": "Deployment, Configuration & Workload Automation",
-        "change": "Well-known infrastructure-as-code alternative to Terraform and OpenTofu that was missing from the catalogue."
-      },
-      {
-        "id": "881f737b5d21d84b",
-        "name": "Universal Automation Center",
-        "vendor": "Stonebranch",
-        "sub": "Deployment, Configuration & Workload Automation",
-        "change": "Recognised workload automation and orchestration platform that was missing from the subcategory."
-      },
-      {
-        "id": "d56c1765c40cc8ec",
-        "name": "Fluent Bit",
-        "vendor": "Cloud Native Computing Foundation (CNCF) – Fluent project",
-        "sub": "Observability, Events & AIOps",
-        "change": "Widely used CNCF telemetry agent for logs, metrics and traces that is missing from the observability list."
-      },
-      {
-        "id": "18baedeea3acdf67",
-        "name": "Zipkin",
-        "vendor": "OpenZipkin",
-        "sub": "Observability, Events & AIOps",
-        "change": "Well-known open-source tracing system, a counterpart to the listed Jaeger, that is missing from the catalogue."
-      },
-      {
-        "id": "d58f50641e76cd58",
-        "name": "Splunk Enterprise",
-        "vendor": "Splunk (Cisco)",
-        "sub": "Observability, Events & AIOps",
-        "change": "Splunk's core log search and analytics platform is missing, although other Splunk products are listed."
-      },
-      {
-        "id": "0e351632487e584f",
-        "name": "AWS Backup",
-        "vendor": "Amazon Web Services",
-        "sub": "Backup & Disaster Recovery",
-        "change": "Widely used native AWS backup service that was missing from the catalogue."
-      },
-      {
-        "id": "ae61eaac4140b914",
-        "name": "Azure Backup",
-        "vendor": "Microsoft",
-        "sub": "Backup & Disaster Recovery",
-        "change": "Major hyperscaler backup service missing from the catalogue."
-      },
-      {
-        "id": "e94083e09ab3f94f",
-        "name": "VMware Live Recovery",
-        "vendor": "Broadcom (VMware)",
-        "sub": "Backup & Disaster Recovery",
-        "change": "VMware's DR and cyber recovery offering was missing from the catalogue."
-      }
-    ],
-    "discontinued": [
-      {
-        "id": "241fdf874e77a6a6",
-        "name": "GitHub Copilot Workspace",
-        "change": "GitHub Copilot Workspace was a technical preview that was sunset on 30 May 2025. It was succeeded by other Copilot features such as Copilot Spaces and the coding agent."
-      }
-    ],
-    "errors": 0,
-    "searched": [
-      "Deployment, Configuration & Workload Automation",
-      "Observability, Events & AIOps",
-      "Backup & Disaster Recovery"
-    ],
-    "summary": "Checked 40 tools: 4 confirmed, 30 updated, 1 discontinued, 5 could not be verified. Searched Deployment, Configuration & Workload Automation, Observability, Events & AIOps, Backup & Disaster Recovery for missing products: 9 added."
   }
 ]
