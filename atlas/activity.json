@@ -1,5 +1,123 @@
 [
   {
+    "date": "2026-12-20",
+    "checked": 40,
+    "confirmed": 20,
+    "unverified": 10,
+    "updated": [
+      {
+        "id": "554459c9f439892e",
+        "name": "Factorial",
+        "change": "Replaced the marketing-style description with a factual one. A TechRadar review confirms Factorial is HR software with IT and procurement modules."
+      },
+      {
+        "id": "5675ad0a9081cdf4",
+        "name": "Treblle",
+        "change": "Treblle now presents itself as a runtime intelligence platform for API discovery, governance, observability and security, so I rewrote the description and switched the source to the producer's site."
+      },
+      {
+        "id": "56d6dd6f8469ea5d",
+        "name": "Klear.ai",
+        "change": "The description was a verbatim quote from the producer's site, so I replaced it with a paraphrase and added the product scope listed on the site."
+      },
+      {
+        "id": "57f2dd67b6be37ef",
+        "name": "Youforce",
+        "was": "Youforce (formerly Raet Youforce)",
+        "change": "The Visma page now redirects to the Visma group homepage, so I replaced the source with a Capterra profile and named the vendor Visma."
+      },
+      {
+        "id": "cd0fbf9625161ef7",
+        "name": "Amazon ElastiCache",
+        "change": "The listed URL was the AWS China site. I switched the URL to the global AWS page and the source to the AWS documentation, which describes ElastiCache as a managed in-memory data store and cache."
+      },
+      {
+        "id": "15bd1539e084372f",
+        "name": "Cleo Integration Cloud",
+        "change": "Cleo's platform page describes B2B, EDI, API and file integration, so I added the managed file transfer subcategory and tightened the description."
+      },
+      {
+        "id": "5a55b32f69b2f200",
+        "name": "Appian",
+        "change": "Appian now presents itself as an AI automation platform that unifies AI, data fabric and process automation, so I updated the description and source note."
+      },
+      {
+        "id": "5aa645193233f196",
+        "name": "SentinelOne Singularity Platform",
+        "change": "The product is still offered. I replaced the verbatim quote with a paraphrase and noted that the page covers the Singularity platform and the Complete edition."
+      },
+      {
+        "id": "5b0b63aa3b3f276c",
+        "name": "IT Software Asset Management (SAM)",
+        "change": "The product is still offered. I paraphrased the description, which was a verbatim quote, and added details from the current page."
+      },
+      {
+        "id": "5b10a76a9b6c111a",
+        "name": "Netwrix Privilege Secure",
+        "change": "The product is still offered. I rewrote the marketing-style description as a factual paraphrase and kept the formerly-SBPAM/Remediant note."
+      }
+    ],
+    "added": [
+      {
+        "id": "72f325e1053c51b7",
+        "name": "anecdotes Compliance OS",
+        "vendor": "anecdotes",
+        "sub": "Technology Governance, Risk & Compliance",
+        "change": "Widely recognised GRC and compliance automation platform missing from the catalogue."
+      },
+      {
+        "id": "575c17ad256b7924",
+        "name": "Panaseer Continuous Controls Monitoring Platform",
+        "vendor": "Panaseer",
+        "sub": "Technology Governance, Risk & Compliance",
+        "change": "Recognised continuous controls monitoring product for cyber risk and compliance reporting that is not yet listed."
+      },
+      {
+        "id": "b90f3ca2748ee861",
+        "name": "Strike Graph",
+        "vendor": "Strike Graph",
+        "sub": "Technology Governance, Risk & Compliance",
+        "change": "Established compliance management platform for security audits that is missing from the catalogue."
+      },
+      {
+        "id": "bf12d7bfc49a3a75",
+        "name": "Kion FinOps+",
+        "vendor": "Kion",
+        "sub": "IT Financial Management, TBM & FinOps",
+        "change": "Widely recognised FinOps Foundation member platform for cloud cost governance and optimization that is absent from the catalogue."
+      },
+      {
+        "id": "37edd4a65e63ac11",
+        "name": "Flexera One SaaS Management",
+        "vendor": "Flexera",
+        "sub": "Technology Vendor & Contract Management",
+        "change": "Widely recognised SaaS management product from Flexera. The catalogue has Flexera One IT Asset Management but not this SaaS offering."
+      },
+      {
+        "id": "18e16bab41efa050",
+        "name": "PyraCloud",
+        "vendor": "SoftwareOne",
+        "sub": "Technology Vendor & Contract Management",
+        "change": "Established software contract, renewal and procurement platform from a major software reseller that is missing from the catalogue."
+      },
+      {
+        "id": "1d5a0585c926ba8a",
+        "name": "Spendbase",
+        "vendor": "Spendbase",
+        "sub": "Technology Vendor & Contract Management",
+        "change": "SaaS subscription and procurement management platform missing from the catalogue."
+      }
+    ],
+    "discontinued": [],
+    "errors": 0,
+    "searched": [
+      "IT Financial Management, TBM & FinOps",
+      "Technology Governance, Risk & Compliance",
+      "Technology Vendor & Contract Management"
+    ],
+    "summary": "Checked 40 tools: 20 confirmed, 10 updated, 0 discontinued, 10 could not be verified. Searched IT Financial Management, TBM & FinOps, Technology Governance, Risk & Compliance, Technology Vendor & Contract Management for missing products: 7 added."
+  },
+  {
     "date": "2026-12-19",
     "checked": 40,
     "confirmed": 21,
@@ -9826,227 +9944,5 @@
       "Agentic AI & Intelligent Automation"
     ],
     "summary": "Checked 40 tools: 10 confirmed, 29 updated, 0 discontinued, 1 could not be verified. Searched Enterprise Architecture & Product Portfolio, Strategic Portfolio, Demand & Value Streams, Agentic AI & Intelligent Automation for missing products: 8 added."
-  },
-  {
-    "date": "2026-10-31",
-    "checked": 40,
-    "confirmed": 5,
-    "unverified": 6,
-    "updated": [
-      {
-        "id": "30e7adec9045ccef",
-        "name": "samQ",
-        "change": "Replaced Gartner source with producer-related samQ material and clarified the description; the product is still offered."
-      },
-      {
-        "id": "312579672746accf",
-        "name": "Mekari Talenta",
-        "change": "Replaced the Indonesian marketing slogan with a factual English description and moved to the English product page."
-      },
-      {
-        "id": "3158dfff1e11b594",
-        "name": "LogicManager",
-        "change": "Replaced the quoted marketing text with a factual paraphrase and used the platform page."
-      },
-      {
-        "id": "31795f82cf19b3cd",
-        "name": "Microsoft Dynamics 365 Finance",
-        "change": "Replaced the Gartner government-budgeting URL with the producer's Dynamics 365 Finance page and improved the description."
-      },
-      {
-        "id": "318ccf66adf95c0c",
-        "name": "OpenText Content Management (Extended ECM)",
-        "change": "Improved the description and recorded the third-party source."
-      },
-      {
-        "id": "2f8c74e4754f0885",
-        "name": "AppDynamics",
-        "change": "Description described a GitHub tool (DEXTER), not the product; replaced with a description of Cisco AppDynamics APM and a better source."
-      },
-      {
-        "id": "2f90e28beb5d95ab",
-        "name": "Fraxion",
-        "change": "Replaced the truncated quoted text with a short paraphrase of Fraxion's procure-to-pay offering."
-      },
-      {
-        "id": "2f96cb782d3c9ba4",
-        "name": "Okta",
-        "change": "Switched to Okta's current Workforce Identity product page and a paraphrased description instead of an old ebook quote."
-      },
-      {
-        "id": "3021391554fef67d",
-        "name": "Travis CI",
-        "change": "Replaced the truncated marketing quote with a neutral description from the product's GitHub page, which is third-party/community content."
-      },
-      {
-        "id": "30238ca1f575c167",
-        "name": "Webex",
-        "change": "Corrected the URL to Webex's own site and improved the description and source."
-      },
-      {
-        "id": "319dfb363e11a023",
-        "name": "Check Point SASE (formerly Harmony SASE)",
-        "was": "Check Point Harmony SASE",
-        "change": "Product is now branded Check Point SASE (formerly Harmony SASE); replaced the quote-style description with a factual one and a producer product page."
-      },
-      {
-        "id": "31d16833ab2e81f6",
-        "name": "Black Duck Polaris",
-        "change": "Replaced the marketing-style description with a factual one for the Polaris platform. The platform covers application security testing, so I added the security exposure subcategory."
-      },
-      {
-        "id": "326e979a5f60b012",
-        "name": "Exaforce Agentic SOC Platform",
-        "change": "Replaced the marketing-style description with a factual one. Third-party coverage describes it as an AI SOC platform covering detection, triage, investigation and response."
-      },
-      {
-        "id": "3281d275a983f881",
-        "name": "Amazon Q",
-        "change": "Amazon Q is a family of products: Amazon Q Business (enterprise assistant) and Amazon Q Developer (software assistant). The description and subcategories now cover both."
-      },
-      {
-        "id": "3285a48de962b355",
-        "name": "GitLab Duo Agent Platform",
-        "was": "GitLab Duo",
-        "change": "The current branding is GitLab Duo Agent Platform; replaced the quote with a factual description."
-      },
-      {
-        "id": "3536d4bbdfa171d1",
-        "name": "Cognigy.AI",
-        "change": "The description was a marketing quote about AI Agents. I replaced it with a factual paraphrase and noted that the vendor now trades as NiCE Cognigy."
-      },
-      {
-        "id": "35c8fc22a9d0c931",
-        "name": "Qualys VMDR",
-        "change": "The description quoted the Policy Audit module, not VMDR as a whole. I rewrote it to describe VMDR's vulnerability management scope."
-      },
-      {
-        "id": "35ca8419aeee1ed5",
-        "name": "Quantivate GRC Software Suite",
-        "change": "I replaced the truncated marketing quote with a factual description and added the IT governance, risk and compliance subcategory."
-      },
-      {
-        "id": "32fbec28cf9dc86a",
-        "name": "Culture Amp",
-        "change": "Description rewritten as a neutral paraphrase instead of marketing copy; the product is still offered."
-      },
-      {
-        "id": "3350fb02d95962c0",
-        "name": "Epiphany Intelligence Platform",
-        "change": "Replaced the quoted sentence with a paraphrase. Epiphany is also described as validating attack paths, so I added a short note on that."
-      },
-      {
-        "id": "33729f497e538511",
-        "name": "IBM UrbanCode Release",
-        "change": "The entry's description was only a figure caption. IBM has withdrawn UrbanCode Release 6.2.x from support, so I rewrote the description and noted that."
-      },
-      {
-        "id": "33ec8dea35dd3bc3",
-        "name": "Resolver Core",
-        "change": "Replaced the third-party source with Resolver's own site. Resolver Core is still offered and also covers incident and investigation management."
-      },
-      {
-        "id": "33ee7df8bbcfad7d",
-        "name": "Cloudian HyperStore Manager",
-        "change": "Replaced quoted HyperStore marketing line with a description of the management console, citing an analyst report."
-      },
-      {
-        "id": "34e1a8332e3b986f",
-        "name": "Llama (enterprise/Llama API)",
-        "change": "Switched source to Meta's official Llama API Python library repository instead of Wikipedia."
-      },
-      {
-        "id": "35e7000091c8c922",
-        "name": "GFI LanGuard",
-        "change": "GFI LanGuard is still offered; I moved the source to the producer's current product page and added patch management to the classification."
-      },
-      {
-        "id": "35f029c5455dece2",
-        "name": "Vertiv Environet Alert",
-        "was": "Vertiv Liebert Environet / Avocent",
-        "change": "The Vertiv Environet page now describes Environet Alert, facility monitoring software for data center hardware, so I corrected the name, description and categories."
-      },
-      {
-        "id": "360bb7c2c1c6e403",
-        "name": "AllSight",
-        "change": "AllSight is a Sassafras KeyServer-platform product that integrates with TeamDynamix, so I wrote a proper description and a note on the limitations."
-      },
-      {
-        "id": "361610f92ee25d81",
-        "name": "Sophos Intercept X (Sophos Central)",
-        "change": "Sophos Intercept X is still offered, so I replaced the truncated PDF excerpt with a proper description and a Sophos blog source."
-      },
-      {
-        "id": "366abcff59aa3299",
-        "name": "System Center Virtual Machine Manager (SCVMM)",
-        "change": "SCVMM is a virtualization and datacenter management tool, not an observability tool, so I corrected the description, source and category."
-      }
-    ],
-    "added": [
-      {
-        "id": "5517559be00eea44",
-        "name": "Nexthink Infinity",
-        "vendor": "Nexthink",
-        "sub": "Endpoint Management & Employee Experience",
-        "change": "Widely recognised DEX platform missing from the endpoint management and employee experience subcategory."
-      },
-      {
-        "id": "b3ec3d17e9ec88d2",
-        "name": "Automox",
-        "vendor": "Automox",
-        "sub": "Endpoint Management & Employee Experience",
-        "change": "Well-known cloud patch and endpoint configuration platform not yet in the catalogue."
-      },
-      {
-        "id": "c2d25e6808e543b8",
-        "name": "Axonius Cybersecurity Asset Management Platform",
-        "vendor": "Axonius",
-        "sub": "IT Assets, Software & Configuration",
-        "change": "Widely recognised cyber asset inventory platform that is missing from the asset category."
-      },
-      {
-        "id": "e165c2af3e3c4239",
-        "name": "i-doit",
-        "vendor": "synetics GmbH",
-        "sub": "IT Assets, Software & Configuration",
-        "change": "Well-known CMDB and IT documentation product in the DACH region, absent from the catalogue."
-      },
-      {
-        "id": "e3626c455d05818c",
-        "name": "Virima ITAM and CMDB",
-        "vendor": "Virima",
-        "sub": "IT Assets, Software & Configuration",
-        "change": "Dedicated ITAM and CMDB vendor with discovery and service mapping, not yet listed."
-      },
-      {
-        "id": "92caf172120a1052",
-        "name": "HappyFox Service Desk",
-        "vendor": "HappyFox",
-        "sub": "IT Service Management & Support",
-        "change": "Widely used cloud ITSM service desk missing from the catalogue."
-      },
-      {
-        "id": "09ed67a74fccb312",
-        "name": "ConnectWise PSA",
-        "vendor": "ConnectWise",
-        "sub": "IT Service Management & Support",
-        "change": "Leading MSP PSA with service desk ticketing, not yet listed."
-      },
-      {
-        "id": "fd60c1049f4cfd0f",
-        "name": "SuperOps",
-        "vendor": "SuperOps",
-        "sub": "IT Service Management & Support",
-        "change": "Recognised MSP-focused service desk and PSA platform missing from the catalogue."
-      }
-    ],
-    "discontinued": [],
-    "errors": 0,
-    "searched": [
-      "IT Assets, Software & Configuration",
-      "Endpoint Management & Employee Experience",
-      "IT Service Management & Support"
-    ],
-    "summary": "Checked 40 tools: 5 confirmed, 29 updated, 0 discontinued, 6 could not be verified. Searched IT Assets, Software & Configuration, Endpoint Management & Employee Experience, IT Service Management & Support for missing products: 8 added."
   }
 ]
