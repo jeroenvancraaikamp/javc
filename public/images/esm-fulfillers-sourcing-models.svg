@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-label="Own versus total fulfillers per sourcing model" font-family="Georgia, 'Times New Roman', serif">
+<rect width="760" height="400" fill="#ffffff"/>
+<text x="20.0" y="26.0" font-size="17" fill="#191919" text-anchor="start" font-weight="bold" font-style="normal">Outsourcing moves fulfillers, it doesn't remove them</text>
+<text x="20.0" y="48.0" font-size="13" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">Fulfillers per sourcing model, as % of the in-house baseline (indicative)</text>
+<rect x="20" y="64" width="14" height="10" rx="2" fill="#257de0"/>
+<text x="40.0" y="73.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal">On your own payroll</text>
+<rect x="200" y="64" width="14" height="10" rx="2" fill="#f47230"/>
+<text x="220.0" y="73.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal">Total working in the ESM platform</text>
+<line x1="215.0" x2="215.0" y1="92" y2="350" stroke="#bdbdbd" stroke-width="1" />
+<text x="215.0" y="368.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">0%</text>
+<line x1="273.8" x2="273.8" y1="92" y2="350" stroke="#e6e6e6" stroke-width="1" />
+<text x="273.8" y="368.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">20%</text>
+<line x1="332.5" x2="332.5" y1="92" y2="350" stroke="#e6e6e6" stroke-width="1" />
+<text x="332.5" y="368.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">40%</text>
+<line x1="391.2" x2="391.2" y1="92" y2="350" stroke="#e6e6e6" stroke-width="1" />
+<text x="391.2" y="368.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">60%</text>
+<line x1="450.0" x2="450.0" y1="92" y2="350" stroke="#e6e6e6" stroke-width="1" />
+<text x="450.0" y="368.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">80%</text>
+<line x1="508.8" x2="508.8" y1="92" y2="350" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="508.8" y="368.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">100%</text>
+<line x1="567.5" x2="567.5" y1="92" y2="350" stroke="#e6e6e6" stroke-width="1" />
+<text x="567.5" y="368.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">120%</text>
+<line x1="626.2" x2="626.2" y1="92" y2="350" stroke="#e6e6e6" stroke-width="1" />
+<text x="626.2" y="368.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">140%</text>
+<line x1="685.0" x2="685.0" y1="92" y2="350" stroke="#e6e6e6" stroke-width="1" />
+<text x="685.0" y="368.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">160%</text>
+<text x="203.0" y="135.2" font-size="13" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">Fully onshore, in-house</text>
+<circle cx="508.8" cy="122.2" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="518.8" y="126.2" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">100%</text>
+<circle cx="508.8" cy="140.2" r="6" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="518.8" y="144.2" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">100%</text>
+<text x="203.0" y="197.8" font-size="13" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">Nearshore SSC, own entity</text>
+<circle cx="508.8" cy="184.8" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="518.8" y="188.8" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">100%</text>
+<rect x="508.8" y="196.8" width="44.1" height="12" rx="4" fill="#f47230"/>
+<text x="558.8" y="206.8" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">100–115%</text>
+<text x="203.0" y="260.2" font-size="13" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">Partly outsourced</text>
+<rect x="391.2" y="241.2" width="58.8" height="12" rx="4" fill="#257de0"/>
+<text x="456.0" y="251.2" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">60–80%</text>
+<rect x="523.4" y="259.2" width="44.1" height="12" rx="4" fill="#f47230"/>
+<text x="573.5" y="269.2" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">105–120%</text>
+<text x="203.0" y="322.8" font-size="13" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">Largely offshore (e.g. India)</text>
+<rect x="303.1" y="303.8" width="58.8" height="12" rx="4" fill="#257de0"/>
+<text x="367.9" y="313.8" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">30–50%</text>
+<rect x="567.5" y="321.8" width="88.1" height="12" rx="4" fill="#f47230"/>
+<text x="661.6" y="331.8" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">120–150%</text>
+</svg>

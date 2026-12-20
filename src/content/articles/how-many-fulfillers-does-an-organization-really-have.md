@@ -27,6 +27,8 @@ When people talk about Enterprise Service Management (ESM), they usually think o
 | 10,000 | ~8% | ~800 | ~13.5% | ~1,350 |
 | 15,000 | ~7.5% | ~1,125 | ~13% | ~1,950 |
 
+![Line chart: fulfillers as a share of all employees fall from about 13% (19% incl. customer and field service) at 100 employees to about 7.5% (13%) at 15,000 employees](/images/esm-fulfillers-share-by-size.svg)
+
 ### Where do those fulfillers sit?
 
 As an indicative share of total headcount:
@@ -75,6 +77,8 @@ Work that crosses borders, time zones and organizations needs tight workflows, c
 | Partly outsourced (e.g. service desk, payroll) | 60–80% | 105–120% |
 | Largely outsourced offshore (e.g. India) | 30–50% | 120–150% |
 
+![Range chart: the more work is outsourced, the fewer fulfillers on your own payroll (down to 30–50%) but the more fulfillers in the platform in total (up to 120–150%)](/images/esm-fulfillers-sourcing-models.svg)
+
 **In short:** to estimate an organization's fulfiller population, don't just look at its own headcount. Look at everyone who handles work in the platform, regardless of contract or location.
 
 ## Then comes AI: from fulfiller to supervisor
@@ -107,6 +111,8 @@ An indicative scenario for back-office ESM:
 | AI-assisted (copilots, self-service, routing) | 1–2 years | 80–90% | an assistant alongside almost every fulfiller |
 | Agentic on well-defined processes | 2–4 years | 60–75% | agents handle 20–40% of the volume |
 | Agentic at scale | 4+ years | 40–60% | agents as full-fledged "colleagues" |
+
+![Bar chart: human back-office fulfillers fall from 100% today to 80–90% with AI assistance, 60–75% with agents on defined processes and 40–60% with agents at scale](/images/esm-fulfillers-ai-phases.svg)
 
 **In short:** the question "how many fulfillers does an organization have?" takes on a new meaning. The number of human fulfillers goes down, while the number of processes and actions on the ESM platform goes up. If you plan licenses, capacity or business cases on headcount, revisit that assumption in the coming years, because agents will soon count too.
 

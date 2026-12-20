@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" role="img" aria-label="Fulfillers as a share of all employees by organization size" font-family="Georgia, 'Times New Roman', serif">
+<rect width="760" height="430" fill="#ffffff"/>
+<text x="10.0" y="26.0" font-size="17" fill="#191919" text-anchor="start" font-weight="bold" font-style="normal">Fulfillers as a share of all employees</text>
+<text x="10.0" y="48.0" font-size="13" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">Indicative estimate, by organization size</text>
+<line x1="60" x2="585" y1="370.0" y2="370.0" stroke="#bdbdbd" stroke-width="1"/>
+<text x="52.0" y="374.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">0%</text>
+<line x1="60" x2="585" y1="295.0" y2="295.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="52.0" y="299.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">5%</text>
+<line x1="60" x2="585" y1="220.0" y2="220.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="52.0" y="224.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">10%</text>
+<line x1="60" x2="585" y1="145.0" y2="145.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="52.0" y="149.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">15%</text>
+<line x1="60" x2="585" y1="70.0" y2="70.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="52.0" y="74.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">20%</text>
+<text x="60.0" y="390.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">100</text>
+<text x="135.0" y="390.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">500</text>
+<text x="210.0" y="390.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">1,000</text>
+<text x="285.0" y="390.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">2,500</text>
+<text x="360.0" y="390.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">5,000</text>
+<text x="435.0" y="390.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">7,500</text>
+<text x="510.0" y="390.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">10,000</text>
+<text x="585.0" y="390.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">15,000</text>
+<text x="322.5" y="418.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">Number of employees</text>
+<polyline points="60.0,85.0 135.0,115.0 210.0,130.0 285.0,145.0 360.0,152.5 435.0,160.0 510.0,167.5 585.0,175.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="60.0" cy="85.0" r="4.5" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="135.0" cy="115.0" r="4.5" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="210.0" cy="130.0" r="4.5" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="285.0" cy="145.0" r="4.5" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="360.0" cy="152.5" r="4.5" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="435.0" cy="160.0" r="4.5" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="510.0" cy="167.5" r="4.5" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="585.0" cy="175.0" r="4.5" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="595.0" y="172.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="bold" font-style="normal">Incl. Customer &amp;</text>
+<text x="595.0" y="187.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="bold" font-style="normal">Field Service</text>
+<text x="595.0" y="202.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">~13% (~1,950 people)</text>
+<text x="68.0" y="76.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">~19%</text>
+<polyline points="60.0,175.0 135.0,197.5 210.0,212.5 285.0,227.5 360.0,235.0 435.0,242.5 510.0,250.0 585.0,257.5" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="60.0" cy="175.0" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="135.0" cy="197.5" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="210.0" cy="212.5" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="285.0" cy="227.5" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="360.0" cy="235.0" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="435.0" cy="242.5" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="510.0" cy="250.0" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="585.0" cy="257.5" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="595.0" y="254.5" font-size="12.5" fill="#191919" text-anchor="start" font-weight="bold" font-style="normal">Back-office ESM</text>
+<text x="595.0" y="269.5" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">~7.5% (~1,125 people)</text>
+<text x="68.0" y="166.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">~13%</text>
+</svg>

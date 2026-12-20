@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-label="Expected human fulfillers per AI phase" font-family="Georgia, 'Times New Roman', serif">
+<rect width="760" height="440" fill="#ffffff"/>
+<text x="10.0" y="26.0" font-size="17" fill="#191919" text-anchor="start" font-weight="bold" font-style="normal">From fulfiller to supervisor</text>
+<text x="10.0" y="48.0" font-size="13" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">Human back-office fulfillers as % of today's level, expected range per AI phase</text>
+<line x1="60" x2="740" y1="350.0" y2="350.0" stroke="#bdbdbd" stroke-width="1"/>
+<text x="52.0" y="354.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">0%</text>
+<line x1="60" x2="740" y1="287.5" y2="287.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="52.0" y="291.5" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">25%</text>
+<line x1="60" x2="740" y1="225.0" y2="225.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="52.0" y="229.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">50%</text>
+<line x1="60" x2="740" y1="162.5" y2="162.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="52.0" y="166.5" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">75%</text>
+<line x1="60" x2="740" y1="100.0" y2="100.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="52.0" y="104.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">100%</text>
+<rect x="118.0" y="100.0" width="54" height="250.0" fill="#257de0"/>
+<text x="145.0" y="92.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="bold" font-style="normal">100%</text>
+<text x="145.0" y="370.0" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold" font-style="normal">Today, limited AI</text>
+<text x="145.0" y="387.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">now</text>
+<text x="145.0" y="404.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="italic">agents: barely any</text>
+<rect x="288.0" y="150.0" width="54" height="200.0" fill="#257de0"/>
+<rect x="288.0" y="125.0" width="54" height="23.0" rx="4" fill="#257de0" fill-opacity="0.35"/>
+<text x="315.0" y="117.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="bold" font-style="normal">80–90%</text>
+<text x="315.0" y="370.0" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold" font-style="normal">AI-assisted</text>
+<text x="315.0" y="387.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">1–2 years</text>
+<text x="315.0" y="404.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="italic">copilot per fulfiller</text>
+<rect x="458.0" y="200.0" width="54" height="150.0" fill="#257de0"/>
+<rect x="458.0" y="162.5" width="54" height="35.5" rx="4" fill="#257de0" fill-opacity="0.35"/>
+<text x="485.0" y="154.5" font-size="13" fill="#191919" text-anchor="middle" font-weight="bold" font-style="normal">60–75%</text>
+<text x="485.0" y="370.0" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold" font-style="normal">Agentic, defined processes</text>
+<text x="485.0" y="387.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">2–4 years</text>
+<text x="485.0" y="404.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="italic">agents: 20–40% of volume</text>
+<rect x="628.0" y="250.0" width="54" height="100.0" fill="#257de0"/>
+<rect x="628.0" y="200.0" width="54" height="48.0" rx="4" fill="#257de0" fill-opacity="0.35"/>
+<text x="655.0" y="192.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="bold" font-style="normal">40–60%</text>
+<text x="655.0" y="370.0" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold" font-style="normal">Agentic at scale</text>
+<text x="655.0" y="387.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">4+ years</text>
+<text x="655.0" y="404.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" font-style="italic">agents as “colleagues”</text>
+<rect x="502" y="58" width="14" height="10" rx="2" fill="#257de0"/>
+<text x="522.0" y="67.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">at least</text>
+<rect x="580" y="58" width="14" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="600.0" y="67.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">expected range</text>
+</svg>
