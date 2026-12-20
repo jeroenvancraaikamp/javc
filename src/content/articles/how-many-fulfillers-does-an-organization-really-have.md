@@ -10,6 +10,7 @@ readingTime: 8
 popular: false
 draft: false
 lang: en
+linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7540421220610232320/
 ---
 
 When people talk about Enterprise Service Management (ESM), they usually think of IT first. But fulfillers, the people who actually handle requests, incidents and tasks, work all across the organization: IT, HR, Finance, Security, Risk & Compliance, Facilities, Legal and Procurement. So how big is that group? And what happens to it when work is outsourced, or when AI starts doing part of it?
