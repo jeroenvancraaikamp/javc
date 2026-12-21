@@ -9,7 +9,7 @@ readingTime: 11
 popular: false
 draft: false
 lang: en
-linkedin: ''
+linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7540803812660236288/
 ---
 
 **In short:** After the AI winters of roughly 1974–1980 and 1987–1993, people are asking whether a third one is coming. I see three routes. The economic route (a gap of almost $1 trillion between AI investment and AI revenue) will probably lead to a correction, but rarely to a real winter. The security route is new: AI now finds and exploits vulnerabilities on its own, which caused a wave of breaches in late 2026, and the CEOs of Microsoft, Anthropic and OpenAI are themselves asking for legal limits. The geopolitical route follows from the race between the US and China, with export controls on Nvidia and ASML and rising tension around Taiwan. My estimate: a 30–40% chance of an AI winter 3.0 within five years, with 2027–2029 as the critical window.
