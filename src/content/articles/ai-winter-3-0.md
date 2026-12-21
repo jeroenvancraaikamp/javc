@@ -4,6 +4,7 @@ date: 2026-12-21T15:30
 categories:
   - AI4IT
 excerpt: IT has seen two AI winters before. Is a third one coming? In my view the answer is "quite possibly", but not for the reason most people expect. Winter 3.0 is more likely to come from security or geopolitics than from disappointment.
+image: /Three Routes Through AI Winter.png
 readingTime: 11
 popular: false
 draft: false
