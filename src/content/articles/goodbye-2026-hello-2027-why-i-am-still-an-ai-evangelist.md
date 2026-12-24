@@ -11,7 +11,7 @@ readingTime: 8
 popular: false
 draft: false
 lang: en
-linkedin: ''
+linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7541843702743330817/
 ---
 
 **In short:** 2026 was the year I stopped just talking about AI and started building with it, and I had more fun at work than I have had in years. It was also the year in which AI started to grow up, and in which customers got more choice than ever. For 2027 I expect smarter agents, better conversations about value, and more time for the work that matters.
