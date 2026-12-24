@@ -1,5 +1,163 @@
 [
   {
+    "date": "2026-12-24",
+    "checked": 40,
+    "confirmed": 9,
+    "unverified": 16,
+    "updated": [
+      {
+        "id": "7274f6db095a4c68",
+        "name": "PRTG Network Monitor",
+        "change": "PRTG Network Monitor is still offered, but it is a general infrastructure monitoring tool, so I added the observability subcategory."
+      },
+      {
+        "id": "729393c659487d64",
+        "name": "ChatGPT Enterprise",
+        "change": "The product is still offered; I replaced the third-party blog source with OpenAI's own help-centre article."
+      },
+      {
+        "id": "72a65e1003752685",
+        "name": "ALVAO IT Service Management",
+        "change": "The product is current. I replaced the pre-release documentation link with the Microsoft marketplace listing and paraphrased the description. The listing also covers IT asset management."
+      },
+      {
+        "id": "72c5a71c180d4ba5",
+        "name": "DigitalXForce",
+        "change": "The product is current, and a June 2026 press release announces the Enterprise TRiSCM platform. I switched the source to the products page, paraphrased the description and added IT governance, risk and compliance."
+      },
+      {
+        "id": "72eb904bf577ba1a",
+        "name": "Hyperproof",
+        "change": "The product is current and the producer's product page matches the entry. I paraphrased the quoted description and added IT governance, risk and compliance."
+      },
+      {
+        "id": "7334adf37f60aa66",
+        "name": "Power IQ",
+        "change": "Power IQ is still offered by Sunbird, but the cited 6.2 announcement is outdated because later versions (6.3 and 7.0) exist. I pointed to a newer producer page."
+      },
+      {
+        "id": "74955ed0198c2390",
+        "name": "Xurrent",
+        "change": "Product is still offered; the description was a verbatim quote, so I replaced it with a paraphrase from the producer's platform page."
+      },
+      {
+        "id": "74b27580bf1e7b66",
+        "name": "CloudBees Platform",
+        "change": "The CloudBees Platform is still offered; I switched the source to the producer's platform page, which fits the entry name better than the CloudBees CI docs."
+      },
+      {
+        "id": "74c0a88023495db6",
+        "name": "Tufin Orchestration Suite",
+        "change": "Product is still current (R24-1 release); I replaced the reseller source with Tufin's own page."
+      },
+      {
+        "id": "74db7bd3f104d1bd",
+        "name": "Grafana Enterprise Stack",
+        "change": "Grafana Enterprise is still offered; I replaced the 2021 press release with the producer's current Enterprise page."
+      },
+      {
+        "id": "76c94d65cf92d9f2",
+        "name": "Fortra SSE (formerly Lookout SSE)",
+        "was": "Lookout SSE",
+        "change": "Fortra acquired Lookout's Cloud Security (SSE) business in May 2025, so the product is now Fortra's and the vendor and URL changed."
+      },
+      {
+        "id": "75658cd885c5d84b",
+        "name": "BMC Helix Operations Management with AIOps",
+        "change": "Product is still offered; the url now points to the BMC Helix AIOps documentation and the source is BMC's own page, replacing the docs.helixops.ai mirror."
+      },
+      {
+        "id": "75b5b74b54d97585",
+        "name": "People365",
+        "change": "People365 is still offered; its own website is now people365.com, so I switched the source to the producer's page."
+      },
+      {
+        "id": "75c41043ba86da6b",
+        "name": "VulScan",
+        "change": "VulScan is still offered; I replaced the datasheet with the producer's current product page."
+      },
+      {
+        "id": "7657997af718d1e6",
+        "name": "Tencent Cloud TI-ONE Platform",
+        "was": "Tencent Cloud TI Platform",
+        "change": "The product is now called Tencent Cloud TI-ONE Platform and the product page has moved to tencentcloud.com. It is now described as a platform for training and inference of large models as well as machine learning."
+      }
+    ],
+    "added": [
+      {
+        "id": "dabcc4f54c5c50be",
+        "name": "Snow Atlas",
+        "vendor": "Flexera",
+        "sub": "IT Assets, Software & Configuration",
+        "change": "Snow Atlas is Flexera's current platform for the Snow ITAM and SAM products, and it was missing from the catalogue."
+      },
+      {
+        "id": "a8c9f81fc3789ac2",
+        "name": "OCS Inventory NG",
+        "vendor": "OCS Inventory (Open Computer and Software Inventory Next Generation)",
+        "sub": "IT Assets, Software & Configuration",
+        "change": "OCS Inventory NG is a widely used open-source IT inventory tool that was missing from the catalogue."
+      },
+      {
+        "id": "848c4d5e6ea970fd",
+        "name": "Faddom",
+        "vendor": "Faddom",
+        "sub": "IT Assets, Software & Configuration",
+        "change": "Faddom is a recognised agentless discovery and dependency-mapping product that was missing from the catalogue."
+      },
+      {
+        "id": "edcacef8bcf68b57",
+        "name": "BlackBerry UEM",
+        "vendor": "BlackBerry",
+        "sub": "Endpoint Management & Employee Experience",
+        "change": "Widely recognised UEM product from BlackBerry that is missing from the endpoint management list."
+      },
+      {
+        "id": "c6a7b8355b3071e8",
+        "name": "baramundi Management Suite",
+        "vendor": "baramundi software AG",
+        "sub": "Endpoint Management & Employee Experience",
+        "change": "Established European unified endpoint management suite that is missing from the catalogue."
+      },
+      {
+        "id": "ee6ab7c78d321995",
+        "name": "Esper Deploy",
+        "vendor": "Esper",
+        "sub": "Endpoint Management & Employee Experience",
+        "change": "Recognised MDM platform for dedicated and kiosk device fleets that is not yet listed."
+      },
+      {
+        "id": "d1df5afacd90e45c",
+        "name": "OTOBO",
+        "vendor": "Rother OSS",
+        "sub": "IT Service Management & Support",
+        "change": "Widely used open-source ITSM and ticketing platform, distinct from the listed OTRS and Znuny."
+      },
+      {
+        "id": "45816cd9ad4ea3f0",
+        "name": "Deskpro",
+        "vendor": "Deskpro",
+        "sub": "IT Service Management & Support",
+        "change": "Recognised help desk and ITSM/ESM vendor that is missing from the catalogue."
+      },
+      {
+        "id": "a126d909b99ee66d",
+        "name": "FireHydrant",
+        "vendor": "FireHydrant (Freshworks)",
+        "sub": "IT Service Management & Support",
+        "change": "Well-known incident management product comparable to the listed Rootly, incident.io and PagerDuty."
+      }
+    ],
+    "discontinued": [],
+    "errors": 0,
+    "searched": [
+      "IT Assets, Software & Configuration",
+      "Endpoint Management & Employee Experience",
+      "IT Service Management & Support"
+    ],
+    "summary": "Checked 40 tools: 9 confirmed, 15 updated, 0 discontinued, 16 could not be verified. Searched IT Assets, Software & Configuration, Endpoint Management & Employee Experience, IT Service Management & Support for missing products: 9 added."
+  },
+  {
     "date": "2026-12-23",
     "checked": 40,
     "confirmed": 20,
@@ -9454,194 +9612,5 @@
       "Communication & Messaging Servers"
     ],
     "summary": "Checked 40 tools: 6 confirmed, 29 updated, 0 discontinued, 5 could not be verified. Searched Application Servers & Runtimes, Caches & In-memory Data Stores, Communication & Messaging Servers for missing products: 9 added."
-  },
-  {
-    "date": "2026-11-05",
-    "checked": 40,
-    "confirmed": 14,
-    "unverified": 3,
-    "updated": [
-      {
-        "id": "4afafd78873a1bed",
-        "name": "SAP Integration Suite",
-        "change": "Product is current; switched to the main SAP product page and rewrote the description in plain wording, with the url pointing to the SAP product page."
-      },
-      {
-        "id": "4b26b0e248e2fdc3",
-        "name": "Setyl",
-        "change": "Setyl is still offered; its homepage now covers hardware and software asset management, spend and compliance, so the description was refreshed."
-      },
-      {
-        "id": "4b4e7edcef08f346",
-        "name": "greytHR",
-        "change": "greytHR is still offered, but the description copied marketing text with a typo; replaced with a factual paraphrase of the homepage."
-      },
-      {
-        "id": "4b7b16d357482c59",
-        "name": "Apache Maven",
-        "change": "Maven is active; url changed to the Maven project site and the description to a clean paraphrase."
-      },
-      {
-        "id": "49ff6be8ecc9e193",
-        "name": "SAP Concur",
-        "change": "Switched the source to SAP Concur's own site, pointed the URL at the product, and added expense and invoice scope."
-      },
-      {
-        "id": "4a4a55fe5158a99e",
-        "name": "Idira (formerly CyberArk) Privileged Access Manager",
-        "change": "Replaced the Gartner reviews source with Palo Alto Networks' own Idira page. CyberArk was rebranded as Idira in May 2026."
-      },
-      {
-        "id": "4af688cd0e45da8a",
-        "name": "OutSystems",
-        "change": "Rewrote the description as a paraphrase. OutSystems now presents itself as a low-code platform for building apps and AI agents."
-      },
-      {
-        "id": "495a441f3234794e",
-        "name": "BlackLine",
-        "change": "Replaced the Gartner Reviews source, which had a tracking parameter, with BlackLine's own site. The platform is now described as agentic financial operations covering record-to-report and invoice-to-cash."
-      },
-      {
-        "id": "495c0da8896ec10b",
-        "name": "Vigilent",
-        "change": "Replaced the quoted PDF excerpt with a short paraphrase from Vigilent's homepage. Added power and cooling as a subcategory because the product optimizes cooling."
-      },
-      {
-        "id": "495e1a96f79736fa",
-        "name": "Bacula Enterprise",
-        "change": "The product is current. Replaced the truncated quoted description with a paraphrase of the producer's documentation page."
-      },
-      {
-        "id": "498d8e7ce1254206",
-        "name": "Shuffle",
-        "change": "Product is current. Replaced the verbatim quote with a paraphrase and added the security-orchestration subcategory."
-      },
-      {
-        "id": "49dbc2e1fb395e20",
-        "name": "H3C Intelligent Management Center (IMC)",
-        "change": "Product page is live. Replaced the description, which contained a stray 'Content type' fragment, with a clean paraphrase."
-      },
-      {
-        "id": "4d7fe5fc84e261b0",
-        "name": "Fexa CMMS",
-        "change": "Replaced the marketing-style description with a factual one, based on a third-party directory because I could not check the producer page."
-      },
-      {
-        "id": "4c104eab432ef7a4",
-        "name": "Camel 360",
-        "change": "Switched to the producer's own site as the source and rewrote the description to cover vulnerability scanning and risk matrices."
-      },
-      {
-        "id": "4c24b3db51d84595",
-        "name": "SEEBURGER Business Integration Suite",
-        "change": "Replaced the quoted marketing text with a short paraphrase and pointed to the dedicated BIS product page."
-      },
-      {
-        "id": "4c905edd85167ff0",
-        "name": "USU IT Service Management",
-        "change": "The old source described USU service monitoring, not ITSM. Replaced it with the USU IT Service Management page and a new description."
-      },
-      {
-        "id": "4cc7522103388082",
-        "name": "Brinqa Attack Surface Intelligence Platform",
-        "change": "Switched to Brinqa's own site and updated the description to its current exposure-management positioning."
-      },
-      {
-        "id": "4e83d9dcb8e083f4",
-        "name": "Levelpath",
-        "change": "Levelpath is now positioned as an autonomous source-to-pay procurement platform (Ranger); the description was a vague quote and is replaced by a factual paraphrase."
-      },
-      {
-        "id": "4f1bb855a9114e44",
-        "name": "Rapid7 InsightIDR",
-        "change": "Docs moved to docs.rapid7.com and InsightIDR is now described as SIEM/XDR; the source URL and description were updated."
-      },
-      {
-        "id": "4ffa9a8321abab1a",
-        "name": "resilienceOS",
-        "change": "Description was a quoted support-service sentence; replaced with a paraphrase of what resilienceOS does, and added a second subcategory is not warranted."
-      },
-      {
-        "id": "4ffe0658bf34709f",
-        "name": "NuView HCM",
-        "change": "Switched to IgniteTech's own NuView page; the product now comprises NuView HRMS and CORT Payroll."
-      },
-      {
-        "id": "5124166db4b2ce6c",
-        "name": "Prometheus",
-        "change": "Replaced the news-article source with CNCF's Prometheus project report and a paraphrased description."
-      },
-      {
-        "id": "514968802814d958",
-        "name": "Hosted Graphite",
-        "change": "Replaced the truncated quote with a paraphrased description from MetricFire's Hosted Graphite page."
-      }
-    ],
-    "added": [
-      {
-        "id": "1aede39f2aceb815",
-        "name": "Denodo Platform",
-        "vendor": "Denodo",
-        "sub": "Data Platforms & Governance",
-        "change": "Widely recognised data virtualization and logical data management platform that is missing from the catalogue."
-      },
-      {
-        "id": "b2151c79c62ff4fc",
-        "name": "SAP Datasphere",
-        "vendor": "SAP",
-        "sub": "Data Platforms & Governance",
-        "change": "SAP's data warehouse, catalog and data fabric service is missing. Only the BTP umbrella is listed."
-      },
-      {
-        "id": "6feddcc9634652bd",
-        "name": "AWS Glue",
-        "vendor": "Amazon Web Services",
-        "sub": "Data Platforms & Governance",
-        "change": "Widely used AWS data integration and catalog service that is missing. Redshift is listed, but Glue is not."
-      },
-      {
-        "id": "d9fc80ddf0ac4365",
-        "name": "Anaconda AI Platform",
-        "vendor": "Anaconda",
-        "sub": "Data Science & Machine Learning Platforms",
-        "change": "Widely used open-source data science distribution and enterprise platform that was missing."
-      },
-      {
-        "id": "16d2d6c18b4502f8",
-        "name": "Anyscale (Ray)",
-        "vendor": "Anyscale",
-        "sub": "Data Science & Machine Learning Platforms",
-        "change": "Leading distributed ML compute platform and framework that was missing."
-      },
-      {
-        "id": "86f69df399697379",
-        "name": "Posit Workbench",
-        "vendor": "Posit",
-        "sub": "Data Science & Machine Learning Platforms",
-        "change": "Widely used enterprise R/Python data science environment that was missing."
-      },
-      {
-        "id": "f36f64f24d21422b",
-        "name": "Traefik Hub",
-        "vendor": "Traefik Labs",
-        "sub": "API Gateways & Service Connectivity",
-        "change": "Widely used cloud-native gateway vendor whose commercial API gateway and management product was missing."
-      },
-      {
-        "id": "e1afbadf5a4f08c9",
-        "name": "Envoy Proxy",
-        "vendor": "Cloud Native Computing Foundation (Envoy project)",
-        "sub": "API Gateways & Service Connectivity",
-        "change": "Foundational open-source proxy and gateway project for service connectivity that was missing."
-      }
-    ],
-    "discontinued": [],
-    "errors": 0,
-    "searched": [
-      "Data Platforms & Governance",
-      "Data Science & Machine Learning Platforms",
-      "API Gateways & Service Connectivity"
-    ],
-    "summary": "Checked 40 tools: 14 confirmed, 23 updated, 0 discontinued, 3 could not be verified. Searched Data Platforms & Governance, Data Science & Machine Learning Platforms, API Gateways & Service Connectivity for missing products: 8 added."
   }
 ]
