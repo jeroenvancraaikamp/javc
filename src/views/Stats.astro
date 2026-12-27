@@ -22,7 +22,7 @@ const title = M[part];
 ---
 <Base title={`${title} · ${M.label}`} pageTitle={title} crumbs={[{ label: M.label, href: url(lang, '/stats/') }, { label: title }]} noindex translated>
   <div class="wrap stats" data-lang={lang} data-part={part} data-login={TEXT.login} data-error={TEXT.error}>
-    <nav class="stats-tabs">{STATS_PARTS.map((p) => <a href={url(lang, p.path)} class:list={{ on: p.part === part }}>{M[p.part]}</a>)}</nav>
+    <nav class="stats-tabs cms-statsmenu" hidden>{STATS_PARTS.map((p) => <a href={url(lang, p.path)} class:list={{ on: p.part === part }}>{M[p.part]}</a>)}</nav>
     <div id="stats-out"><p class="muted">{TEXT.loading}</p></div>
   </div>
   <script>
@@ -71,6 +71,7 @@ const title = M[part];
 <style is:global>
   .stats-links { margin: 0 0 12px; }
   .stats-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 22px; }
+  .stats-tabs[hidden] { display: none; }
   .stats-tabs a { padding: 6px 14px; border: 1px solid var(--line); border-radius: 4px; color: var(--text); font-weight: 600; font-size: 14px; }
   .stats-tabs a.on { background: var(--accent); border-color: var(--accent); color: #fff; }
   .stats .contact-list article { border-bottom: 1px solid var(--line); padding: 12px 0; }
