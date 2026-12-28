@@ -47,43 +47,43 @@
       "year": 2026,
       "publishedAt": "2026-09-28",
       "url": "https://www.gartner.com/en/documents/8421913",
-      "checkedAt": "2026-12-22"
+      "checkedAt": "2026-12-28"
     },
     "API Management": {
       "year": 2026,
       "publishedAt": "2026-09-28",
       "url": "https://www.gartner.com/en/documents/8428713",
-      "checkedAt": "2026-12-22"
+      "checkedAt": "2026-12-28"
     },
     "Integration Platform as a Service": {
       "year": 2026,
       "publishedAt": "2026-03-16",
       "url": "https://www.gartner.com/en/documents/7591233",
-      "checkedAt": "2026-12-22"
+      "checkedAt": "2026-12-28"
     },
     "DevSecOps Platforms": {
       "year": 2026,
       "publishedAt": "2026-06-15",
       "url": "https://www.gartner.com/en/documents/7995637",
-      "checkedAt": "2026-12-22"
+      "checkedAt": "2026-12-28"
     },
     "Developer Productivity Insight Platforms": {
       "year": 2026,
       "publishedAt": "2026-05-05",
       "url": "https://www.gartner.com/en/documents/7804517",
-      "checkedAt": "2026-12-22"
+      "checkedAt": "2026-12-28"
     },
     "AI Application Development Platforms": {
       "year": 2026,
       "publishedAt": "2026-11-03",
       "url": "https://www.ibm.com/new/announcements/ibm-named-a-leader-in-the-2026-gartner-magic-quadrant-for-ai-application-development-platforms",
-      "checkedAt": "2026-12-22"
+      "checkedAt": "2026-12-28"
     },
     "Cloud-Native Application Platforms": {
       "year": 2026,
       "publishedAt": "2026-08-03",
       "url": "https://azure.microsoft.com/en-us/blog/microsoft-named-a-leader-in-the-2026-gartner-magic-quadrant-for-cloud-native-application-platforms/",
-      "checkedAt": "2026-12-22"
+      "checkedAt": "2026-12-28"
     },
     "AI Platforms for Data Science and Machine Learning": {
       "year": 2026,
@@ -203,31 +203,31 @@
       "year": 2026,
       "publishedAt": "2026-07-29",
       "url": "https://www.gartner.com/en/documents/8192429",
-      "checkedAt": "2026-12-21"
+      "checkedAt": "2026-12-28"
     },
     "Security Information and Event Management": {
       "year": 2026,
       "publishedAt": "2026-11-18",
       "url": "https://cloud.google.com/blog/products/identity-security/google-is-named-a-leader-in-the-2026-gartner-magic-quadrant-for-siem",
-      "checkedAt": "2026-12-21"
+      "checkedAt": "2026-12-28"
     },
     "Integrated Security Operations Center Systems": {
       "year": 2026,
       "publishedAt": "2026-11-24",
       "url": "https://www.gartner.com/en/documents/8663461",
-      "checkedAt": "2026-12-21"
+      "checkedAt": "2026-12-28"
     },
     "Privileged Access Management": {
       "year": 2026,
       "publishedAt": "2026-10-21",
       "url": "https://www.paloaltonetworks.com/blog/2026/10/palo-alto-networks-named-a-leader-in-the-2026-gartner-magic-quadrant-for-privileged-access-management/",
-      "checkedAt": "2026-12-21"
+      "checkedAt": "2026-12-28"
     },
     "Hybrid Mesh Firewall": {
       "year": 2026,
       "publishedAt": "2026-09-07",
       "url": "https://www.paloaltonetworks.com/blog/2026/09/palo-alto-networks-named-a-leader-in-the-2026-gartner-magic-quadrant-for-hybrid-mesh-firewall-securing-every-environment-at-the-speed-of-frontier-ai/",
-      "checkedAt": "2026-12-21"
+      "checkedAt": "2026-12-28"
     },
     "Email Security": {
       "year": 2026,
