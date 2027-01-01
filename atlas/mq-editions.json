@@ -47,43 +47,43 @@
       "year": 2026,
       "publishedAt": "2026-09-28",
       "url": "https://www.gartner.com/en/documents/8421913",
-      "checkedAt": "2026-12-28"
+      "checkedAt": "2027-01-01"
     },
     "API Management": {
       "year": 2026,
       "publishedAt": "2026-09-28",
       "url": "https://www.gartner.com/en/documents/8428713",
-      "checkedAt": "2026-12-28"
+      "checkedAt": "2027-01-01"
     },
     "Integration Platform as a Service": {
       "year": 2026,
       "publishedAt": "2026-03-16",
       "url": "https://www.gartner.com/en/documents/7591233",
-      "checkedAt": "2026-12-28"
+      "checkedAt": "2027-01-01"
     },
     "DevSecOps Platforms": {
       "year": 2026,
       "publishedAt": "2026-06-15",
       "url": "https://www.gartner.com/en/documents/7995637",
-      "checkedAt": "2026-12-28"
+      "checkedAt": "2027-01-01"
     },
     "Developer Productivity Insight Platforms": {
       "year": 2026,
       "publishedAt": "2026-05-05",
       "url": "https://www.gartner.com/en/documents/7804517",
-      "checkedAt": "2026-12-28"
+      "checkedAt": "2027-01-01"
     },
     "AI Application Development Platforms": {
       "year": 2026,
       "publishedAt": "2026-11-03",
       "url": "https://www.ibm.com/new/announcements/ibm-named-a-leader-in-the-2026-gartner-magic-quadrant-for-ai-application-development-platforms",
-      "checkedAt": "2026-12-28"
+      "checkedAt": "2027-01-01"
     },
     "Cloud-Native Application Platforms": {
       "year": 2026,
       "publishedAt": "2026-08-03",
       "url": "https://azure.microsoft.com/en-us/blog/microsoft-named-a-leader-in-the-2026-gartner-magic-quadrant-for-cloud-native-application-platforms/",
-      "checkedAt": "2026-12-28"
+      "checkedAt": "2027-01-01"
     },
     "AI Platforms for Data Science and Machine Learning": {
       "year": 2026,
@@ -173,31 +173,31 @@
       "year": 2026,
       "publishedAt": "2026-05-18",
       "url": "https://www.gartner.com/en/documents/7860081",
-      "checkedAt": "2026-12-27"
+      "checkedAt": "2027-01-01"
     },
     "Managed Network Services": {
       "year": 2026,
       "publishedAt": "2026-04-13",
       "url": "https://systaltech.com/insights/2026-gartner-magic-quadrant-for-managed-network-services/",
-      "checkedAt": "2026-12-27"
+      "checkedAt": "2027-01-01"
     },
     "Endpoint Protection": {
       "year": 2026,
       "publishedAt": "2026-05-26",
       "url": "https://www.gartner.com/en/documents/7913209",
-      "checkedAt": "2026-12-27"
+      "checkedAt": "2027-01-01"
     },
     "Network Detection and Response": {
       "year": 2026,
       "publishedAt": "2026-05-18",
       "url": "https://www.gartner.com/en/documents/7865681",
-      "checkedAt": "2026-12-27"
+      "checkedAt": "2027-01-01"
     },
     "SASE Platforms": {
       "year": 2026,
       "publishedAt": "2026-07-28",
       "url": "https://www.gartner.com/en/documents/8183329",
-      "checkedAt": "2026-12-27"
+      "checkedAt": "2027-01-01"
     },
     "Security Service Edge": {
       "year": 2026,
